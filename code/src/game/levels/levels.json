@@ -1,0 +1,62 @@
+[
+  {
+    "id": "phase-01",
+    "name": "Primeiros passos",
+    "description": "Aprenda a controlar a plataforma e a rebater a partícula.",
+    "layout": ["............", "..11111111..", "..11111111..", "...111111...", "............"]
+  },
+  {
+    "id": "phase-02",
+    "name": "Reação em cadeia",
+    "description": "Encontre o primeiro multiplicador azul.",
+    "layout": ["..22222222..", ".1111111111.", "111111111111", "..11111111..", "............"]
+  },
+  {
+    "id": "phase-03",
+    "name": "Geometria colorida",
+    "description": "Abra caminho por uma formação simétrica.",
+    "layout": ["1..2..2..1..", ".1.2..2.1..", "..1.222.1...", "...12221....", "..1.222.1...", ".1.2..2.1..", "1..2..2..1.."]
+  },
+  {
+    "id": "phase-04",
+    "name": "Pedra no caminho",
+    "description": "Barreiras cinzentas são indestrutíveis; observe o tunelamento.",
+    "layout": ["..11111111..", "..1T......1..", "..11111111..", ".2222222222.", "............"]
+  },
+  {
+    "id": "phase-05",
+    "name": "Rotas alternativas",
+    "description": "Corredores abertos permitem alcançar cada região sem depender da sorte.",
+    "layout": ["111..11..111", "11...TT...11", "111..11..111", "..22222222..", "...1....1...", "............"]
+  },
+  {
+    "id": "phase-06",
+    "name": "Multiplicação massiva",
+    "description": "Combine multiplicadores azuis e laranjas com cuidado.",
+    "layout": ["333333333333", "222222222222", "111111111111", "1..1..1..1..", "..2..2..2...", "............"]
+  },
+  {
+    "id": "phase-07",
+    "name": "Corredores",
+    "description": "Navegue por passagens estreitas sem perder o ritmo.",
+    "layout": ["1T111..111T1", "1T1......1T1", "1T1.2222.1T1", "...1.11.1...", "...1.11.1...", "............"]
+  },
+  {
+    "id": "phase-08",
+    "name": "Duas barreiras",
+    "description": "Cada barreira elegível realiza seu próprio sorteio independente.",
+    "layout": ["111111111111", "...T......T..", "111111111111", "..22222222..", "............"]
+  },
+  {
+    "id": "phase-09",
+    "name": "Três caminhos",
+    "description": "As aberturas laterais e centrais mantêm mais de uma rota possível.",
+    "layout": ["1T1111..111T1", "1T...T..T..T1", "111111111111", "..22222222..", ".1..1..1..1..", "............"]
+  },
+  {
+    "id": "phase-10",
+    "name": "Quantum cascade",
+    "description": "Use todas as habilidades e abra espaço para a próxima cascata.",
+    "layout": ["333333333333", "2T2222..222T2", "111111111111", "..1T......T1..", ".2222222222.", "1..1..1..1..", "............"]
+  }
+]

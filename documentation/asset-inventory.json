@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "asset_id": "quantum-games-mark",
+      "description": "Símbolo vetorial da identidade Quantum Games, desenhado para esta implementação.",
+      "function": "Shell global / início",
+      "source_file": "code/public/assets/branding/QuantumGamesMark.svg",
+      "derived_versions": [],
+      "path": "code/public/assets/branding/QuantumGamesMark.svg",
+      "format": "SVG",
+      "origin": "Original, criado para este projeto",
+      "approval": "Aprovado como implementação inicial do prompt de desenvolvimento",
+      "rights": "Nenhum recurso de terceiros incorporado; licença geral do projeto não declarada",
+      "used_in": ["PSM-HOME", "shell global"],
+      "access": "Público no repositório"
+    }
+  ]
+}

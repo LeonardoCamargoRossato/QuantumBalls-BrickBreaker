@@ -1,0 +1,133 @@
+import type { QuantumBreakoutEngine } from '../engine/QuantumBreakoutEngine.js';
+
+const BACKGROUND = '#070b19';
+
+export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutEngine, width: number, height: number, reducedMotion: boolean): void {
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = BACKGROUND;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.save();
+  ctx.strokeStyle = 'rgba(105, 142, 202, 0.055)';
+  ctx.lineWidth = 1;
+  const gridStep = Math.max(28, Math.min(44, width * 0.075));
+  for (let x = 12; x < width; x += gridStep) {
+    ctx.beginPath();
+    ctx.moveTo(x, 44);
+    ctx.lineTo(x, height - 28);
+    ctx.stroke();
+  }
+  for (let y = 54; y < height; y += gridStep) {
+    ctx.beginPath();
+    ctx.moveTo(12, y);
+    ctx.lineTo(width - 12, y);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(119, 160, 229, 0.28)';
+  ctx.lineWidth = 1.5;
+  roundedRect(ctx, 12, 44, width - 24, height - 72, 12);
+  ctx.stroke();
+  ctx.restore();
+
+  for (const block of engine.blocks) {
+    ctx.save();
+    const x = block.x - block.width / 2;
+    const y = block.y - block.height / 2;
+    if (block.indestructible) {
+      ctx.fillStyle = block.tunnelable ? '#555f70' : '#434b5a';
+      roundedRect(ctx, x, y, block.width, block.height, Math.min(5, block.height * 0.24));
+      ctx.fill();
+      ctx.strokeStyle = block.tunnelable ? 'rgba(79, 224, 246, 0.82)' : 'rgba(210, 219, 236, 0.2)';
+      ctx.lineWidth = block.tunnelable ? 1.5 : 1;
+      ctx.stroke();
+      if (block.tunnelable) {
+        ctx.fillStyle = '#c1f6ff';
+        ctx.font = `700 ${Math.max(8, Math.min(11, block.height * 0.42))}px system-ui`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('◇', block.x, block.y + 0.5);
+      }
+    } else {
+      const damage = block.maxHp > 1 ? 1 - (block.hp - 1) / block.maxHp : 0;
+      ctx.globalAlpha = 1 - damage * 0.28;
+      ctx.fillStyle = block.color;
+      roundedRect(ctx, x, y, block.width, block.height, Math.min(5, block.height * 0.24));
+      ctx.fill();
+      ctx.globalAlpha = 0.32;
+      ctx.fillStyle = '#ffffff';
+      roundedRect(ctx, x + 3, y + 2, block.width - 6, Math.max(2, block.height * 0.18), 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  ctx.save();
+  const paddle = engine.paddle;
+  ctx.fillStyle = '#4fd8f5';
+  roundedRect(ctx, paddle.x - paddle.width / 2, paddle.y - paddle.height / 2, paddle.width, paddle.height, paddle.height / 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.72)';
+  roundedRect(ctx, paddle.x - paddle.width * 0.22, paddle.y - paddle.height / 2 + 2, paddle.width * 0.44, 2, 1);
+  ctx.fill();
+  ctx.restore();
+
+  for (const powerup of engine.powerups) {
+    ctx.save();
+    ctx.fillStyle = powerup.color;
+    roundedRect(ctx, powerup.x - 18, powerup.y - 12, 36, 24, 8);
+    ctx.fill();
+    ctx.fillStyle = '#07101c';
+    ctx.font = '800 12px system-ui';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(powerup.label, powerup.x, powerup.y + 0.5);
+    ctx.restore();
+  }
+
+  ctx.save();
+  for (const particle of engine.particles) {
+    ctx.fillStyle = '#f6fbff';
+    ctx.beginPath();
+    ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(108, 221, 255, 0.8)';
+    ctx.lineWidth = Math.max(0.7, particle.radius * 0.16);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  for (const effect of engine.effects) {
+    const progress = Math.min(1, effect.elapsed / effect.duration);
+    const alpha = 1 - progress;
+    const rise = reducedMotion ? 0 : progress * 36;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = '#55e9ff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(effect.x, effect.y, 10 + progress * 35, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#c9fbff';
+    ctx.font = `700 ${Math.max(12, Math.min(16, width * 0.04))}px system-ui`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('Tunelamento quântico!', effect.x, effect.y - 18 - rise);
+    ctx.restore();
+  }
+
+  if (engine.status === 'ready') {
+    ctx.save();
+    ctx.fillStyle = 'rgba(220, 235, 255, 0.76)';
+    ctx.font = `600 ${Math.max(12, Math.min(15, width * 0.04))}px system-ui`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Toque ou pressione Espaço para lançar', width / 2, engine.paddle.y - 48);
+    ctx.restore();
+  }
+}
+
+function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number): void {
+  const r = Math.max(0, Math.min(radius, width / 2, height / 2));
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, r);
+}
