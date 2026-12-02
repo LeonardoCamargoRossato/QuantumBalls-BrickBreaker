@@ -16,10 +16,10 @@ const POWERUPS = [
 ];
 const SCORE_SYMBOLS = { A: 10, B: 20, C: 30, D: 40, E: 50, G: 60, H: 70, I: 80, J: 90, K: 100 };
 export const NEUTRINO_CASCADE_LIMITS = Object.freeze({ maxGeneration: 8, maxProjectiles: 64, branchesPerSuccess: 3, maxSeconds: 6, recoverySeconds: 3, recoveryStartSpeed: 0.25 });
-export const LEVEL_SPEEDS = Object.freeze([0.7, 0.8, 0.9, 1, 1.1, 1.2]);
+export const LEVEL_SPEEDS = Object.freeze([0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3]);
 
 export class QuantumBreakoutEngine {
-/** @param {Array<{id: string, layout: string[], campaignLevel?: number, lastBlockChallenge?: boolean, movingStones?: {timeToCriticalSeconds: number}}>} levels @param {EngineOptions} [options] */
+/** @param {Array<{id: string, layout: string[], campaignLevel?: number, lastBlockChallenge?: boolean, movingStones?: {timeToCriticalSeconds: number}, slitGate?: {row: number, mode: string, openings: number[], splitCount?: number}}>} levels @param {EngineOptions} [options] */
   constructor(levels, { random = Math.random, onEvent = () => {}, onSnapshot = () => {}, onEnd = () => {}, maxParticles = MAX_PARTICLES, reducedMotion = false } = {}) {
     this.levels = levels;
     this.random = random;
@@ -60,6 +60,7 @@ export class QuantumBreakoutEngine {
     this.fullscreenFallback = false;
     this.debugRoll = null;
     this.nextParticleId = 1;
+    this.nextPairId = 1;
     this.layoutLevel(0);
   }
 
@@ -114,8 +115,9 @@ export class QuantumBreakoutEngine {
     level.layout.forEach((row, rowIndex) => {
       [...row].forEach((symbol, column) => {
         if (symbol === '.' || symbol === ' ') return;
+        const prism = symbol === 'P';
         const barrier = symbol === 'T' || symbol === '#' || symbol === 'M';
-        const special = symbol === 'F' ? 'radiation' : symbol === 'N' ? 'neutrino' : null;
+        const special = symbol === 'F' ? 'radiation' : symbol === 'N' ? 'neutrino' : prism ? 'prism' : null;
         const scoreValue = SCORE_SYMBOLS[symbol] ?? 10 * Math.max(1, Number(symbol) || 1);
         const hp = barrier ? Infinity : SCORE_SYMBOLS[symbol] ? 1 : Math.max(1, Number(symbol) || 1);
         const block = {
@@ -128,10 +130,10 @@ export class QuantumBreakoutEngine {
           height: 0,
           hp,
           maxHp: hp,
-          indestructible: barrier,
+          indestructible: barrier || prism,
           tunnelable: symbol === 'T',
           special,
-          blockType: barrier ? 'stone' : special ?? 'common',
+          blockType: prism ? 'prism' : barrier ? 'stone' : special ?? 'common',
           scoreValue,
           moving: symbol === 'M',
           moveInterval: 0,
@@ -141,7 +143,8 @@ export class QuantumBreakoutEngine {
           animationDuration: 0.24,
           barrierId: barrier ? `${level.id}-barrier-r${rowIndex}-c${column}` : null,
           thickness: 0,
-          color: barrier ? (symbol === 'T' ? '#727b8b' : '#555d6b') : special === 'radiation' ? '#ffd34f' : special === 'neutrino' ? '#5feaff' : SCORE_SYMBOLS[symbol] ? COLOR_ROWS[(SCORE_SYMBOLS[symbol] / 10 - 1) % COLOR_ROWS.length] : COLOR_ROWS[rowIndex % COLOR_ROWS.length],
+          color: prism ? '#83e8ff' : barrier ? (symbol === 'T' ? '#727b8b' : '#555d6b') : special === 'radiation' ? '#ffd34f' : special === 'neutrino' ? '#5feaff' : SCORE_SYMBOLS[symbol] ? COLOR_ROWS[(SCORE_SYMBOLS[symbol] / 10 - 1) % COLOR_ROWS.length] : COLOR_ROWS[rowIndex % COLOR_ROWS.length],
+          visitedPrisms: new Set(),
         };
         this.blocks.push(block);
       });
@@ -285,8 +288,12 @@ export class QuantumBreakoutEngine {
     for (let i = this.particles.length - 1; i >= 0; i -= 1) {
       const particle = this.particles[i];
       if (particle.attached) continue;
+      const previousY = particle.y;
       particle.x += particle.vx * dt;
       particle.y += particle.vy * dt;
+      if (particle.entangled) particle.entangledAge = (particle.entangledAge ?? 0) + dt;
+      if (particle.lifeRemaining != null && (particle.lifeRemaining -= dt) <= 0) { this.releaseParticleAt(i); continue; }
+      if (this.resolveSlitGate(particle, previousY, i)) continue;
       this.resolveWalls(particle);
       if (this.status !== 'playing') return;
       this.resolvePaddle(particle);
@@ -294,6 +301,8 @@ export class QuantumBreakoutEngine {
       if (this.cascade || this.status !== 'playing') return;
       if (particle.y - particle.radius > this.paddle.y + this.paddle.height / 2) this.releaseParticleAt(i);
     }
+
+    this.recombineEntangledPairs();
 
     this.updateSpecialProjectiles(dt);
     if (this.status !== 'playing') return;
@@ -303,6 +312,50 @@ export class QuantumBreakoutEngine {
     this.updateMovingStones(dt);
     if (this.recoveryRemaining <= 0) this.updateLastBlockTimer(dt);
     if (this.particles.length === 0 && this.status === 'playing') this.loseParticleSet();
+  }
+
+  resolveSlitGate(particle, previousY, particleIndex) {
+    const gate = this.levels[this.levelIndex]?.slitGate;
+    if (!gate || particle.diffractionUsed || !this.cell) return false;
+    const gateY = this.cell.top + gate.row * this.cell.height;
+    const crossed = (previousY > gateY && particle.y <= gateY) || (previousY < gateY && particle.y >= gateY);
+    if (!crossed) return false;
+    const movingUp = particle.y < previousY;
+    const opening = gate.openings.some((column) => {
+      const center = this.cell.left + (column + 0.5) * this.cell.width;
+      return Math.abs(particle.x - center) <= this.cell.width * 0.28;
+    });
+    if (!opening) {
+      particle.y = gateY + (movingUp ? particle.radius + 1 : -particle.radius - 1);
+      particle.vy = movingUp ? Math.abs(particle.vy) : -Math.abs(particle.vy);
+      this.noteCollision();
+      this.onEvent({ type: 'sound', tone: 'hit' });
+      return true;
+    }
+    const count = Math.max(3, Math.min(7, gate.splitCount ?? 5));
+    const angle = Math.atan2(particle.vy, particle.vx);
+    const speed = Math.hypot(particle.vx, particle.vy) || this.ballSpeed();
+    const source = { x: particle.x, y: particle.y, radius: particle.radius, damage: particle.damage ?? 1, visitedPrisms: particle.visitedPrisms };
+    this.releaseParticleAt(particleIndex);
+    const spread = gate.mode === 'double' ? 0.56 : 0.44;
+    for (let index = 0; index < count && this.particles.length < this.maxParticles; index += 1) {
+      const offset = (index / (count - 1) - 0.5) * spread;
+      const heading = angle + offset;
+      const mini = this.acquireParticle();
+      Object.assign(mini, {
+        id: this.nextParticleId++, x: source.x, y: source.y,
+        vx: Math.cos(heading) * speed, vy: Math.sin(heading) * speed,
+        radius: source.radius * 0.72, attached: false, damage: source.damage * 0.5,
+        pairId: null, entangled: false, diffractionUsed: true, lifeRemaining: 7.5,
+        visitedPrisms: new Set(source.visitedPrisms ?? []),
+      });
+      this.particles.push(mini);
+    }
+    const label = gate.mode === 'double' ? 'Dupla fenda · difração' : 'Difração quântica';
+    this.effects.push({ x: source.x, y: gateY, elapsed: 0, duration: 0.9, kind: 'diffraction', label });
+    this.onEvent({ type: 'sound', tone: 'diffraction' });
+    this.noteCollision();
+    return true;
   }
 
   resolveWalls(particle) {
@@ -357,7 +410,10 @@ export class QuantumBreakoutEngine {
         if (!block) continue;
         const contact = circleRectContact(particle.x, particle.y, particle.radius, block, particle.vx, particle.vy);
         if (!contact) continue;
-        if (block.indestructible) {
+        if (block.special === 'prism' && !particle.entangled && !particle.visitedPrisms?.has(block.id) && this.particles.length < this.maxParticles) {
+          this.splitAtPrism(particle, block, contact);
+          return;
+        } else if (block.indestructible && block.special !== 'prism') {
           const outcome = resolveBarrierImpact(particle, block, contact, this.particles.length, () => {
             this.stats.tunnelAttempts += 1;
             if (this.debugRoll !== null) return this.debugRoll;
@@ -378,7 +434,7 @@ export class QuantumBreakoutEngine {
           const distance = (Math.abs(contact.nx) ? block.width / 2 : block.height / 2) + particle.radius + 1;
           particle.x = block.x + contact.nx * distance;
           particle.y = block.y + contact.ny * distance;
-          block.hp -= 1;
+          block.hp -= particle.damage ?? 1;
           if (block.hp <= 0) this.destroyBlock(block);
           else this.onEvent({ type: 'sound', tone: 'hit' });
         }
@@ -386,6 +442,65 @@ export class QuantumBreakoutEngine {
         this.normalizeParticle(particle);
         return;
       }
+    }
+  }
+
+  splitAtPrism(particle, prism, contact) {
+    const index = this.particles.indexOf(particle);
+    if (index < 0) return;
+    const pairId = this.nextPairId++;
+    const speed = Math.hypot(particle.vx, particle.vy) || this.ballSpeed();
+    const baseAngle = Math.atan2(particle.vy, particle.vx);
+    const visitedPrisms = new Set([...(particle.visitedPrisms ?? []), prism.id]);
+    const source = { x: particle.x + contact.nx * (particle.radius + 2), y: particle.y + contact.ny * (particle.radius + 2), radius: particle.radius, damage: particle.damage ?? 1, diffractionUsed: particle.diffractionUsed ?? false, lifeRemaining: particle.lifeRemaining ?? null };
+    this.releaseParticleAt(index);
+    for (const offset of [-0.32, 0.32]) {
+      const angle = baseAngle + offset;
+      const half = this.acquireParticle();
+      Object.assign(half, {
+        id: this.nextParticleId++, x: source.x, y: source.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        radius: source.radius, attached: false, damage: source.damage * 0.5, pairId, entangled: true,
+        entangledAge: 0,
+        diffractionUsed: source.diffractionUsed, lifeRemaining: source.lifeRemaining, visitedPrisms: new Set(visitedPrisms),
+      });
+      this.particles.push(half);
+    }
+    this.effects.push({ x: source.x, y: source.y, elapsed: 0, duration: 0.75, kind: 'prism', label: 'Divisão quântica' });
+    this.onEvent({ type: 'sound', tone: 'prism-split' });
+    this.noteCollision();
+  }
+
+  recombineEntangledPairs() {
+    const pairs = new Map();
+    for (const particle of this.particles) {
+      if (!particle.entangled || particle.pairId == null) continue;
+      const pair = pairs.get(particle.pairId) ?? [];
+      pair.push(particle);
+      pairs.set(particle.pairId, pair);
+    }
+    for (const pair of pairs.values()) {
+      if (pair.length !== 2) continue;
+      const [first, second] = pair;
+      if (Math.min(first.entangledAge ?? 0, second.entangledAge ?? 0) < 0.15) continue;
+      if (Math.hypot(first.x - second.x, first.y - second.y) > first.radius * 2 + second.radius * 2) continue;
+      const survivor = first.id < second.id ? first : second;
+      const removed = survivor === first ? second : first;
+      survivor.x = (first.x + second.x) / 2;
+      survivor.y = (first.y + second.y) / 2;
+      survivor.vx = first.vx + second.vx;
+      survivor.vy = first.vy + second.vy;
+      if (Math.hypot(survivor.vx, survivor.vy) < 1) { survivor.vx = first.vx; survivor.vy = first.vy; }
+      survivor.damage = Math.min(1, (first.damage ?? 0.5) + (second.damage ?? 0.5));
+      survivor.pairId = null;
+      survivor.entangled = false;
+      survivor.entangledAge = 0;
+      survivor.visitedPrisms = new Set([...(first.visitedPrisms ?? []), ...(second.visitedPrisms ?? [])]);
+      this.normalizeParticle(survivor);
+      const index = this.particles.indexOf(removed);
+      if (index >= 0) { removed.pairId = null; removed.entangled = false; this.releaseParticleAt(index); }
+      this.effects.push({ x: survivor.x, y: survivor.y, elapsed: 0, duration: 0.95, kind: 'interference', label: 'Interferência construtiva' });
+      this.onEvent({ type: 'sound', tone: 'interference' });
+      this.onEvent({ type: 'quantum-power', power: 'interference', x: survivor.x, y: survivor.y, label: 'Interferência construtiva' });
     }
   }
 
@@ -641,6 +756,13 @@ export class QuantumBreakoutEngine {
         vy: Math.sin(angleBase) * speed,
         radius: source.radius,
         attached: false,
+        damage: 1,
+        pairId: null,
+        entangled: false,
+        entangledAge: 0,
+        diffractionUsed: false,
+        lifeRemaining: null,
+        visitedPrisms: new Set(),
       });
       this.particles.push(particle);
     }
@@ -660,6 +782,13 @@ export class QuantumBreakoutEngine {
       vy: 0,
       radius,
       attached,
+      damage: 1,
+      pairId: null,
+      entangled: false,
+      entangledAge: 0,
+      diffractionUsed: source?.diffractionUsed ?? false,
+      lifeRemaining: null,
+      visitedPrisms: new Set(source?.visitedPrisms ?? []),
     });
     this.particles.push(particle);
     return particle;
@@ -686,6 +815,13 @@ export class QuantumBreakoutEngine {
   releaseParticleAt(index) {
     const [particle] = this.particles.splice(index, 1);
     if (particle) {
+      if (particle.entangled && particle.pairId != null) {
+        const partner = this.particles.find((candidate) => candidate.pairId === particle.pairId);
+        if (partner) { partner.pairId = null; partner.entangled = false; }
+      }
+      particle.pairId = null;
+      particle.entangled = false;
+      particle.entangledAge = 0;
       particle.attached = false;
       this.particlePool.push(particle);
     }

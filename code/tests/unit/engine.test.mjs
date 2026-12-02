@@ -3,13 +3,57 @@ import assert from 'node:assert/strict';
 import levels from '../../src/game/levels/levels.json' with { type: 'json' };
 import { MAX_PARTICLES, QuantumBreakoutEngine } from '../../src/game/engine/QuantumBreakoutEngine.js';
 
-test('sixty declarative phases preserve identifiers, grouping and unique layouts', () => {
-  assert.equal(levels.length, 60);
-  assert.equal(new Set(levels.map((level) => level.id)).size, 60);
-  assert.equal(new Set(levels.map((level) => level.layout.join('|'))).size, 60);
+test('seventy declarative phases preserve identifiers, grouping and unique layouts', () => {
+  assert.equal(levels.length, 70);
+  assert.equal(new Set(levels.map((level) => level.id)).size, 70);
+  assert.equal(new Set(levels.map((level) => level.layout.join('|'))).size, 70);
   for (const level of levels) assert.ok(level.layout.some((row) => /[1-3A-J]/.test(row)), `${level.id} has no destructible target`);
-  for (let group = 0; group < 6; group += 1) assert.deepEqual(levels.slice(group * 10, group * 10 + 10).map((level) => level.campaignLevel), Array(10).fill(group));
+  for (let group = 0; group < 7; group += 1) assert.deepEqual(levels.slice(group * 10, group * 10 + 10).map((level) => level.campaignLevel), Array(10).fill(group));
   for (const level of levels.slice(20)) assert.ok((level.layout.join('').match(/N/g) ?? []).length <= 2, `${level.id} has too many original neutrinos`);
+  assert.ok(levels.slice(50, 60).every((level) => level.slitGate?.splitCount === 5 && level.lastBlockChallenge));
+  assert.ok(levels.slice(60).every((level) => level.layout.join('').includes('P')));
+});
+
+test('slit diffraction splits into five reduced-force mini-particles once', () => {
+  const events = [];
+  const engine = new QuantumBreakoutEngine(levels, { onEvent: (event) => events.push(event) });
+  engine.resize(400, 800);
+  engine.startLevel(50);
+  engine.launch();
+  const original = engine.particles[0];
+  const originalRadius = original.radius;
+  original.x = engine.cell.left + (5.5 * engine.cell.width);
+  const gateY = engine.cell.top + levels[50].slitGate.row * engine.cell.height;
+  original.y = gateY + 1;
+  original.vx = 0;
+  original.vy = -engine.ballSpeed();
+  engine.step(1 / 120);
+  assert.equal(engine.particles.length, 5);
+  assert.ok(engine.particles.every((particle) => particle.diffractionUsed && particle.damage === 0.5 && particle.radius < originalRadius));
+  assert.ok(engine.effects.some((effect) => effect.label === 'Difração quântica'));
+  assert.ok(events.some((event) => event.type === 'sound' && event.tone === 'diffraction'));
+});
+
+test('prism creates a linked half-force pair and recombines it at halo overlap', () => {
+  const events = [];
+  const engine = new QuantumBreakoutEngine(levels, { onEvent: (event) => events.push(event) });
+  engine.startLevel(60);
+  const prism = engine.blocks.find((block) => block.special === 'prism');
+  const ball = engine.particles[0];
+  ball.attached = false; ball.x = prism.x; ball.y = prism.y; ball.vx = 0; ball.vy = -engine.ballSpeed();
+  engine.resolveNearbyBlocks(ball);
+  assert.equal(engine.particles.length, 2);
+  assert.ok(engine.particles.every((particle) => particle.entangled && particle.damage === 0.5 && particle.pairId === engine.particles[0].pairId));
+  const [first, second] = engine.particles;
+  first.x = second.x = 200; first.y = second.y = 300;
+  engine.recombineEntangledPairs();
+  assert.equal(engine.particles.length, 2, 'freshly divided particles need time to separate');
+  first.entangledAge = second.entangledAge = 0.2;
+  engine.recombineEntangledPairs();
+  assert.equal(engine.particles.length, 1);
+  assert.equal(engine.particles[0].damage, 1);
+  assert.ok(engine.effects.some((effect) => effect.label === 'Interferência construtiva'));
+  assert.ok(events.some((event) => event.type === 'sound' && event.tone === 'interference'));
 });
 
 test('radiation emits four one-hit photons and neutrino resolves deterministically', () => {
