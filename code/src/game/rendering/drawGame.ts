@@ -81,7 +81,7 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
       ctx.fillStyle = 'rgba(101, 223, 255, .22)';
       ctx.strokeStyle = 'rgba(151, 245, 255, .95)';
       ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.moveTo(block.x, y + 1); ctx.lineTo(x + block.width - 2, y + block.height - 1); ctx.lineTo(x + 2, y + block.height - 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(block.x, y); ctx.lineTo(x + block.width, y + block.height); ctx.lineTo(x, y + block.height); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#d7fbff'; ctx.font = `700 ${Math.max(8, Math.min(12, block.height * 0.4))}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✦', block.x, block.y + block.height * 0.12);
     } else if (block.indestructible) {
       ctx.fillStyle = block.tunnelable ? '#555f70' : '#434b5a';
@@ -115,6 +115,8 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
         ctx.fillText(block.special === 'radiation' ? 'γ' : block.cafeLabel ?? 'ν', block.x, block.y + 1);
       } else if (block.atomLabel) {
         ctx.globalAlpha = 1; ctx.fillStyle = '#eef8ff'; ctx.font = `800 ${Math.max(9, Math.min(13, block.height * 0.5))}px ui-monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(block.atomLabel, block.x, block.y + 1);
+      } else if (block.wordLabel) {
+        ctx.globalAlpha = 1; ctx.fillStyle = '#fff7ff'; ctx.font = `900 ${Math.max(10, Math.min(15, block.height * 0.56))}px ui-monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(block.wordLabel, block.x, block.y + 1);
       } else if (!block.indestructible && engine.levelIndex >= 30) {
         ctx.globalAlpha = 1;
         ctx.fillStyle = 'rgba(5,12,27,.9)';

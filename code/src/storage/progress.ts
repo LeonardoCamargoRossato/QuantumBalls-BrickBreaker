@@ -14,16 +14,19 @@ export interface PlayerProgress {
   bestScores: Record<string, number>;
   stars: Record<string, number>;
   tutorialSeen: boolean;
+  tutorialVersion: number;
   settings: GameSettings;
 }
 
 const STORAGE_KEY = 'quantum-balls-progress-v1';
+export const CURRENT_TUTORIAL_VERSION = 2;
 const DEFAULT_PROGRESS: PlayerProgress = {
   unlockedPhase: 0,
   lastPhase: 0,
   bestScores: {},
   stars: {},
   tutorialSeen: false,
+  tutorialVersion: 0,
   settings: { soundOn: true, soundVolume: 0.45, musicOn: true, musicVolume: 0.22, muted: false, quality: 'high', reducedMotion: false },
 };
 
@@ -38,6 +41,7 @@ export function loadProgress(): PlayerProgress {
       tutorialSeen: typeof parsed.tutorialSeen === 'boolean' ? parsed.tutorialSeen
         : clampInteger(parsed.lastPhase, 0, 69) > 0 || clampInteger(parsed.unlockedPhase, 0, 69) > 0
           || Object.keys(normalizeRecord(parsed.bestScores, 1_000_000_000)).length > 0,
+      tutorialVersion: clampInteger(parsed.tutorialVersion, 0, CURRENT_TUTORIAL_VERSION),
       unlockedPhase: Math.max(clampInteger(parsed.unlockedPhase, 0, 69), typeof parsed.stars?.['phase-60'] === 'number' && parsed.stars?.['phase-60'] > 0 ? 60 : 0),
       lastPhase: clampInteger(parsed.lastPhase, 0, 69),
       bestScores: normalizeRecord(parsed.bestScores, 1_000_000_000),

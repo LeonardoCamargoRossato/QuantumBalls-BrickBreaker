@@ -27,6 +27,11 @@ test('tutorial, density, stone counts and diffraction boss configuration stay in
   assert.deepEqual(levels[59].slitGate.openings.length, 3);
   assert.deepEqual(levels[59].slitGate.segments, [[-1, 12]]);
   assert.ok(levels.slice(60).every((level) => level.layout.join('').includes('P') && level.slitGate));
+  assert.ok(levels.slice(50, 56).every((level) => level.slitGate.movesWithStones));
+  assert.ok(levels.slice(50, 59).every((level) => level.slitGate.mode === 'double' ? level.slitGate.openings.length === 2 : level.slitGate.openings.length >= 3));
+  for (const level of levels.slice(20, 30)) assert.ok(level.layout.join('').includes('F'), `${level.id} should retain radiation access`);
+  for (const level of levels.slice(60, 70)) assert.ok(level.layout.join('').includes('N'), `${level.id} should retain neutrino access`);
+  for (const level of [levels[51], levels[55], levels[64], levels[65]]) assert.ok(Object.keys(level.wordLabels ?? {}).length > 0, `${level.id} should show molecule letters`);
 });
 
 test('new attempt starts with one life and milestone rewards stop at three', () => {
@@ -38,6 +43,21 @@ test('new attempt starts with one life and milestone rewards stop at three', () 
   assert.equal(engine.lives, 3);
   engine.applyPowerup({ id: 'extra-life', label: '♥' });
   assert.equal(engine.lives, 3);
+});
+
+test('platform remains at eighty percent after viewport sizing and every tutorial event is one-shot per attempt', () => {
+  const events = [];
+  const tutorial = [{ ...levels[0], tutorial: true }];
+  const engine = new QuantumBreakoutEngine(tutorial, { onEvent: (event) => events.push(event) });
+  engine.resize(390, 844);
+  engine.startLevel(0);
+  assert.equal(engine.paddle.y, 844 * 0.8);
+  engine.emitTutorialEvent('paddle', 'CONTROLES', 'Deslize.');
+  engine.emitTutorialEvent('paddle', 'CONTROLES', 'Deslize.');
+  assert.equal(events.filter((event) => event.type === 'tutorial-event' && event.key === 'paddle').length, 1);
+  engine.startLevel(0);
+  engine.emitTutorialEvent('paddle', 'CONTROLES', 'Deslize.');
+  assert.equal(events.filter((event) => event.type === 'tutorial-event' && event.key === 'paddle').length, 2);
 });
 
 test('last life waits for short-lived photons to resolve or expire', () => {
@@ -91,6 +111,22 @@ test('slit diffraction splits into five reduced-force mini-particles once', () =
   assert.ok(events.some((event) => event.type === 'sound' && event.tone === 'diffraction'));
 });
 
+test('already diffracted particles still collide with solid slit-gate sections', () => {
+  const engine = new QuantumBreakoutEngine(levels);
+  engine.resize(400, 800);
+  engine.startLevel(50);
+  const particle = engine.particles[0];
+  const gate = engine.slitGates[0];
+  const gateY = engine.cell.top + gate.row * engine.cell.height;
+  particle.diffractionUsed = true;
+  particle.x = engine.cell.left + engine.cell.width * 0.5;
+  particle.y = gateY - 2;
+  particle.vy = -200;
+  assert.equal(engine.resolveSlitGate(particle, gateY + 2, 0), true);
+  assert.ok(particle.vy > 0);
+  assert.equal(engine.particles.length, 1);
+});
+
 test('prism creates a linked half-force pair and recombines it at halo overlap', () => {
   const events = [];
   const engine = new QuantumBreakoutEngine(levels, { onEvent: (event) => events.push(event) });
@@ -111,6 +147,33 @@ test('prism creates a linked half-force pair and recombines it at halo overlap',
   assert.equal(engine.particles[0].damage, 1);
   assert.ok(engine.effects.some((effect) => effect.label === 'Interferência construtiva'));
   assert.ok(events.some((event) => event.type === 'sound' && event.tone === 'interference'));
+});
+
+test('prism splits on the three drawn tips and the trajectory guard breaks repeated surface cycles', () => {
+  for (const tip of ['top', 'left', 'right']) {
+    const engine = new QuantumBreakoutEngine(levels);
+    engine.resize(400, 800);
+    engine.startLevel(60);
+    const prism = engine.blocks.find((block) => block.special === 'prism');
+    const particle = engine.particles[0];
+    particle.attached = false;
+    particle.x = tip === 'left' ? prism.x - prism.width / 2 : tip === 'right' ? prism.x + prism.width / 2 : prism.x;
+    particle.y = tip === 'top' ? prism.y - prism.height / 2 : prism.y + prism.height / 2;
+    particle.vx = 0; particle.vy = -engine.ballSpeed();
+    engine.resolveNearbyBlocks(particle);
+    assert.equal(engine.particles.length, 2, `${tip} tip splits the particle`);
+  }
+  const guard = new QuantumBreakoutEngine(levels);
+  guard.startLevel(69);
+  const particle = guard.particles[0];
+  particle.vx = 0; particle.vy = -guard.ballSpeed();
+  const initialSpeed = Math.hypot(particle.vx, particle.vy);
+  for (let cycle = 0; cycle < 5; cycle += 1) {
+    guard.noteTrajectorySurface(particle, 'prism:phase-70-r1-c1');
+    guard.noteTrajectorySurface(particle, 'wall:top');
+  }
+  assert.notEqual(particle.vx, 0);
+  assert.ok(Math.abs(Math.hypot(particle.vx, particle.vy) - initialSpeed) < 1e-8);
 });
 
 test('radiation emits four one-hit photons and neutrino resolves deterministically', () => {
@@ -316,6 +379,7 @@ test('clear and defeat states are reported to the application', () => {
   engine.step(1 / 120);
   assert.equal(engine.status, 'lost');
   assert.equal(results[1].outcome, 'lost');
+  assert.equal(results[1].reason, 'last-life');
 });
 
 test('intermediate levels apply real speed, unique block scores and temporary cascade recovery', () => {
@@ -378,4 +442,16 @@ test('moving stones and final-block timer respect configured gameplay time', () 
   timed.updateLastBlockTimer(1);
   assert.equal(timed.status, 'lost');
   assert.equal(timed.endReason, 'timeout');
+
+  const regenerating = new QuantumBreakoutEngine(levels, { random: () => 0 });
+  regenerating.resize(400, 800);
+  regenerating.startLevel(50);
+  for (const stone of regenerating.blocks.filter((block) => block.moving)) {
+    if (stone.row >= 0) regenerating.grid[stone.row][stone.column] = null;
+  }
+  regenerating.blocks = regenerating.blocks.filter((block) => !block.moving);
+  regenerating.updateMovingStones(18);
+  const spawned = regenerating.blocks.find((block) => block.moving && block.id.startsWith('falling-stone-'));
+  assert.ok(spawned, 'new stones do not depend on a surviving initial stone');
+  assert.equal(regenerating.grid[spawned.row][spawned.column], spawned);
 });

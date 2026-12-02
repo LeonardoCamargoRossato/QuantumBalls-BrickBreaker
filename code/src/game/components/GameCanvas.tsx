@@ -35,7 +35,7 @@ interface Snapshot {
 
 type EngineLevel = {
   id: string; name?: string; layout: string[]; campaignLevel?: number; tutorial?: boolean; boss?: boolean;
-  atomLabels?: Record<string, string>; moleculeBonds?: string[][]; scientificCaption?: string; lastBlockChallenge?: boolean;
+  atomLabels?: Record<string, string>; wordLabels?: Record<string, string>; moleculeBonds?: string[][]; scientificCaption?: string; lastBlockChallenge?: boolean;
   movingStones?: { timeToCriticalSeconds: number; stepSeconds?: number; spawnIntervalSeconds?: number; maxActive?: number };
   slitGate?: { row: number; mode: string; openings: number[]; segments?: number[][]; movesWithStones?: boolean; splitCount?: number };
   slitGates?: { row: number; mode: string; openings: number[]; segments?: number[][]; movesWithStones?: boolean; splitCount?: number }[];
@@ -50,14 +50,26 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   const callbacksRef = useRef({ onFinish, onLeave });
   const keysRef = useRef(new Set<string>());
   const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 1, particles: 1, blocks: 0, phase: tutorial ? 0 : phase + 1, phases: tutorial ? 1 : levelsData.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0 });
-  const [tutorialIntro, setTutorialIntro] = useState(tutorial);
-  const [tutorialNotice, setTutorialNotice] = useState<{ label: string; text: string } | null>(null);
+  const [tutorialNotice, setTutorialNotice] = useState<{ label: string; text: string } | null>(() => tutorial ? { label: 'CONTROLES', text: 'Deslize para mover a plataforma.' } : null);
+  const tutorialNoticeRef = useRef(tutorialNotice);
+  const tutorialNoticeQueue = useRef<Array<{ label: string; text: string }>>([]);
+  const showTutorialNoticeRef = useRef<(notice: { label: string; text: string }) => void>(() => {});
+  const closeTutorialNoticeRef = useRef<() => void>(() => {});
   const [pauseSettingsOpen, setPauseSettingsOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement) || document.documentElement.classList.contains('game-expanded'));
   const [showMoveHint, setShowMoveHint] = useState(tutorial || phase < 10);
 
   settingsRef.current = settings;
   callbacksRef.current = { onFinish, onLeave };
+  showTutorialNoticeRef.current = (notice) => {
+    if (tutorialNoticeRef.current) tutorialNoticeQueue.current.push(notice);
+    else { tutorialNoticeRef.current = notice; setTutorialNotice(notice); }
+  };
+  closeTutorialNoticeRef.current = () => {
+    const next = tutorialNoticeQueue.current.shift() ?? null;
+    tutorialNoticeRef.current = next;
+    setTutorialNotice(next);
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -75,8 +87,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
         if (event.type === 'quantum-result') sound.play(event.result === 'success' ? 'neutrino-success' : 'neutrino-fail');
         if (event.type === 'cinematic') sound.setCinematicMode(event.active);
         if (event.type === 'tutorial-event' && tutorial) {
-          setTutorialNotice({ label: event.label, text: event.text });
-          if (engineRef.current?.status === 'playing') engineRef.current.pause();
+          showTutorialNoticeRef.current({ label: event.label, text: event.text });
         }
       },
     });
@@ -185,6 +196,12 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   }, [showMoveHint]);
 
   useEffect(() => {
+    if (!tutorialNotice) return;
+    const timer = window.setTimeout(() => closeTutorialNoticeRef.current(), 5000);
+    return () => window.clearTimeout(timer);
+  }, [tutorialNotice]);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
     const engine = engineRef.current;
     if (!canvas || !engine) return;
@@ -247,6 +264,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       <div className="canvas-wrap">
         <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label="Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas" role="application" tabIndex={0} />
         {showMoveHint && <div className="game-move-hint" aria-live="polite">{tutorial && <span className="tutorial-finger" aria-hidden="true">☝</span>}{tutorial ? 'Deslize para mover · mouse ou setas no computador' : '← Deslize para mover →'}</div>}
+        {tutorial && <button className="tutorial-skip" type="button" onClick={onTutorialSkip}>Pular tutorial</button>}
         {snapshot.lastBlockRemaining !== null && <div className={`last-block-timer${snapshot.lastBlockRemaining <= 10 ? ' is-critical' : snapshot.lastBlockRemaining <= 20 ? ' is-warning' : ''}`} role="timer" aria-live="off">{String(Math.floor(snapshot.lastBlockRemaining / 60)).padStart(2,'0')}:{String(Math.ceil(snapshot.lastBlockRemaining % 60)).padStart(2,'0')}</div>}
         {snapshot.status === 'paused' && (
           <div className="game-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
@@ -270,8 +288,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
             </div>
           </div>
         )}
-        {tutorialIntro && <div className="game-overlay tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tutorial-title"><div className="overlay-card"><p className="eyebrow">TUTORIAL · CAFÉ</p><h2 id="tutorial-title">Uma molécula em jogo</h2><p>Aprenda a rebater partículas e forme a palavra CAFÉ sobre a cafeína.</p><p>No celular, deslize; no computador, use o mouse ou as setas.</p><p><strong>Cafeína — C₈H₁₀N₄O₂</strong></p><button className="button button-primary" type="button" onClick={() => { setTutorialIntro(false); setShowMoveHint(true); soundRef.current?.unlock(); engineRef.current?.launch(); }}>Começar tutorial</button><button className="text-button" type="button" onClick={onTutorialSkip}>Pular tutorial</button></div></div>}
-        {tutorialNotice && <div className="game-overlay tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tutorial-notice-title"><div className="overlay-card"><button className="icon-button tutorial-close" type="button" aria-label="Fechar explicação" onClick={() => { setTutorialNotice(null); engineRef.current?.resume(); }}>×</button><p className="eyebrow">APRENDA JOGANDO</p><h2 id="tutorial-notice-title">{tutorialNotice.label}</h2><p>{tutorialNotice.text}</p><button className="button button-primary" type="button" onClick={() => { setTutorialNotice(null); engineRef.current?.resume(); }}>Continuar</button></div></div>}
+        {tutorialNotice && <aside className="tutorial-toast" aria-live="polite" aria-labelledby="tutorial-notice-title"><button className="tutorial-toast-close" type="button" aria-label="Fechar explicação" onClick={() => closeTutorialNoticeRef.current()}>×</button><strong id="tutorial-notice-title">{tutorialNotice.label}</strong><span>{tutorialNotice.text}</span></aside>}
         {import.meta.env.DEV && (
           <details className="diagnostics">
             <summary>Diagnóstico</summary>
@@ -279,6 +296,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
             <button type="button" onClick={() => engineRef.current?.addParticles(1)}>Adicionar partícula</button>
             <button type="button" onClick={() => engineRef.current?.setDebugRoll(7)}>Forçar sorteio 7</button>
             <button type="button" onClick={() => engineRef.current?.setDebugRoll(null)}>Desativar sorteio forçado</button>
+            <button type="button" onClick={() => { const engine = engineRef.current; if (!engine) return; engine.lives = 1; engine.releaseAllParticles(); engine.photons.length = 0; engine.neutrinos.length = 0; engine.cascade = null; engine.status = 'playing'; engine.loseParticleSet(); }}>Forçar derrota de teste</button>
           </details>
         )}
       </div>

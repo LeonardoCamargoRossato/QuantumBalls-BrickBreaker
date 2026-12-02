@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { circleRectContact, frameSeconds, paddleBounceVelocity, resolveBarrierImpact } from '../../src/game/physics/frame.js';
+import { circleRectContact, circleTriangleContact, frameSeconds, paddleBounceVelocity, resolveBarrierImpact } from '../../src/game/physics/frame.js';
 
 test('caps long frames and treats invalid durations as zero', () => {
   assert.equal(frameSeconds(16), 0.016);
@@ -25,6 +25,14 @@ test('circle contact identifies the nearest face and ignores distant blocks', ()
   const block = { x: 100, y: 100, width: 40, height: 20 };
   assert.deepEqual(circleRectContact(100, 85, 6, block, 0, 1), { nx: 0, ny: -1, overlap: 1 });
   assert.equal(circleRectContact(10, 10, 4, block), null);
+});
+
+test('triangle collision detects all three prism tips and ignores a remote particle', () => {
+  const triangle = { x: 100, y: 100, width: 40, height: 30 };
+  for (const point of [{ x: 100, y: 85 }, { x: 80, y: 115 }, { x: 120, y: 115 }]) {
+    assert.ok(circleTriangleContact(point.x, point.y, 4, triangle, 0, 1));
+  }
+  assert.equal(circleTriangleContact(160, 160, 4, triangle), null);
 });
 
 test('a draw of 7 tunnels through one eligible barrier and preserves velocity', () => {
