@@ -1,6 +1,6 @@
 import type { GameSettings } from '../../storage/progress';
 
-export type SoundName = 'launch' | 'hit' | 'break' | 'tunnel' | 'powerup' | 'victory' | 'lose' | 'radiation' | 'neutrino' | 'neutrino-impact' | 'neutrino-success' | 'neutrino-fail';
+export type SoundName = 'launch' | 'hit' | 'break' | 'tunnel' | 'powerup' | 'victory' | 'lose' | 'radiation' | 'neutrino' | 'neutrino-impact' | 'neutrino-success' | 'neutrino-fail' | 'neutrino-branch' | 'neutrino-end';
 
 const TONES: Record<SoundName, [number, number]> = {
   launch: [430, 690],
@@ -15,6 +15,8 @@ const TONES: Record<SoundName, [number, number]> = {
   'neutrino-impact': [440, 720],
   'neutrino-success': [580, 1180],
   'neutrino-fail': [410, 230],
+  'neutrino-branch': [780, 1240],
+  'neutrino-end': [620, 420],
 };
 
 // Original baroque-style chiptune phrase, composed for this game (MIDI notes).
@@ -32,6 +34,7 @@ export class SoundController {
   private masterMuted: boolean;
   private musicTimer: ReturnType<typeof setTimeout> | null = null;
   private musicIndex = 0;
+  private cinematicDuck = false;
   private lastPlayedAt = new Map<SoundName, number>();
 
   constructor(settings: GameSettings) {
@@ -43,6 +46,10 @@ export class SoundController {
     this.settings = settings;
     this.masterMuted = settings.muted;
     this.syncMusic();
+  }
+
+  setCinematicMode(active: boolean): void {
+    this.cinematicDuck = active;
   }
 
   unlock(): void {
@@ -113,7 +120,7 @@ export class SoundController {
     oscillator.type = 'square';
     oscillator.frequency.setValueAtTime(440 * 2 ** ((midi - 69) / 12), now);
     gain.gain.setValueAtTime(this.settings.musicVolume * 0.035, now);
-    gain.gain.setValueAtTime(this.settings.musicVolume * 0.035, now + MUSIC_NOTE_MS / 1000 * 0.72);
+    gain.gain.setValueAtTime(this.settings.musicVolume * 0.035 * (this.cinematicDuck ? 0.35 : 1), now + MUSIC_NOTE_MS / 1000 * 0.72);
     gain.gain.exponentialRampToValueAtTime(0.001, now + MUSIC_NOTE_MS / 1000 * 0.82);
     oscillator.connect(gain).connect(this.context!.destination);
     oscillator.start(now);

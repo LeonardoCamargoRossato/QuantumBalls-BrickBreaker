@@ -1,40 +1,34 @@
 # Fases e regras de jogo
 
-As 30 fases são declaradas em `code/src/game/levels/levels.json` e divididas em três níveis iniciantes de dez fases. Cada caractere representa uma célula: `.` vazia, `1` um acerto, `2` dois acertos, `3` três acertos, `T` uma barreira indestrutível elegível ao tunelamento, `#` uma barreira indestrutível não elegível, `F` um bloco de bomba de radiação e `N` um bloco de neutrino letal. Os IDs `phase-01` a `phase-10` e suas geometrias foram preservados.
+A campanha contém 60 fases em seis níveis de dez fases. As fases 01–30 mantêm identificadores, mapas e progresso existentes. Cada célula usa `.` vazia, `1`–`3` resistência legada, `A`–`J` pontuação (10 a 100 pontos), `T` pedra elegível a tunelamento, `#` pedra comum, `M` pedra móvel, `F` bomba de radiação e `N` neutrino letal. Blocos de pontuação separam `scoreValue`, `hp` e `blockType`; especiais e pedras nunca mostram números sobre seus ícones.
 
-| Fase | Intenção | Mecanismo principal |
-|---|---|---|
-| 01 | Introdução | controles e colisões |
-| 02 | Multiplicação | primeiros blocos resistentes |
-| 03 | Geometria | formação simétrica |
-| 04 | Barreira | primeiro tunelamento possível |
-| 05 | Rotas | corredores e caminhos alternativos |
-| 06 | Cascata | alta densidade de alvos |
-| 07 | Corredores | passagens estreitas |
-| 08 | Dois obstáculos | duas barreiras independentes |
-| 09 | Caminhos | três regiões com rotas abertas |
-| 10 | Combinação | resistência, obstáculos e densidade |
-| 11–20 | Radiação | pedras, blocos amarelos e emissão de oito fótons |
-| 21–30 | Neutrinos | pedras e interação probabilística do neutrino |
+| Nível | Fases | Dificuldade | Velocidade | Mecanismo |
+|---:|---|---|---:|---|
+| 0 | 01–10 | Iniciante | 0,70x | controles e colisões |
+| 1 | 11–20 | Iniciante | 0,80x | bomba de radiação |
+| 2 | 21–30 | Iniciante | 0,90x | neutrino letal |
+| 3 | 31–40 | Intermediário | 1,00x | pontuação e corredores de pedra |
+| 4 | 41–50 | Intermediário | 1,10x | pedras móveis, 120–75 s até linha crítica |
+| 5 | 51–60 | Intermediário | 1,20x | último bloco em 60 s |
 
-Todos os três níveis pertencem à dificuldade iniciante. A seleção mostra páginas com dez fases, permite consultar fases bloqueadas e mantém a progressão sequencial. O treinamento não interrompe a campanha; as mecânicas são explicadas opcionalmente em Como jogar.
+O progresso continua no armazenamento local existente. O nível 6 está reservado. A tela de seleção pagina as fases em grupos de dez, mostra dificuldade e velocidade reais e mantém fases bloqueadas visíveis.
 
 ## Poderes quânticos
 
-O bloco `F` emite oito fótons em direções radiais. Cada fóton segue em linha reta, remove no máximo um bloco destrutível comum e é interrompido por pedra. O bloco `N` dispara um neutrino em linha reta até o bloco disponível mais próximo, atravessando barreiras. Um sorteio único de 50% determina a destruição integral do alvo, inclusive uma pedra; a falha não causa dano.
+`F` emite quatro fótons em direções radiais; cada fóton segue em linha reta, remove no máximo um bloco destrutível comum e desaparece ao tocar uma pedra. `N` ativa uma cascata probabilística limitada a 8 gerações, 64 projéteis e 6 segundos. O primeiro alvo próximo tem 50% de chance de destruição integral; cada geração sucessiva reduz a chance pela metade. Alvos da mesma cascata são distintos. Neutrinos atravessam pedras e podem destruí-las com a mesma probabilidade; pedras intermediárias não são atingidas.
 
-Eventos especiais aplicam breve suspensão e câmera lenta, retomando a escala temporal normal. Fótons e neutrinos não contam como elétrons para o tunelamento nem para a contagem de partículas.
+Durante a cascata, elétrons, pedras e temporizadores competitivos ficam suspensos. A apresentação usa foco radial e vinheta eficiente em canvas, preservando as trajetórias; não aplica blur pesado. Depois de uma cascata inconclusiva, a partida recupera por três segundos, de 25% até a velocidade normal, enquanto pedras e cronômetro ficam pausados.
 
 ## Tunelamento probabilístico
 
-Para cada colisão elegível com exatamente uma partícula ativa, uma fonte uniforme gera um inteiro de 1 a 20. `7` atravessa; os outros 19 refletem normalmente. As tentativas são independentes e não garantem sucesso na vigésima colisão. Com duas ou mais partículas, a colisão é clássica e nenhum número é sorteado. Paredes externas e plataforma nunca são elegíveis.
+Para cada colisão elegível com exatamente uma partícula ativa, uma fonte uniforme gera um inteiro de 1 a 20. `7` atravessa; os outros 19 refletem normalmente. As tentativas são independentes. Com duas ou mais partículas, a colisão é clássica e nenhum número é sorteado. Paredes externas e plataforma nunca são elegíveis.
 
-Para sucessos consecutivos sem falha intermediária, a chance de atravessar `n` barreiras é `(1/20)^n`: 5%, 0,25%, 0,0125% e 0,000625% para uma a quatro barreiras.
+## Controles e tempo
 
-## Limite e progressão
+A plataforma fica elevada, e o controle aceita arrasto na tela, inclusive abaixo dela; a linha de perda acompanha a plataforma. Nas fases iniciais há uma instrução temporária. As pedras móveis descem em intervalos derivados do tempo configurado por fase e encerram a partida ao atingir a linha crítica. Fases 51–60 iniciam uma contagem de 60 segundos quando resta um bloco destrutível; destruir o último bloco no mesmo passo prioriza a vitória.
 
-O limite inicial é 512 partículas simultâneas. O power-up azul adiciona três; o laranja triplica o conjunto até o limite. Outros bônus disponíveis: vida extra e plataforma ampliada por 12 segundos. A fase termina quando os blocos destrutíveis acabam; barreiras permanecem. Nenhuma fase exige tunelamento para limpar seus alvos.
+O limite inicial é 512 elétrons. O power-up azul adiciona três; o laranja triplica o conjunto até o limite. Tunelamento continua opcional para limpar os alvos. A tela cheia é solicitada ao iniciar uma fase, mantendo o campo vertical; quando indisponível, a interface se expande para a janela.
 
 ## Abstração
 
-Probabilidade fixa, elegibilidade condicionada a uma partícula e metáfora de partícula são escolhas de game design. Não representam a probabilidade de uma partícula real atravessar uma barreira específica.
+Probabilidades fixas, níveis de velocidade e metáforas de partículas são escolhas de game design, não previsões da física de sistemas quânticos reais. Controles direcionais opcionais ficam documentados para uma rodada futura, sem implementação nesta versão.

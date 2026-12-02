@@ -16,7 +16,7 @@ export default function App() {
   const [phase, setPhase] = useState(0);
   const [startingScore, setStartingScore] = useState(0);
   const [startingLives, setStartingLives] = useState(3);
-  const [outcome, setOutcome] = useState<{ outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number } | null>(null);
+  const [outcome, setOutcome] = useState<{ outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number; reason?: string } | null>(null);
   const levels = useMemo(() => levelsData, []);
 
   const persist = (next: PlayerProgress) => {
@@ -25,6 +25,11 @@ export default function App() {
   };
 
   const startGame = (index: number, resume = false, score = 0, lives = 3) => {
+    const root = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (root.requestFullscreen) void root.requestFullscreen().catch(() => root.classList.add('game-expanded'));
+      else root.classList.add('game-expanded');
+    }
     const selected = Math.max(0, Math.min(levels.length - 1, index));
     setPhase(selected);
     setStartingScore(score);
@@ -34,7 +39,7 @@ export default function App() {
     setView('game');
   };
 
-  const handleFinish = (result: { outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number }) => {
+  const handleFinish = (result: { outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number; reason?: string }) => {
     setOutcome(result);
     const levelId = levels[result.levelIndex].id;
     const cleared = result.outcome === 'cleared';
@@ -53,7 +58,10 @@ export default function App() {
     if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.();
     else void document.exitFullscreen?.();
   };
-  const backHome = () => { setOutcome(null); setView('home'); };
+  const backHome = () => {
+    setOutcome(null); setView('home'); document.documentElement.classList.remove('game-expanded');
+    if (document.fullscreenElement) void document.exitFullscreen?.();
+  };
   const nextPhase = () => {
     if (!outcome || outcome.outcome !== 'cleared' || outcome.levelIndex >= levels.length - 1) return;
     startGame(outcome.levelIndex + 1, true, outcome.score, outcome.lives);
@@ -67,7 +75,7 @@ export default function App() {
           <div className="game-overlay result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
             <div className="overlay-card">
               <p className="eyebrow">{outcome.outcome === 'cleared' ? 'CAMPO LIMPO' : 'FIM DE JOGO'}</p>
-              <h2 id="result-title">{outcome.outcome === 'cleared' ? (outcome.levelIndex === levels.length - 1 ? 'Campanha concluída!' : 'Fase concluída!') : 'A partícula escapou.'}</h2>
+              <h2 id="result-title">{outcome.outcome === 'cleared' ? (outcome.levelIndex === levels.length - 1 ? 'Campanha concluída!' : 'Fase concluída!') : outcome.reason === 'timeout' ? 'Tempo esgotado!' : outcome.reason === 'stone-invasion' ? 'As pedras chegaram à plataforma!' : 'A partícula escapou.'}</h2>
               <p className="result-score">{outcome.score.toLocaleString('pt-BR')} <small>pontos</small></p>
               {outcome.outcome === 'cleared' && <p className="result-stars">{'★'.repeat(outcome.stars ?? 1)}{'☆'.repeat(3 - (outcome.stars ?? 1))}</p>}
               {outcome.outcome === 'cleared' && outcome.levelIndex < levels.length - 1 && <button className="button button-primary" type="button" onClick={nextPhase}>Próxima fase <span aria-hidden="true">→</span></button>}

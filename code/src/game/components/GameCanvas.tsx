@@ -12,7 +12,7 @@ interface GameCanvasProps {
   initialLives: number;
   settings: GameSettings;
   onSettingsChange: (settings: GameSettings) => void;
-  onFinish: (result: { outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number }) => void;
+  onFinish: (result: { outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number; reason?: string }) => void;
   onLeave: () => void;
 }
 
@@ -25,6 +25,9 @@ interface Snapshot {
   phase: number;
   phases: number;
   stats: { collisions: number; tunnelAttempts: number; tunnelSuccesses: number };
+  lastBlockRemaining: number | null;
+  cascade: { active: boolean; generation: number; activeNeutrinos: number };
+  recoveryRemaining: number;
 }
 
 export function GameCanvas({ phase, initialScore, initialLives, settings, onSettingsChange, onFinish, onLeave }: GameCanvasProps) {
@@ -34,8 +37,10 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
   const settingsRef = useRef(settings);
   const callbacksRef = useRef({ onFinish, onLeave });
   const keysRef = useRef(new Set<string>());
-  const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 3, particles: 1, blocks: 0, phase: phase + 1, phases: levelsData.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 } });
+  const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 3, particles: 1, blocks: 0, phase: phase + 1, phases: levelsData.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0 });
   const [pauseSettingsOpen, setPauseSettingsOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement));
+  const [showMoveHint, setShowMoveHint] = useState(phase < 10);
 
   settingsRef.current = settings;
   callbacksRef.current = { onFinish, onLeave };
@@ -54,6 +59,7 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
         if (event.type === 'quantum-tunneling') sound.play('tunnel');
         if (event.type === 'powerup') sound.play('powerup');
         if (event.type === 'quantum-result') sound.play(event.result === 'success' ? 'neutrino-success' : 'neutrino-fail');
+        if (event.type === 'cinematic') sound.setCinematicMode(event.active);
       },
     });
     engineRef.current = engine;
@@ -127,6 +133,8 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
         frame = requestAnimationFrame(draw);
       }
     };
+    const onFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement) || document.documentElement.classList.contains('game-expanded'));
+    document.addEventListener('fullscreenchange', onFullscreenChange);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
@@ -139,6 +147,7 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
       sound.dispose();
       engineRef.current = null;
       soundRef.current = null;
@@ -148,6 +157,11 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
   useEffect(() => {
     soundRef.current?.configure(settings);
   }, [settings]);
+
+  useEffect(() => {
+    const timer = showMoveHint ? window.setTimeout(() => setShowMoveHint(false), 5000) : null;
+    return () => { if (timer !== null) window.clearTimeout(timer); };
+  }, [showMoveHint]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -164,9 +178,11 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
   const onPointerMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     engineRef.current?.setTarget(event.clientX - rect.left);
+    setShowMoveHint(false);
   };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* pointer capture is optional */ }
     soundRef.current?.unlock();
     const rect = event.currentTarget.getBoundingClientRect();
     engineRef.current?.setTarget(event.clientX - rect.left);
@@ -185,9 +201,13 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
   };
 
   const fullscreen = () => {
-    const wrapper = canvasRef.current?.parentElement;
-    if (!document.fullscreenElement) void wrapper?.requestFullscreen?.();
-    else void document.exitFullscreen?.();
+    const root = document.documentElement;
+    if (document.fullscreenElement || root.classList.contains('game-expanded')) {
+      if (document.fullscreenElement) void document.exitFullscreen?.();
+      root.classList.remove('game-expanded'); setIsFullscreen(false);
+    } else if (root.requestFullscreen) {
+      void root.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => { root.classList.add('game-expanded'); setIsFullscreen(true); });
+    } else { root.classList.add('game-expanded'); setIsFullscreen(true); }
   };
 
   const toggleMasterMute = () => onSettingsChange({ ...settings, muted: !settings.muted });
@@ -200,12 +220,14 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
         <div className="hud-metric"><span>PONTOS</span><strong>{snapshot.score.toLocaleString('pt-BR')}</strong></div>
         <div className="hud-metric hud-lives"><span>VIDAS</span><strong aria-label={`${snapshot.lives} vidas`}>{'●'.repeat(Math.max(0, snapshot.lives))}<i>{'○'.repeat(Math.max(0, 3 - snapshot.lives))}</i></strong></div>
         <div className="hud-metric hud-particles"><span>PARTÍCULAS</span><strong>{snapshot.particles}<small> / 512</small></strong></div>
-        <button className="icon-button" type="button" onClick={fullscreen} aria-label="Tela cheia" title="Tela cheia">⛶</button>
+        <button className="icon-button" type="button" onClick={fullscreen} aria-label={isFullscreen ? 'Sair da tela cheia' : 'Entrar em tela cheia'} title={isFullscreen ? 'Sair da tela cheia' : 'Entrar em tela cheia'}>{isFullscreen ? '↙' : '⛶'}</button>
         <button className="icon-button" type="button" onClick={toggleMasterMute} aria-label={settings.muted ? 'Ativar áudio' : 'Silenciar áudio'} title={settings.muted ? 'Ativar áudio' : 'Silenciar áudio'}>{settings.muted ? '🔇' : '🔊'}</button>
         <button className="icon-button" type="button" onClick={togglePause} aria-label={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'} title={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'}>{snapshot.status === 'paused' ? '▶' : 'Ⅱ'}</button>
       </header>
       <div className="canvas-wrap">
         <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label="Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas" role="application" tabIndex={0} />
+        {showMoveHint && <div className="game-move-hint" aria-live="polite">← Deslize para mover →</div>}
+        {snapshot.lastBlockRemaining !== null && <div className={`last-block-timer${snapshot.lastBlockRemaining <= 10 ? ' is-critical' : snapshot.lastBlockRemaining <= 20 ? ' is-warning' : ''}`} role="timer" aria-live="off">{String(Math.floor(snapshot.lastBlockRemaining / 60)).padStart(2,'0')}:{String(Math.ceil(snapshot.lastBlockRemaining % 60)).padStart(2,'0')}</div>}
         {snapshot.status === 'paused' && (
           <div className="game-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
             <div className="overlay-card">

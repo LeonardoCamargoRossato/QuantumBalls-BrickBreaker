@@ -3,26 +3,23 @@ import assert from 'node:assert/strict';
 import levels from '../../src/game/levels/levels.json' with { type: 'json' };
 import { MAX_PARTICLES, QuantumBreakoutEngine } from '../../src/game/engine/QuantumBreakoutEngine.js';
 
-test('thirty declarative phases have stable unique ids, level grouping and destructible targets', () => {
-  assert.equal(levels.length, 30);
-  assert.equal(new Set(levels.map((level) => level.id)).size, 30);
-  assert.equal(new Set(levels.map((level) => level.layout.join('|'))).size, 30);
-  for (const level of levels) {
-    assert.ok(level.layout.some((row) => /[1-3]/.test(row)), `${level.id} has no destructible target`);
-  }
-  assert.deepEqual(levels.slice(0, 10).map((level) => level.campaignLevel), Array(10).fill(0));
-  assert.deepEqual(levels.slice(10, 20).map((level) => level.campaignLevel), Array(10).fill(1));
-  assert.deepEqual(levels.slice(20).map((level) => level.campaignLevel), Array(10).fill(2));
+test('sixty declarative phases preserve identifiers, grouping and unique layouts', () => {
+  assert.equal(levels.length, 60);
+  assert.equal(new Set(levels.map((level) => level.id)).size, 60);
+  assert.equal(new Set(levels.map((level) => level.layout.join('|'))).size, 60);
+  for (const level of levels) assert.ok(level.layout.some((row) => /[1-3A-J]/.test(row)), `${level.id} has no destructible target`);
+  for (let group = 0; group < 6; group += 1) assert.deepEqual(levels.slice(group * 10, group * 10 + 10).map((level) => level.campaignLevel), Array(10).fill(group));
+  for (const level of levels.slice(20)) assert.ok((level.layout.join('').match(/N/g) ?? []).length <= 2, `${level.id} has too many original neutrinos`);
 });
 
-test('radiation block emits eight one-hit photons and the neutrino resolves deterministically', () => {
+test('radiation emits four one-hit photons and neutrino resolves deterministically', () => {
   const bomb = new QuantumBreakoutEngine(levels, { random: () => 0.99 });
   bomb.startLevel(10);
   const radiation = bomb.blocks.find((block) => block.special === 'radiation');
   assert.ok(radiation);
   bomb.destroyBlock(radiation);
-  assert.equal(bomb.photons.length, 8);
-  assert.ok(bomb.cinematic && bomb.cinematic.suspension === 150);
+  assert.equal(bomb.photons.length, 4);
+  assert.equal(bomb.cinematic, null);
   const common = bomb.blocks.find((block) => !block.indestructible && !block.special);
   bomb.photons = [{ x: common.x, y: common.y, vx: 120, vy: 0, radius: 5, life: 1 }];
   bomb.updateSpecialProjectiles(1 / 120);
@@ -46,9 +43,10 @@ test('radiation block emits eight one-hit photons and the neutrino resolves dete
 
   const stoneGame = new QuantumBreakoutEngine(levels, { random: () => 0.1 });
   stoneGame.startLevel(20);
-  const stone = stoneGame.blocks.find((block) => block.indestructible);
+  const stone = stoneGame.blocks.find((block) => block.tunnelable);
   assert.ok(stone);
-  stoneGame.neutrinos = [{ x: stone.x - 1, y: stone.y, vx: 520, vy: 0, target: stone, life: 1 }];
+  stoneGame.neutrinos = [{ x: stone.x - 1, y: stone.y, vx: 520, vy: 0, target: stone, life: 1, generation: 0 }];
+  stoneGame.cascade = { id: 'stone-test', elapsed: 0, generated: 1, targeted: new Set([stone.id]), cleared: false };
   stoneGame.updateSpecialProjectiles(1 / 120);
   assert.equal(stoneGame.blocks.includes(stone), false);
 
@@ -217,4 +215,66 @@ test('clear and defeat states are reported to the application', () => {
   engine.step(1 / 120);
   assert.equal(engine.status, 'lost');
   assert.equal(results[1].outcome, 'lost');
+});
+
+test('intermediate levels apply real speed, unique block scores and temporary cascade recovery', () => {
+  const engine = new QuantumBreakoutEngine(levels, { random: () => 0.1 });
+  for (let group = 0; group < 6; group += 1) {
+    engine.startLevel(group * 10);
+    assert.equal(engine.ballSpeed(), engine.height * 0.47 * [0.7, 0.8, 0.9, 1, 1.1, 1.2][group]);
+  }
+  engine.startLevel(30);
+  const scored = engine.blocks.find((block) => block.scoreValue === 50);
+  assert.ok(scored && scored.hp === 1 && scored.blockType === 'common');
+  const original = engine.score;
+  engine.destroyBlock(scored);
+  engine.destroyBlock(scored);
+  assert.equal(engine.score, original + 50);
+
+  engine.startLevel(20);
+  engine.blocks = engine.blocks.filter((block) => block.special === 'neutrino' || block.tunnelable);
+  engine.grid = engine.grid.map((row) => row.map((block) => block && (block.special === 'neutrino' || block.tunnelable) ? block : null));
+  const source = engine.blocks.find((block) => block.special === 'neutrino');
+  engine.fireLethalNeutrino(source.x, source.y, source);
+  assert.equal(engine.neutrinos.length, 1);
+  const shot = engine.neutrinos[0];
+  assert.equal(shot.generation, 0);
+  const target = shot.target;
+  shot.x = target.x; shot.y = target.y;
+  engine.updateSpecialProjectiles(1 / 120);
+  for (let i = 0; engine.cascade && i < 100; i += 1) {
+    const next = engine.neutrinos[0];
+    if (next) { next.x = next.target.x; next.y = next.target.y; }
+    engine.updateSpecialProjectiles(1 / 120);
+  }
+  if (engine.cascade?.cleared) engine.cascade.cleared = false;
+  if (engine.cascade) engine.endNeutrinoCascade();
+  assert.equal(engine.cascade, null);
+  assert.equal(engine.speedFactor, 0.25);
+  engine.status = 'playing';
+  engine.updateRecovery(1.5);
+  assert.ok(engine.speedFactor > 0.25 && engine.speedFactor < 1);
+  engine.updateRecovery(1.5);
+  assert.equal(engine.speedFactor, 1);
+});
+
+test('moving stones and final-block timer respect configured gameplay time', () => {
+  const stones = new QuantumBreakoutEngine(levels, { random: () => 0.9 });
+  stones.startLevel(40);
+  const stone = stones.blocks.find((block) => block.moving);
+  assert.ok(stone && stone.moveInterval > 0);
+  const previousRow = stone.row;
+  stones.updateMovingStones(stone.moveInterval + 0.01);
+  assert.equal(stone.row, previousRow + 1);
+
+  const timed = new QuantumBreakoutEngine(levels, { random: () => 0.9 });
+  timed.startLevel(50);
+  timed.blocks.filter((block) => !block.indestructible).slice(1).forEach((block) => timed.destroyBlock(block));
+  assert.equal(timed.lastBlockRemaining, 60);
+  timed.updateLastBlockTimer(59);
+  assert.equal(timed.status, 'ready');
+  timed.status = 'playing';
+  timed.updateLastBlockTimer(1);
+  assert.equal(timed.status, 'lost');
+  assert.equal(timed.endReason, 'timeout');
 });
