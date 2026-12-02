@@ -10,8 +10,9 @@ test('seventy declarative phases preserve identifiers, grouping and unique layou
   for (const level of levels) assert.ok(level.layout.some((row) => /[1-3A-J]/.test(row)), `${level.id} has no destructible target`);
   for (let group = 0; group < 7; group += 1) assert.deepEqual(levels.slice(group * 10, group * 10 + 10).map((level) => level.campaignLevel), Array(10).fill(group));
   for (const level of levels.slice(20)) assert.ok((level.layout.join('').match(/N/g) ?? []).length <= 2, `${level.id} has too many original neutrinos`);
-  assert.ok(levels.slice(50, 60).every((level) => level.slitGate?.splitCount === 5 && level.lastBlockChallenge));
+  assert.ok(levels.slice(50, 60).every((level) => level.lastBlockChallenge));
   assert.ok(levels.slice(60).every((level) => level.layout.join('').includes('P')));
+  assert.ok(levels.every((level) => Object.keys(level.guaranteedPowerups ?? {}).length <= 3));
 });
 
 test('tutorial, density, stone counts and diffraction boss configuration stay in campaign scope', () => {
@@ -21,14 +22,24 @@ test('tutorial, density, stone counts and diffraction boss configuration stay in
   assert.ok(levels.slice(30, 40).reduce((sum, level) => sum + targets(level), 0) >= Math.ceil(106 * 2));
   for (let phase = 41; phase <= 50; phase += 1) assert.equal((levels[phase - 1].layout.join('').match(/M/g) ?? []).length, phase - 40);
   assert.ok(levels.slice(49).every((level) => (level.layout.join('').match(/M/g) ?? []).length >= 10));
-  assert.ok(levels.slice(50, 59).every((level) => (level.slitGate.openings.length >= 2 && level.slitGate.segments.length > 0)));
-  assert.ok(levels.slice(53, 56).every((level) => level.slitGate.mode === 'double' && level.slitGate.openings.length === 2));
+  const gates = (level) => level.slitGates ?? (level.slitGate ? [level.slitGate] : []);
+  assert.ok(levels.every((level) => gates(level).length <= 3));
+  assert.ok(levels.every((level) => gates(level).every((gate) => gate.segments.every(([first, last]) => last - first + 1 <= 6))));
+  const doubleSlit = levels[53].slitGate;
+  assert.equal(doubleSlit.mode, 'double');
+  assert.equal(doubleSlit.openings.length, 2);
+  assert.ok(doubleSlit.segments[0][1] - doubleSlit.segments[0][0] + 1 <= 6);
   assert.equal(levels[59].boss, true);
-  assert.deepEqual(levels[59].slitGate.openings.length, 3);
-  assert.deepEqual(levels[59].slitGate.segments, [[-1, 12]]);
-  assert.ok(levels.slice(60).every((level) => level.layout.join('').includes('P') && level.slitGate));
-  assert.ok(levels.slice(50, 56).every((level) => level.slitGate.movesWithStones));
-  assert.ok(levels.slice(50, 59).every((level) => level.slitGate.mode === 'double' ? level.slitGate.openings.length === 2 : level.slitGate.openings.length >= 3));
+  assert.equal(levels[59].slitGates.length, 3);
+  assert.ok(levels[59].slitGates.every((gate) => gate.segments[0][1] - gate.segments[0][0] + 1 <= 6));
+  assert.ok(levels.slice(60).every((level) => level.layout.join('').includes('P')));
+  assert.ok(levels.slice(50).filter((level) => gates(level).length).length < 10);
+  assert.ok(levels.slice(50).every((level) => (level.guaranteedPowerups && Object.values(level.guaranteedPowerups).filter((kind) => ['add-three', 'triple'].includes(kind)).length <= 3)));
+  assert.ok(levels.slice(10).every((level) => (level.layout.join('').match(/F/g) ?? []).length <= 3));
+  assert.ok(levels.slice(20).every((level) => (level.layout.join('').match(/N/g) ?? []).length <= 2));
+  assert.ok(levels.slice(60).every((level) => (level.layout.join('').match(/P/g) ?? []).length === 2));
+  assert.equal(levels[57].staticStoneFormation, 'ricochet-chamber');
+  assert.equal(levels[57].staticFormationPolicy.entrance, 'bottom-center');
   for (const level of levels.slice(20, 30)) assert.ok(level.layout.join('').includes('F'), `${level.id} should retain radiation access`);
   for (const level of levels.slice(60, 70)) assert.ok(level.layout.join('').includes('N'), `${level.id} should retain neutrino access`);
   for (const level of [levels[51], levels[55], levels[64], levels[65]]) assert.ok(Object.keys(level.wordLabels ?? {}).length > 0, `${level.id} should show molecule letters`);
@@ -106,6 +117,7 @@ test('slit diffraction splits into five reduced-force mini-particles once', () =
   engine.step(1 / 120);
   assert.equal(engine.particles.length, 5);
   assert.ok(engine.particles.every((particle) => particle.diffractionUsed && particle.damage === 0.2 && particle.radius < originalRadius));
+  assert.equal(engine.particles.filter((particle) => particle.lifeRemaining == null).length, 1, 'one reduced-force particle remains playable after the temporary fan');
   assert.equal(engine.particles.reduce((sum, particle) => sum + particle.damage, 0), 1);
   assert.ok(engine.effects.some((effect) => effect.label === 'Difração quântica'));
   assert.ok(events.some((event) => event.type === 'sound' && event.tone === 'diffraction'));
@@ -119,7 +131,7 @@ test('already diffracted particles still collide with solid slit-gate sections',
   const gate = engine.slitGates[0];
   const gateY = engine.cell.top + gate.row * engine.cell.height;
   particle.diffractionUsed = true;
-  particle.x = engine.cell.left + engine.cell.width * 0.5;
+  particle.x = engine.cell.left + engine.cell.width * gate.openings[0] + engine.cell.width * 0.9;
   particle.y = gateY - 2;
   particle.vy = -200;
   assert.equal(engine.resolveSlitGate(particle, gateY + 2, 0), true);
@@ -326,7 +338,17 @@ test('engine emits one quantum event only after a successful collision on a mark
   engine.resolveNearbyBlocks(ball);
   assert.equal(engine.stats.tunnelAttempts, 1);
   assert.equal(engine.stats.tunnelSuccesses, 1);
-  assert.equal(draws, 1);
+  const firstContactX = ball.x, firstContactY = ball.y;
+  engine.resolveNearbyBlocks(ball);
+  assert.equal(engine.stats.tunnelAttempts, 1, 'remaining overlap is one physical contact, not another lottery');
+  engine.setDebugRoll(1);
+  assert.equal(draws, 2);
+  ball.barrierContacts.clear();
+  ball.x = barrier.x; ball.y = barrier.y;
+  engine.resolveNearbyBlocks(ball);
+  assert.equal(engine.stats.tunnelAttempts, 2, 'a new physical contact gets an independent lottery');
+  ball.x = firstContactX; ball.y = firstContactY;
+  assert.equal(draws, 2);
   assert.equal(events.filter((event) => event.type === 'quantum-tunneling').length, 1);
   assert.equal(barrier.indestructible, true);
   assert.equal(barrier.hp, Infinity);

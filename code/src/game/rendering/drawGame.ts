@@ -68,6 +68,17 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     ctx.save(); ctx.strokeStyle = 'rgba(182,225,255,.56)'; ctx.lineWidth = 2;
     for (const [from, to] of level.moleculeBonds) {
       const [r1,c1] = from.split(',').map(Number); const [r2,c2] = to.split(',').map(Number);
+      const atomExists = (row: number, column: number) => engine.blocks.some((block) => block.row === row && block.column === column && !block.indestructible);
+      if (!atomExists(r1, c1) || !atomExists(r2, c2)) continue;
+      let blockedBond = false;
+      const samples = Math.max(Math.abs(r2 - r1), Math.abs(c2 - c1)) * 3;
+      for (let step = 1; step < samples; step += 1) {
+        const t = step / samples;
+        const row = Math.round(r1 + (r2 - r1) * t), column = Math.round(c1 + (c2 - c1) * t);
+        if ((row === r1 && column === c1) || (row === r2 && column === c2)) continue;
+        if (engine.blocks.some((block) => block.row === row && block.column === column)) { blockedBond = true; break; }
+      }
+      if (blockedBond) continue;
       ctx.beginPath(); ctx.moveTo(engine.cell.left+(c1+.5)*engine.cell.width, engine.cell.top+(r1+.5)*engine.cell.height); ctx.lineTo(engine.cell.left+(c2+.5)*engine.cell.width, engine.cell.top+(r2+.5)*engine.cell.height); ctx.stroke();
     }
     ctx.restore();
@@ -243,8 +254,6 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     ctx.fillText(effect.label ?? 'Tunelamento quântico!', effect.x, effect.y - 18 - rise);
     ctx.restore();
   }
-
-  if (level?.scientificCaption) { ctx.save(); ctx.fillStyle='rgba(221,238,255,.7)'; ctx.font=`600 ${Math.max(10,Math.min(13,width*.033))}px system-ui`; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(level.scientificCaption,width/2,height*.56); ctx.restore(); }
 
   if (engine.status === 'ready') {
     ctx.save();
