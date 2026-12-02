@@ -296,9 +296,9 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
             <button type="button" onClick={() => engineRef.current?.addParticles(1)}>Adicionar partícula</button>
             <button type="button" onClick={() => engineRef.current?.setDebugRoll(7)}>Forçar sorteio 7</button>
             <button type="button" onClick={() => engineRef.current?.setDebugRoll(null)}>Desativar sorteio forçado</button>
-            <button type="button" onClick={() => { const engine = engineRef.current; if (!engine) return; engine.lives = 1; engine.releaseAllParticles(); engine.photons.length = 0; engine.neutrinos.length = 0; engine.cascade = null; engine.status = 'playing'; engine.loseParticleSet(); }}>Forçar derrota de teste</button>
           </details>
         )}
+        {(import.meta.env.DEV || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && <button className="diagnostics-test-trigger" type="button" onClick={() => { const engine = engineRef.current; if (!engine) return; engine.lives = 1; engine.releaseAllParticles(); engine.photons.length = 0; engine.neutrinos.length = 0; engine.cascade = null; engine.status = 'playing'; engine.loseParticleSet(); }}>Forçar derrota de teste</button>}
       </div>
       <footer className="game-controls-hint"><span>Mouse ou toque: mover plataforma</span><span>← → / A D: mover</span><span>Espaço: lançar</span><span>Esc / P: pausar</span></footer>
     </section>
