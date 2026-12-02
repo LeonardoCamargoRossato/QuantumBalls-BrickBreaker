@@ -27,7 +27,10 @@ export default function App() {
   const startGame = (index: number, resume = false, score = 0, lives = 3) => {
     const root = document.documentElement;
     if (!document.fullscreenElement) {
-      if (root.requestFullscreen) void root.requestFullscreen().catch(() => root.classList.add('game-expanded'));
+      if (root.requestFullscreen) void root.requestFullscreen().catch(() => {
+        root.classList.add('game-expanded');
+        window.dispatchEvent(new Event('game-expanded'));
+      });
       else root.classList.add('game-expanded');
     }
     const selected = Math.max(0, Math.min(levels.length - 1, index));
