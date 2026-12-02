@@ -97,7 +97,7 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
     frame = requestAnimationFrame(draw);
 
     const pauseToggle = () => {
-      if (engine.status === 'playing') engine.pause();
+      if (engine.status === 'playing' || engine.status === 'ready') engine.pause();
       else if (engine.status === 'paused') engine.resume();
     };
     const onKeyDown = (event: KeyboardEvent) => {
@@ -174,7 +174,7 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
   const togglePause = () => {
     const engine = engineRef.current;
     if (!engine) return;
-    if (engine.status === 'playing') engine.pause();
+    if (engine.status === 'playing' || engine.status === 'ready') engine.pause();
     else if (engine.status === 'paused') engine.resume();
   };
 

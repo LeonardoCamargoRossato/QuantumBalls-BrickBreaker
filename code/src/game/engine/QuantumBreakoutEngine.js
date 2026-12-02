@@ -36,6 +36,7 @@ export class QuantumBreakoutEngine {
     this.lives = 3;
     this.levelIndex = 0;
     this.status = 'ready';
+    this.pausedFromStatus = null;
     this.stats = { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 };
     this.levelScore = 0;
     this.paddle = { x: 400, y: 640, width: 112, height: 14, targetX: 400 };
@@ -153,6 +154,7 @@ export class QuantumBreakoutEngine {
     this.stats = { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 };
     this.layoutLevel(index);
     this.status = 'ready';
+    this.pausedFromStatus = null;
     this.spawnParticle(true);
     this.emitSnapshot();
   }
@@ -176,12 +178,18 @@ export class QuantumBreakoutEngine {
   }
 
   pause() {
-    if (this.status === 'playing') this.status = 'paused';
+    if (this.status === 'playing' || this.status === 'ready') {
+      this.pausedFromStatus = this.status;
+      this.status = 'paused';
+    }
     this.emitSnapshot();
   }
 
   resume() {
-    if (this.status === 'paused') this.status = 'playing';
+    if (this.status === 'paused') {
+      this.status = this.pausedFromStatus ?? 'playing';
+      this.pausedFromStatus = null;
+    }
     this.emitSnapshot();
   }
 

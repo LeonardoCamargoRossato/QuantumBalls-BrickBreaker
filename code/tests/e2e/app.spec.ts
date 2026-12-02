@@ -17,7 +17,7 @@ test('home offers a playable game and the canvas can be paused and resumed', asy
 
 test('phase selection shows ten levels and only unlocked phases can start', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'Fases' }).click();
+  await page.getByRole('button', { name: 'Fases', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Selecione uma fase' })).toBeVisible();
   await expect(page.locator('.level-card')).toHaveCount(10);
   await expect(page.getByRole('button', { name: /Fase 2 bloqueada/i })).toBeDisabled();
@@ -28,14 +28,14 @@ test('phase selection shows ten levels and only unlocked phases can start', asyn
 test('settings persist locally and the app uses only the complete Portuguese locale', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Configurações' }).click();
-  await page.getByLabel('Efeitos sonoros').uncheck();
-  await page.getByLabel('Trilha sonora chiptune').uncheck();
+  await page.getByRole('checkbox', { name: 'Ativar efeitos sonoros' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Ativar trilha sonora' }).uncheck();
   await page.getByLabel('Volume da música').fill('0.4');
   await page.getByRole('button', { name: 'Silenciar tudo' }).click();
   await page.reload();
   await page.getByRole('button', { name: 'Configurações' }).click();
-  await expect(page.getByLabel('Efeitos sonoros')).not.toBeChecked();
-  await expect(page.getByLabel('Trilha sonora chiptune')).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Ativar efeitos sonoros' })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Ativar trilha sonora' })).not.toBeChecked();
   await expect(page.getByLabel('Volume da música')).toHaveValue('0.4');
   await expect(page.getByRole('button', { name: 'Ativar áudio' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: /Idioma ativo: português do Brasil/ })).toBeDisabled();

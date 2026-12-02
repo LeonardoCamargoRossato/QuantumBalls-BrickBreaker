@@ -45,6 +45,17 @@ test('a low-cost deterministic update keeps the game in a valid state', () => {
   assert.ok(['playing', 'ready', 'lost', 'cleared'].includes(engine.status));
 });
 
+test('pause and resume preserve an unlaunched particle in the ready state', () => {
+  const engine = new QuantumBreakoutEngine(levels);
+  engine.startLevel(0);
+  engine.pause();
+  assert.equal(engine.status, 'paused');
+  engine.resume();
+  assert.equal(engine.status, 'ready');
+  assert.equal(engine.particles.length, 1);
+  assert.equal(engine.particles[0].attached, true);
+});
+
 test('resizing preserves destroyed blocks and remaining hit points', () => {
   const engine = new QuantumBreakoutEngine(levels);
   engine.startLevel(1);
