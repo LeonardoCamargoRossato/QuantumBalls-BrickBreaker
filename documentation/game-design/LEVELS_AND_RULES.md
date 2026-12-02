@@ -1,6 +1,6 @@
 # Fases e regras de jogo
 
-As 10 fases são declaradas em `code/src/game/levels/levels.json`. Cada caractere representa uma célula: `.` vazia, `1` um acerto, `2` dois acertos, `3` três acertos, `T` uma barreira indestrutível elegível e `#` uma barreira indestrutível não elegível.
+As 30 fases são declaradas em `code/src/game/levels/levels.json` e divididas em três níveis iniciantes de dez fases. Cada caractere representa uma célula: `.` vazia, `1` um acerto, `2` dois acertos, `3` três acertos, `T` uma barreira indestrutível elegível ao tunelamento, `#` uma barreira indestrutível não elegível, `F` um bloco de bomba de radiação e `N` um bloco de neutrino letal. Os IDs `phase-01` a `phase-10` e suas geometrias foram preservados.
 
 | Fase | Intenção | Mecanismo principal |
 |---|---|---|
@@ -14,6 +14,16 @@ As 10 fases são declaradas em `code/src/game/levels/levels.json`. Cada caracter
 | 08 | Dois obstáculos | duas barreiras independentes |
 | 09 | Caminhos | três regiões com rotas abertas |
 | 10 | Combinação | resistência, obstáculos e densidade |
+| 11–20 | Radiação | pedras, blocos amarelos e emissão de oito fótons |
+| 21–30 | Neutrinos | pedras e interação probabilística do neutrino |
+
+Todos os três níveis pertencem à dificuldade iniciante. A seleção mostra páginas com dez fases, permite consultar fases bloqueadas e mantém a progressão sequencial. O treinamento não interrompe a campanha; as mecânicas são explicadas opcionalmente em Como jogar.
+
+## Poderes quânticos
+
+O bloco `F` emite oito fótons em direções radiais. Cada fóton segue em linha reta, remove no máximo um bloco destrutível comum e é interrompido por pedra. O bloco `N` dispara um neutrino em linha reta até o bloco disponível mais próximo, atravessando barreiras. Um sorteio único de 50% determina a destruição integral do alvo, inclusive uma pedra; a falha não causa dano.
+
+Eventos especiais aplicam breve suspensão e câmera lenta, retomando a escala temporal normal. Fótons e neutrinos não contam como elétrons para o tunelamento nem para a contagem de partículas.
 
 ## Tunelamento probabilístico
 

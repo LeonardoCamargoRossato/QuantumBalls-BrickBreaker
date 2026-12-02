@@ -46,12 +46,14 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
     const sound = new SoundController(settingsRef.current);
     soundRef.current = sound;
     const engine = new QuantumBreakoutEngine(levelsData, {
+      reducedMotion: settingsRef.current.reducedMotion,
       onSnapshot: (next) => setSnapshot(next as Snapshot),
       onEnd: (result) => callbacksRef.current.onFinish(result),
       onEvent: (event) => {
         if (event.type === 'sound') sound.play(event.tone as Parameters<SoundController['play']>[0]);
         if (event.type === 'quantum-tunneling') sound.play('tunnel');
         if (event.type === 'powerup') sound.play('powerup');
+        if (event.type === 'quantum-result') sound.play(event.result === 'success' ? 'neutrino-success' : 'neutrino-fail');
       },
     });
     engineRef.current = engine;

@@ -6,12 +6,13 @@
 
 ## Entidades
 
-- Partículas genéricas com raio, velocidade e estado de lançamento.
+- Elétrons azuis com raio, velocidade e estado de lançamento; fótons amarelos de uso único e neutrinos cianos com alvo explícito são coleções próprias.
 - Plataforma com posição-alvo e largura temporária.
 - Blocos destrutíveis com pontos de resistência.
 - Barreiras indestrutíveis com `indestructible`, `tunnelable`, `barrierId` e `thickness`.
 - Power-ups que caem e são coletados pela plataforma.
 - Efeitos temporários de sucesso de tunelamento, separados das entidades físicas.
+- Efeitos quânticos temporizados e câmera lenta limitada, cancelados ao reiniciar a fase.
 
 ## Busca espacial e escala
 
@@ -20,6 +21,10 @@ As fases são grades declarativas. Para cada partícula, o motor consulta as cé
 ## Tunelamento
 
 `resolveBarrierImpact` é uma regra pura. O motor chama a fonte aleatória somente em uma colisão com barreira elegível enquanto existe uma única partícula ativa. O sucesso reposiciona a partícula do outro lado pela normal de contato, preserva sua velocidade e emite um evento. Um contato posterior é outro sorteio independente.
+
+## Campanha e poderes
+
+`levels.json` declara 30 fases, agrupadas pelos campos `globalNumber`, `campaignLevel`, `difficulty` e `specialPowers`. `F` emite oito fótons que param na primeira colisão; `N` mira no bloco mais próximo e atravessa barreiras. O neutrino faz um sorteio uniforme por ativação e pode destruir integralmente qualquer alvo, inclusive uma pedra. Essas entidades não entram na lista de elétrons ativos. A persistência continua usando a mesma chave e os identificadores das dez fases originais.
 
 ## Responsividade
 

@@ -3,12 +3,67 @@ import assert from 'node:assert/strict';
 import levels from '../../src/game/levels/levels.json' with { type: 'json' };
 import { MAX_PARTICLES, QuantumBreakoutEngine } from '../../src/game/engine/QuantumBreakoutEngine.js';
 
-test('ten declarative phases have stable unique ids and destructible targets', () => {
-  assert.equal(levels.length, 10);
-  assert.equal(new Set(levels.map((level) => level.id)).size, 10);
+test('thirty declarative phases have stable unique ids, level grouping and destructible targets', () => {
+  assert.equal(levels.length, 30);
+  assert.equal(new Set(levels.map((level) => level.id)).size, 30);
+  assert.equal(new Set(levels.map((level) => level.layout.join('|'))).size, 30);
   for (const level of levels) {
     assert.ok(level.layout.some((row) => /[1-3]/.test(row)), `${level.id} has no destructible target`);
   }
+  assert.deepEqual(levels.slice(0, 10).map((level) => level.campaignLevel), Array(10).fill(0));
+  assert.deepEqual(levels.slice(10, 20).map((level) => level.campaignLevel), Array(10).fill(1));
+  assert.deepEqual(levels.slice(20).map((level) => level.campaignLevel), Array(10).fill(2));
+});
+
+test('radiation block emits eight one-hit photons and the neutrino resolves deterministically', () => {
+  const bomb = new QuantumBreakoutEngine(levels, { random: () => 0.99 });
+  bomb.startLevel(10);
+  const radiation = bomb.blocks.find((block) => block.special === 'radiation');
+  assert.ok(radiation);
+  bomb.destroyBlock(radiation);
+  assert.equal(bomb.photons.length, 8);
+  assert.ok(bomb.cinematic && bomb.cinematic.suspension === 150);
+  const common = bomb.blocks.find((block) => !block.indestructible && !block.special);
+  bomb.photons = [{ x: common.x, y: common.y, vx: 120, vy: 0, radius: 5, life: 1 }];
+  bomb.updateSpecialProjectiles(1 / 120);
+  assert.equal(bomb.blocks.includes(common), false);
+  assert.equal(bomb.photons.length, 0);
+
+  const events = [];
+  const engine = new QuantumBreakoutEngine(levels, { random: () => 0.1, onEvent: (event) => events.push(event) });
+  engine.startLevel(20);
+  const neutrinoBlock = engine.blocks.find((block) => block.special === 'neutrino');
+  engine.grid[neutrinoBlock.row][neutrinoBlock.column] = null;
+  engine.blocks.splice(engine.blocks.indexOf(neutrinoBlock), 1);
+  engine.fireLethalNeutrino(neutrinoBlock.x, neutrinoBlock.y, neutrinoBlock);
+  const projectile = engine.neutrinos[0];
+  assert.ok(projectile);
+  const target = projectile.target;
+  projectile.x = target.x; projectile.y = target.y;
+  engine.updateSpecialProjectiles(1 / 120);
+  assert.equal(engine.blocks.includes(target), false);
+  assert.ok(events.some((event) => event.type === 'quantum-result' && event.result === 'success'));
+
+  const stoneGame = new QuantumBreakoutEngine(levels, { random: () => 0.1 });
+  stoneGame.startLevel(20);
+  const stone = stoneGame.blocks.find((block) => block.indestructible);
+  assert.ok(stone);
+  stoneGame.neutrinos = [{ x: stone.x - 1, y: stone.y, vx: 520, vy: 0, target: stone, life: 1 }];
+  stoneGame.updateSpecialProjectiles(1 / 120);
+  assert.equal(stoneGame.blocks.includes(stone), false);
+
+  const failureEvents = [];
+  const failure = new QuantumBreakoutEngine(levels, { random: () => 0.9, onEvent: (event) => failureEvents.push(event) });
+  failure.startLevel(20);
+  const failureSource = failure.blocks.find((block) => block.special === 'neutrino');
+  failure.grid[failureSource.row][failureSource.column] = null;
+  failure.blocks.splice(failure.blocks.indexOf(failureSource), 1);
+  failure.fireLethalNeutrino(failureSource.x, failureSource.y, failureSource);
+  const failureShot = failure.neutrinos[0], failureTarget = failureShot.target;
+  failureShot.x = failureTarget.x; failureShot.y = failureTarget.y;
+  failure.updateSpecialProjectiles(1 / 120);
+  assert.equal(failure.blocks.includes(failureTarget), true);
+  assert.ok(failureEvents.some((event) => event.type === 'quantum-result' && event.result === 'failure'));
 });
 
 test('phase four and later configure eligible, non-eligible and independent barriers', () => {

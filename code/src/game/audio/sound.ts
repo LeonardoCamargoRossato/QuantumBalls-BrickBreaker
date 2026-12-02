@@ -1,6 +1,6 @@
 import type { GameSettings } from '../../storage/progress';
 
-export type SoundName = 'launch' | 'hit' | 'break' | 'tunnel' | 'powerup' | 'victory' | 'lose';
+export type SoundName = 'launch' | 'hit' | 'break' | 'tunnel' | 'powerup' | 'victory' | 'lose' | 'radiation' | 'neutrino' | 'neutrino-impact' | 'neutrino-success' | 'neutrino-fail';
 
 const TONES: Record<SoundName, [number, number]> = {
   launch: [430, 690],
@@ -10,6 +10,11 @@ const TONES: Record<SoundName, [number, number]> = {
   powerup: [600, 980],
   victory: [660, 1040],
   lose: [250, 110],
+  radiation: [260, 1040],
+  neutrino: [980, 360],
+  'neutrino-impact': [440, 720],
+  'neutrino-success': [580, 1180],
+  'neutrino-fail': [410, 230],
 };
 
 // Original baroque-style chiptune phrase, composed for this game (MIDI notes).
@@ -63,7 +68,7 @@ export class SoundController {
     const [from, to] = TONES[name];
     const oscillator = this.context!.createOscillator();
     const gain = this.context!.createGain();
-    const duration = name === 'tunnel' ? 0.42 : name === 'victory' ? 0.55 : 0.16;
+    const duration = ['tunnel', 'radiation', 'neutrino', 'neutrino-success'].includes(name) ? 0.42 : name === 'victory' ? 0.55 : 0.16;
     oscillator.type = name === 'tunnel' ? 'sine' : 'square';
     oscillator.frequency.setValueAtTime(from, now);
     oscillator.frequency.exponentialRampToValueAtTime(to, now + Math.min(0.11, duration * 0.6));

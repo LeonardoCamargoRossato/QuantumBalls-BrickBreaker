@@ -33,8 +33,8 @@ export function loadProgress(): PlayerProgress {
     return {
       ...DEFAULT_PROGRESS,
       ...parsed,
-      unlockedPhase: clampInteger(parsed.unlockedPhase, 0, 9),
-      lastPhase: clampInteger(parsed.lastPhase, 0, 9),
+      unlockedPhase: clampInteger(parsed.unlockedPhase, 0, 29),
+      lastPhase: clampInteger(parsed.lastPhase, 0, 29),
       bestScores: normalizeRecord(parsed.bestScores, 1_000_000_000),
       stars: normalizeRecord(parsed.stars, 3),
       settings: {
@@ -71,6 +71,6 @@ function clampNumber(value: unknown, min: number, max: number, fallback: number)
 function normalizeRecord(value: unknown, max: number): Record<string, number> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value)
-    .filter(([key, item]) => /^phase-(0[1-9]|10)$/.test(key) && typeof item === 'number' && Number.isFinite(item))
+    .filter(([key, item]) => /^phase-(0[1-9]|[12][0-9]|30)$/.test(key) && typeof item === 'number' && Number.isFinite(item))
     .map(([key, item]) => [key, clampInteger(item, 0, max)]));
 }

@@ -3,60 +3,538 @@
     "id": "phase-01",
     "name": "Primeiros passos",
     "description": "Aprenda a controlar a plataforma e a rebater a partícula.",
-    "layout": ["............", "..11111111..", "..11111111..", "...111111...", "............"]
+    "layout": [
+      "............",
+      "..11111111..",
+      "..11111111..",
+      "...111111...",
+      "............"
+    ],
+    "globalNumber": 1,
+    "campaignLevel": 0,
+    "difficulty": "Iniciante",
+    "specialPowers": []
   },
   {
     "id": "phase-02",
     "name": "Reação em cadeia",
     "description": "Encontre o primeiro multiplicador azul.",
-    "layout": ["..22222222..", ".1111111111.", "111111111111", "..11111111..", "............"]
+    "layout": [
+      "..22222222..",
+      ".1111111111.",
+      "111111111111",
+      "..11111111..",
+      "............"
+    ],
+    "globalNumber": 2,
+    "campaignLevel": 0,
+    "difficulty": "Iniciante",
+    "specialPowers": []
   },
   {
     "id": "phase-03",
     "name": "Geometria colorida",
     "description": "Abra caminho por uma formação simétrica.",
-    "layout": ["1..2..2..1..", ".1.2..2.1..", "..1.222.1...", "...12221....", "..1.222.1...", ".1.2..2.1..", "1..2..2..1.."]
+    "layout": [
+      "1..2..2..1..",
+      ".1.2..2.1..",
+      "..1.222.1...",
+      "...12221....",
+      "..1.222.1...",
+      ".1.2..2.1..",
+      "1..2..2..1.."
+    ],
+    "globalNumber": 3,
+    "campaignLevel": 0,
+    "difficulty": "Iniciante",
+    "specialPowers": []
   },
   {
     "id": "phase-04",
     "name": "Pedra no caminho",
     "description": "Barreiras cinzentas são indestrutíveis; observe o tunelamento.",
-    "layout": ["..11111111..", "..1T......1..", "..11111111..", ".2222222222.", "............"]
+    "layout": [
+      "..11111111..",
+      "..1T......1..",
+      "..11111111..",
+      ".2222222222.",
+      "............"
+    ],
+    "globalNumber": 4,
+    "campaignLevel": 0,
+    "difficulty": "Iniciante",
+    "specialPowers": []
   },
   {
     "id": "phase-05",
     "name": "Rotas alternativas",
     "description": "Corredores abertos permitem alcançar cada região sem depender da sorte.",
-    "layout": ["111..11..111", "11...TT...11", "111..11..111", "..22222222..", "...1....1...", "............"]
+    "layout": [
+      "111..11..111",
+      "11...TT...11",
+      "111..11..111",
+      "..22222222..",
+      "...1....1...",
+      "............"
+    ],
+    "globalNumber": 5,
+    "campaignLevel": 0,
+    "difficulty": "Iniciante",
+    "specialPowers": []
   },
   {
     "id": "phase-06",
     "name": "Multiplicação massiva",
     "description": "Combine multiplicadores azuis e laranjas com cuidado.",
-    "layout": ["333333333333", "222222222222", "111111111111", "1..1..1..1..", "..2..2..2...", "............"]
+    "layout": [
+      "333333333333",
+      "222222222222",
+      "111111111111",
+      "1..1..1..1..",
+      "..2..2..2...",
+      "............"
+    ],
+    "globalNumber": 6,
+    "campaignLevel": 0,
+    "difficulty": "Iniciante",
+    "specialPowers": []
   },
   {
     "id": "phase-07",
     "name": "Corredores",
     "description": "Navegue por passagens estreitas sem perder o ritmo.",
-    "layout": ["1T111..111T1", "1T1......1T1", "1T1.2222.1T1", "...1.11.1...", "...1.11.1...", "............"]
+    "layout": [
+      "1T111..111T1",
+      "1T1......1T1",
+      "1T1.2222.1T1",
+      "...1.11.1...",
+      "...1.11.1...",
+      "............"
+    ],
+    "globalNumber": 7,
+    "campaignLevel": 0,
+    "difficulty": "Iniciante",
+    "specialPowers": []
   },
   {
     "id": "phase-08",
     "name": "Duas barreiras",
     "description": "Cada barreira elegível realiza seu próprio sorteio independente.",
-    "layout": ["111111111111", "...T......T..", "111111111111", "..22222222..", "............"]
+    "layout": [
+      "111111111111",
+      "...T......T..",
+      "111111111111",
+      "..22222222..",
+      "............"
+    ],
+    "globalNumber": 8,
+    "campaignLevel": 0,
+    "difficulty": "Iniciante",
+    "specialPowers": []
   },
   {
     "id": "phase-09",
     "name": "Três caminhos",
     "description": "As aberturas laterais e centrais mantêm mais de uma rota possível.",
-    "layout": ["1T1111..111T1", "1T...T..T..T1", "111111111111", "..22222222..", ".1..1..1..1..", "............"]
+    "layout": [
+      "1T1111..111T1",
+      "1T...T..T..T1",
+      "111111111111",
+      "..22222222..",
+      ".1..1..1..1..",
+      "............"
+    ],
+    "globalNumber": 9,
+    "campaignLevel": 0,
+    "difficulty": "Iniciante",
+    "specialPowers": []
   },
   {
     "id": "phase-10",
     "name": "Quantum cascade",
     "description": "Use todas as habilidades e abra espaço para a próxima cascata.",
-    "layout": ["333333333333", "2T2222..222T2", "111111111111", "..1T......T1..", ".2222222222.", "1..1..1..1..", "............"]
+    "layout": [
+      "333333333333",
+      "2T2222..222T2",
+      "111111111111",
+      "..1T......T1..",
+      ".2222222222.",
+      "1..1..1..1..",
+      "............"
+    ],
+    "globalNumber": 10,
+    "campaignLevel": 0,
+    "difficulty": "Iniciante",
+    "specialPowers": []
+  },
+  {
+    "id": "phase-11",
+    "name": "Radiação inicial",
+    "description": "Pedras indestrutíveis e bomba de radiação.",
+    "layout": [
+      "............",
+      "..11111111..",
+      "..11F..F11..",
+      "...111111...",
+      "............"
+    ],
+    "globalNumber": 11,
+    "campaignLevel": 1,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb"
+    ]
+  },
+  {
+    "id": "phase-12",
+    "name": "Barreiras internas",
+    "description": "Pedras indestrutíveis e bomba de radiação.",
+    "layout": [
+      "............",
+      "..22222222..",
+      "..1T....T1..",
+      "..111F1111..",
+      "............"
+    ],
+    "globalNumber": 12,
+    "campaignLevel": 1,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb"
+    ]
+  },
+  {
+    "id": "phase-13",
+    "name": "Plataforma de ricochete",
+    "description": "Pedras indestrutíveis e bomba de radiação.",
+    "layout": [
+      "............",
+      "1..111111..1",
+      "..1..TT..1...",
+      "..222F2222..",
+      "............"
+    ],
+    "globalNumber": 13,
+    "campaignLevel": 1,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb"
+    ]
+  },
+  {
+    "id": "phase-14",
+    "name": "Fótons em cadeia",
+    "description": "Pedras indestrutíveis e bomba de radiação.",
+    "layout": [
+      "............",
+      "..11F111F11..",
+      "..1..TT..1...",
+      "..11111111..",
+      "............"
+    ],
+    "globalNumber": 14,
+    "campaignLevel": 1,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb"
+    ]
+  },
+  {
+    "id": "phase-15",
+    "name": "Arco de energia",
+    "description": "Pedras indestrutíveis e bomba de radiação.",
+    "layout": [
+      "............",
+      "1..222222..1",
+      "..1T....T1...",
+      "..11F11F11..",
+      "............"
+    ],
+    "globalNumber": 15,
+    "campaignLevel": 1,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb"
+    ]
+  },
+  {
+    "id": "phase-16",
+    "name": "Corredor mineral",
+    "description": "Pedras indestrutíveis e bomba de radiação.",
+    "layout": [
+      "............",
+      "..11111111..",
+      "1.T.1111.T.1",
+      "..22F2222...",
+      "............"
+    ],
+    "globalNumber": 16,
+    "campaignLevel": 1,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb"
+    ]
+  },
+  {
+    "id": "phase-17",
+    "name": "Radiação cruzada",
+    "description": "Pedras indestrutíveis e bomba de radiação.",
+    "layout": [
+      "............",
+      "..2..F..2...",
+      "..11111111..",
+      "..T......T...",
+      "..11111111.."
+    ],
+    "globalNumber": 17,
+    "campaignLevel": 1,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb"
+    ]
+  },
+  {
+    "id": "phase-18",
+    "name": "Pedras próximas",
+    "description": "Pedras indestrutíveis e bomba de radiação.",
+    "layout": [
+      "............",
+      "..11T..T11..",
+      "..111F1111..",
+      "...222222....",
+      "............"
+    ],
+    "globalNumber": 18,
+    "campaignLevel": 1,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb"
+    ]
+  },
+  {
+    "id": "phase-19",
+    "name": "Campo protegido",
+    "description": "Pedras indestrutíveis e bomba de radiação.",
+    "layout": [
+      "............",
+      "1..111111..1",
+      "..T..F..T....",
+      "..22222222..",
+      "............"
+    ],
+    "globalNumber": 19,
+    "campaignLevel": 1,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb"
+    ]
+  },
+  {
+    "id": "phase-20",
+    "name": "Pulso amarelo",
+    "description": "Pedras indestrutíveis e bomba de radiação.",
+    "layout": [
+      "............",
+      "..111F1111..",
+      "..2T2222T2...",
+      "..11F1111..",
+      "............"
+    ],
+    "globalNumber": 20,
+    "campaignLevel": 1,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb"
+    ]
+  },
+  {
+    "id": "phase-21",
+    "name": "Primeiro neutrino",
+    "description": "Atravesse pedras e acompanhe a interação do neutrino.",
+    "layout": [
+      "............",
+      "..111N1111..",
+      "..1T....T1..",
+      "...222222...",
+      "............"
+    ],
+    "globalNumber": 21,
+    "campaignLevel": 2,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb",
+      "lethal-neutrino"
+    ]
+  },
+  {
+    "id": "phase-22",
+    "name": "Travessia ciana",
+    "description": "Atravesse pedras e acompanhe a interação do neutrino.",
+    "layout": [
+      "............",
+      "..2..N..2...",
+      "..TT1111TT..",
+      "...222222...",
+      "............"
+    ],
+    "globalNumber": 22,
+    "campaignLevel": 2,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb",
+      "lethal-neutrino"
+    ]
+  },
+  {
+    "id": "phase-23",
+    "name": "Alvo protegido",
+    "description": "Atravesse pedras e acompanhe a interação do neutrino.",
+    "layout": [
+      "............",
+      "1..111111..1",
+      "..T..N..T....",
+      "..22222222..",
+      "............"
+    ],
+    "globalNumber": 23,
+    "campaignLevel": 2,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb",
+      "lethal-neutrino"
+    ]
+  },
+  {
+    "id": "phase-24",
+    "name": "Corredor neutrino",
+    "description": "Atravesse pedras e acompanhe a interação do neutrino.",
+    "layout": [
+      "............",
+      "..11T..T11..",
+      "..111N1111..",
+      "..2......2...",
+      "............"
+    ],
+    "globalNumber": 24,
+    "campaignLevel": 2,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb",
+      "lethal-neutrino"
+    ]
+  },
+  {
+    "id": "phase-25",
+    "name": "Pedras densas",
+    "description": "Atravesse pedras e acompanhe a interação do neutrino.",
+    "layout": [
+      "............",
+      "..11111111..",
+      "..TTT..TTT...",
+      "..222N2222..",
+      "............"
+    ],
+    "globalNumber": 25,
+    "campaignLevel": 2,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb",
+      "lethal-neutrino"
+    ]
+  },
+  {
+    "id": "phase-26",
+    "name": "Interação provável",
+    "description": "Atravesse pedras e acompanhe a interação do neutrino.",
+    "layout": [
+      "............",
+      "..2N222222..",
+      "..1T....T1..",
+      "..11111111..",
+      "............"
+    ],
+    "globalNumber": 26,
+    "campaignLevel": 2,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb",
+      "lethal-neutrino"
+    ]
+  },
+  {
+    "id": "phase-27",
+    "name": "Campo de neutrinos",
+    "description": "Atravesse pedras e acompanhe a interação do neutrino.",
+    "layout": [
+      "............",
+      "1..N11111..1",
+      "..T.2222.T...",
+      "..1......1...",
+      "............"
+    ],
+    "globalNumber": 27,
+    "campaignLevel": 2,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb",
+      "lethal-neutrino"
+    ]
+  },
+  {
+    "id": "phase-28",
+    "name": "Rotas ocultas",
+    "description": "Atravesse pedras e acompanhe a interação do neutrino.",
+    "layout": [
+      "............",
+      "..111N1111..",
+      "1.T......T.1",
+      "..22222222..",
+      "............"
+    ],
+    "globalNumber": 28,
+    "campaignLevel": 2,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb",
+      "lethal-neutrino"
+    ]
+  },
+  {
+    "id": "phase-29",
+    "name": "Barreira dupla",
+    "description": "Atravesse pedras e acompanhe a interação do neutrino.",
+    "layout": [
+      "............",
+      "..2T2N2T2...",
+      "..11111111..",
+      "..T......T...",
+      "..22222222.."
+    ],
+    "globalNumber": 29,
+    "campaignLevel": 2,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb",
+      "lethal-neutrino"
+    ]
+  },
+  {
+    "id": "phase-30",
+    "name": "Domínio quântico",
+    "description": "Atravesse pedras e acompanhe a interação do neutrino.",
+    "layout": [
+      "............",
+      "..111N1111..",
+      "..T222222T...",
+      "..11T..T11..",
+      "..22222222.."
+    ],
+    "globalNumber": 30,
+    "campaignLevel": 2,
+    "difficulty": "Iniciante",
+    "specialPowers": [
+      "radiation-bomb",
+      "lethal-neutrino"
+    ]
   }
 ]

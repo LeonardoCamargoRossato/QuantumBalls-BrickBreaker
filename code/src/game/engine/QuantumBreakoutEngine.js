@@ -1,7 +1,7 @@
 /** @typedef {{ status: string, score: number, lives: number, particles: number, blocks: number, phase: number, phases: number, stats: { collisions: number, tunnelAttempts: number, tunnelSuccesses: number } }} EngineSnapshot */
 /** @typedef {{ outcome: 'cleared'|'lost', levelIndex: number, score: number, lives: number, levelScore?: number, stars?: number }} EngineResult */
-/** @typedef {{ type: 'sound', tone: string } | { type: 'quantum-tunneling', x: number, y: number, barrierId: string } | { type: 'powerup', powerupId: string, label: string, x: number, y: number }} EngineEvent */
-/** @typedef {{ random?: () => number, onEvent?: (event: EngineEvent) => void, onSnapshot?: (snapshot: EngineSnapshot) => void, onEnd?: (result: EngineResult) => void, maxParticles?: number }} EngineOptions */
+/** @typedef {{ type: 'sound', tone: string } | { type: 'quantum-tunneling', x: number, y: number, barrierId: string } | { type: 'powerup', powerupId: string, label: string, x: number, y: number } | { type: 'quantum-power', power: string, x: number, y: number, label: string } | { type: 'quantum-result', result: 'success'|'failure', x: number, y: number, label: string }} EngineEvent */
+/** @typedef {{ random?: () => number, onEvent?: (event: EngineEvent) => void, onSnapshot?: (snapshot: EngineSnapshot) => void, onEnd?: (result: EngineResult) => void, maxParticles?: number, reducedMotion?: boolean }} EngineOptions */
 
 import { circleRectContact, frameSeconds, paddleBounceVelocity, resolveBarrierImpact } from '../physics/frame.js';
 
@@ -17,13 +17,14 @@ const POWERUPS = [
 
 export class QuantumBreakoutEngine {
   /** @param {Array<{id: string, layout: string[]}>} levels @param {EngineOptions} [options] */
-  constructor(levels, { random = Math.random, onEvent = () => {}, onSnapshot = () => {}, onEnd = () => {}, maxParticles = MAX_PARTICLES } = {}) {
+  constructor(levels, { random = Math.random, onEvent = () => {}, onSnapshot = () => {}, onEnd = () => {}, maxParticles = MAX_PARTICLES, reducedMotion = false } = {}) {
     this.levels = levels;
     this.random = random;
     this.onEvent = onEvent;
     this.onSnapshot = onSnapshot;
     this.onEnd = onEnd;
     this.maxParticles = maxParticles;
+    this.reducedMotion = reducedMotion;
     this.width = 800;
     this.height = 720;
     this.accumulator = 0;
@@ -32,6 +33,9 @@ export class QuantumBreakoutEngine {
     this.powerups = [];
     this.powerupPool = [];
     this.effects = [];
+    this.photons = [];
+    this.neutrinos = [];
+    this.cinematic = null;
     this.score = 0;
     this.lives = 3;
     this.levelIndex = 0;
@@ -101,6 +105,7 @@ export class QuantumBreakoutEngine {
       [...row].forEach((symbol, column) => {
         if (symbol === '.' || symbol === ' ') return;
         const barrier = symbol === 'T' || symbol === '#';
+        const special = symbol === 'F' ? 'radiation' : symbol === 'N' ? 'neutrino' : null;
         const hp = barrier ? Infinity : Math.max(1, Number(symbol) || 1);
         const block = {
           id: `${level.id}-r${rowIndex}-c${column}`,
@@ -114,9 +119,10 @@ export class QuantumBreakoutEngine {
           maxHp: hp,
           indestructible: barrier,
           tunnelable: symbol === 'T',
+          special,
           barrierId: barrier ? `${level.id}-barrier-r${rowIndex}-c${column}` : null,
           thickness: 0,
-          color: barrier ? (symbol === 'T' ? '#727b8b' : '#555d6b') : COLOR_ROWS[rowIndex % COLOR_ROWS.length],
+          color: barrier ? (symbol === 'T' ? '#727b8b' : '#555d6b') : special === 'radiation' ? '#ffd34f' : special === 'neutrino' ? '#5feaff' : COLOR_ROWS[rowIndex % COLOR_ROWS.length],
         };
         this.blocks.push(block);
       });
@@ -146,6 +152,9 @@ export class QuantumBreakoutEngine {
   startLevel(index = this.levelIndex, { score = this.score, lives = this.lives } = {}) {
     this.releaseAllParticles();
     this.releaseAllPowerups();
+    this.photons.length = 0;
+    this.neutrinos.length = 0;
+    this.cinematic = null;
     this.score = score;
     this.levelScore = 0;
     this.lives = lives;
@@ -195,7 +204,15 @@ export class QuantumBreakoutEngine {
 
   update(deltaMs) {
     if (this.status !== 'playing') return;
-    this.accumulator += frameSeconds(deltaMs);
+    const elapsed = Math.min(deltaMs, 50);
+    let timeScale = 1;
+    if (this.cinematic) {
+      this.cinematic.remaining = Math.max(0, this.cinematic.remaining - elapsed);
+      timeScale = this.cinematic.suspension > 0 ? 0 : this.cinematic.scale;
+      this.cinematic.suspension = Math.max(0, this.cinematic.suspension - elapsed);
+      if (this.cinematic.remaining <= 0) this.cinematic = null;
+    }
+    this.accumulator += frameSeconds(elapsed * timeScale);
     while (this.accumulator >= FIXED_STEP) {
       this.step(FIXED_STEP);
       this.accumulator -= FIXED_STEP;
@@ -234,6 +251,7 @@ export class QuantumBreakoutEngine {
       if (particle.y - particle.radius > this.height + 4) this.releaseParticleAt(i);
     }
 
+    this.updateSpecialProjectiles(dt);
     this.updatePowerups(dt);
     this.updateEffects(dt);
     if (this.particles.length === 0) this.loseParticleSet();
@@ -323,15 +341,77 @@ export class QuantumBreakoutEngine {
     }
   }
 
-  destroyBlock(block) {
+  destroyBlock(block, { allowBarrier = false } = {}) {
+    if (block.indestructible && !allowBarrier) return;
     this.grid[block.row][block.column] = null;
     const index = this.blocks.indexOf(block);
     if (index >= 0) this.blocks.splice(index, 1);
-    this.score += 10 * block.maxHp;
-    this.levelScore += 10 * block.maxHp;
+    const points = block.indestructible ? 50 : 10 * block.maxHp;
+    this.score += points;
+    this.levelScore += points;
     this.onEvent({ type: 'sound', tone: 'break' });
+    if (block.special === 'radiation') this.emitRadiation(block.x, block.y);
+    if (block.special === 'neutrino') this.fireLethalNeutrino(block.x, block.y, block);
     if (this.random() < 0.14) this.spawnPowerup(block.x, block.y);
     if (!this.blocks.some((item) => !item.indestructible)) this.finishLevel();
+  }
+
+  emitRadiation(x, y) {
+    this.onEvent({ type: 'sound', tone: 'radiation' });
+    this.onEvent({ type: 'quantum-power', power: 'radiation', x, y, label: 'BOMBA DE RADIAÇÃO!' });
+    this.cinematic = this.reducedMotion ? null : { remaining: 1050, suspension: 150, scale: 0.5 };
+    this.effects.push({ x, y, elapsed: 0, duration: 0.85, kind: 'radiation', label: 'BOMBA DE RADIAÇÃO!' });
+    for (let i = 0; i < 8; i += 1) {
+      const angle = i * Math.PI / 4;
+      this.photons.push({ x, y, vx: Math.cos(angle) * 390, vy: Math.sin(angle) * 390, radius: 5, life: 1.7 });
+    }
+  }
+
+  fireLethalNeutrino(x, y, sourceBlock) {
+    const target = this.blocks.filter((block) => block !== sourceBlock)
+      .sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
+    this.onEvent({ type: 'sound', tone: 'neutrino' });
+    this.onEvent({ type: 'quantum-power', power: 'neutrino', x, y, label: 'NEUTRINO LETAL!' });
+    this.cinematic = this.reducedMotion ? null : { remaining: 1750, suspension: 250, scale: 0.35 };
+    this.effects.push({ x, y, elapsed: 0, duration: 1.5, kind: 'neutrino', label: 'NEUTRINO LETAL!' });
+    if (!target) return;
+    const distance = Math.hypot(target.x - x, target.y - y) || 1;
+    this.neutrinos.push({ x, y, target, vx: ((target.x - x) / distance) * 520, vy: ((target.y - y) / distance) * 520, remaining: distance, life: 2.2 });
+  }
+
+  updateSpecialProjectiles(dt) {
+    for (let i = this.photons.length - 1; i >= 0; i -= 1) {
+      const photon = this.photons[i];
+      photon.x += photon.vx * dt; photon.y += photon.vy * dt; photon.life -= dt;
+      const hit = this.blocks.find((block) => circleRectContact(photon.x, photon.y, photon.radius, block, photon.vx, photon.vy));
+      if (hit) {
+        if (!hit.indestructible && !hit.special) this.destroyBlock(hit);
+        this.photons.splice(i, 1);
+      } else if (photon.life <= 0 || photon.x < 12 || photon.x > this.width - 12 || photon.y < 48 || photon.y > this.height - 20) {
+        this.photons.splice(i, 1);
+      }
+    }
+    for (let i = this.neutrinos.length - 1; i >= 0; i -= 1) {
+      const neutrino = this.neutrinos[i];
+      const target = neutrino.target;
+      if (!this.blocks.includes(target)) { this.neutrinos.splice(i, 1); continue; }
+      const dx = target.x - neutrino.x, dy = target.y - neutrino.y;
+      const distance = Math.hypot(dx, dy);
+      const travel = Math.min(distance, 520 * dt);
+      const length = distance || 1;
+      neutrino.x += (dx / length) * travel; neutrino.y += (dy / length) * travel; neutrino.life -= dt;
+      if (distance <= 520 * dt + Math.max(target.width, target.height) * 0.45) {
+        this.onEvent({ type: 'sound', tone: 'neutrino-impact' });
+        const success = this.random() < 0.5;
+        this.effects.push({ x: target.x, y: target.y, elapsed: 0, duration: 1.3, kind: success ? 'neutrino-success' : 'neutrino-fail', label: success ? 'Parabéns! Neutrino letal!' : 'Não foi dessa vez!' });
+        if (success) {
+          this.onEvent({ type: 'quantum-result', result: 'success', x: target.x, y: target.y, label: 'Parabéns! Neutrino letal!' });
+          this.destroyBlock(target, { allowBarrier: true });
+        }
+        else this.onEvent({ type: 'quantum-result', result: 'failure', x: target.x, y: target.y, label: 'Não foi dessa vez!' });
+        this.neutrinos.splice(i, 1);
+      } else if (neutrino.life <= 0) this.neutrinos.splice(i, 1);
+    }
   }
 
   spawnPowerup(x, y, kind = null) {
