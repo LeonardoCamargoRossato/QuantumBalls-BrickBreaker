@@ -1,0 +1,242 @@
+import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
+import levelsData from '../levels/levels.json';
+import { QuantumBreakoutEngine } from '../engine/QuantumBreakoutEngine.js';
+import { drawGame } from '../rendering/drawGame';
+import { SoundController } from '../audio/sound';
+import type { GameSettings } from '../../storage/progress';
+
+interface GameCanvasProps {
+  phase: number;
+  initialScore: number;
+  initialLives: number;
+  settings: GameSettings;
+  onSettingsChange: (settings: GameSettings) => void;
+  onFinish: (result: { outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number }) => void;
+  onLeave: () => void;
+}
+
+interface Snapshot {
+  status: string;
+  score: number;
+  lives: number;
+  particles: number;
+  blocks: number;
+  phase: number;
+  phases: number;
+  stats: { collisions: number; tunnelAttempts: number; tunnelSuccesses: number };
+}
+
+export function GameCanvas({ phase, initialScore, initialLives, settings, onSettingsChange, onFinish, onLeave }: GameCanvasProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const engineRef = useRef<QuantumBreakoutEngine | null>(null);
+  const soundRef = useRef<SoundController | null>(null);
+  const settingsRef = useRef(settings);
+  const callbacksRef = useRef({ onFinish, onLeave });
+  const keysRef = useRef(new Set<string>());
+  const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 3, particles: 1, blocks: 0, phase: phase + 1, phases: levelsData.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 } });
+  const [pauseSettingsOpen, setPauseSettingsOpen] = useState(false);
+
+  settingsRef.current = settings;
+  callbacksRef.current = { onFinish, onLeave };
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const sound = new SoundController(settingsRef.current);
+    soundRef.current = sound;
+    const engine = new QuantumBreakoutEngine(levelsData, {
+      onSnapshot: (next) => setSnapshot(next as Snapshot),
+      onEnd: (result) => callbacksRef.current.onFinish(result),
+      onEvent: (event) => {
+        if (event.type === 'sound') sound.play(event.tone as Parameters<SoundController['play']>[0]);
+        if (event.type === 'quantum-tunneling') sound.play('tunnel');
+        if (event.type === 'powerup') sound.play('powerup');
+      },
+    });
+    engineRef.current = engine;
+    engine.startLevel(phase, { score: initialScore, lives: initialLives });
+
+    let frame = 0;
+    let previous = performance.now();
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, settingsRef.current.quality === 'high' ? 2 : 1.25));
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const context = canvas.getContext('2d');
+      if (!context) return;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      engine.resize(rect.width, rect.height);
+      engine.emitSnapshot();
+    };
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
+    resize();
+
+    let rendering = true;
+    const draw = (now: number) => {
+      if (document.hidden) {
+        rendering = false;
+        return;
+      }
+      const dt = now - previous;
+      previous = now;
+      const context = canvas.getContext('2d');
+      if (context) {
+        const engineDt = Math.min(dt, 50);
+        const keySet = keysRef.current;
+        const direction = (keySet.has('ArrowRight') || keySet.has('d') || keySet.has('D') ? 1 : 0)
+          - (keySet.has('ArrowLeft') || keySet.has('a') || keySet.has('A') ? 1 : 0);
+        if (direction) engine.setTarget(engine.paddle.targetX + direction * engineDt * 0.76);
+        engine.update(dt);
+        drawGame(context, engine, canvas.clientWidth, canvas.clientHeight, settingsRef.current.reducedMotion);
+      }
+      frame = requestAnimationFrame(draw);
+    };
+    frame = requestAnimationFrame(draw);
+
+    const pauseToggle = () => {
+      if (engine.status === 'playing' || engine.status === 'ready') engine.pause();
+      else if (engine.status === 'paused') engine.resume();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (['ArrowLeft', 'ArrowRight', ' ', 'ArrowUp'].includes(event.key)) event.preventDefault();
+      keysRef.current.add(event.key);
+      if ((event.key === ' ' || event.key === 'ArrowUp') && engine.status === 'ready') {
+        sound.unlock();
+        engine.launch();
+      }
+      if (event.key === 'Escape' || event.key.toLowerCase() === 'p') pauseToggle();
+    };
+    const onKeyUp = (event: KeyboardEvent) => keysRef.current.delete(event.key);
+    const onBlur = () => {
+      keysRef.current.clear();
+      engine.pause();
+    };
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        onBlur();
+        rendering = false;
+        cancelAnimationFrame(frame);
+      } else if (!rendering) {
+        previous = performance.now();
+        rendering = true;
+        frame = requestAnimationFrame(draw);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      sound.dispose();
+      engineRef.current = null;
+      soundRef.current = null;
+    };
+  }, [phase, initialLives, initialScore]);
+
+  useEffect(() => {
+    soundRef.current?.configure(settings);
+  }, [settings]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const engine = engineRef.current;
+    if (!canvas || !engine) return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, settings.quality === 'high' ? 2 : 1.25));
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    canvas.getContext('2d')?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    engine.resize(rect.width, rect.height);
+  }, [settings.quality]);
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    engineRef.current?.setTarget(event.clientX - rect.left);
+  };
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    soundRef.current?.unlock();
+    const rect = event.currentTarget.getBoundingClientRect();
+    engineRef.current?.setTarget(event.clientX - rect.left);
+    engineRef.current?.launch();
+  };
+
+  const togglePause = () => {
+    const engine = engineRef.current;
+    if (!engine) return;
+    if (engine.status === 'playing' || engine.status === 'ready') engine.pause();
+    else if (engine.status === 'paused') engine.resume();
+  };
+
+  const restart = () => {
+    engineRef.current?.startLevel(phase, { score: 0, lives: 3 });
+  };
+
+  const fullscreen = () => {
+    const wrapper = canvasRef.current?.parentElement;
+    if (!document.fullscreenElement) void wrapper?.requestFullscreen?.();
+    else void document.exitFullscreen?.();
+  };
+
+  const toggleMasterMute = () => onSettingsChange({ ...settings, muted: !settings.muted });
+
+  return (
+    <section className="game-shell" aria-label="Área de jogo">
+      <header className="game-hud">
+        <button className="icon-button" type="button" onClick={onLeave} aria-label="Voltar ao menu" title="Menu">⌂</button>
+        <div className="hud-metric"><span>FASE</span><strong>{String(snapshot.phase).padStart(2, '0')}<small> / {snapshot.phases}</small></strong></div>
+        <div className="hud-metric"><span>PONTOS</span><strong>{snapshot.score.toLocaleString('pt-BR')}</strong></div>
+        <div className="hud-metric hud-lives"><span>VIDAS</span><strong aria-label={`${snapshot.lives} vidas`}>{'●'.repeat(Math.max(0, snapshot.lives))}<i>{'○'.repeat(Math.max(0, 3 - snapshot.lives))}</i></strong></div>
+        <div className="hud-metric hud-particles"><span>PARTÍCULAS</span><strong>{snapshot.particles}<small> / 512</small></strong></div>
+        <button className="icon-button" type="button" onClick={fullscreen} aria-label="Tela cheia" title="Tela cheia">⛶</button>
+        <button className="icon-button" type="button" onClick={toggleMasterMute} aria-label={settings.muted ? 'Ativar áudio' : 'Silenciar áudio'} title={settings.muted ? 'Ativar áudio' : 'Silenciar áudio'}>{settings.muted ? '🔇' : '🔊'}</button>
+        <button className="icon-button" type="button" onClick={togglePause} aria-label={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'} title={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'}>{snapshot.status === 'paused' ? '▶' : 'Ⅱ'}</button>
+      </header>
+      <div className="canvas-wrap">
+        <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label="Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas" role="application" tabIndex={0} />
+        {snapshot.status === 'paused' && (
+          <div className="game-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+            <div className="overlay-card">
+              <p className="eyebrow">PARTIDA PAUSADA</p><h2 id="pause-title">{pauseSettingsOpen ? 'Configurações' : 'Respire e continue'}</h2>
+              {pauseSettingsOpen ? <>
+                <label className="pause-setting"><span>Trilha sonora</span><input type="checkbox" checked={settings.musicOn} onChange={(event) => onSettingsChange({ ...settings, musicOn: event.target.checked })} /></label>
+                <label className="pause-setting"><span>Música · {Math.round(settings.musicVolume * 100)}%</span><input type="range" min="0" max="1" step="0.05" value={settings.musicVolume} onChange={(event) => onSettingsChange({ ...settings, musicVolume: Number(event.target.value) })} /></label>
+                <label className="pause-setting"><span>Efeitos sonoros</span><input type="checkbox" checked={settings.soundOn} onChange={(event) => onSettingsChange({ ...settings, soundOn: event.target.checked })} /></label>
+                <label className="pause-setting"><span>Efeitos · {Math.round(settings.soundVolume * 100)}%</span><input type="range" min="0" max="1" step="0.05" value={settings.soundVolume} onChange={(event) => onSettingsChange({ ...settings, soundVolume: Number(event.target.value) })} /></label>
+                <button className="button button-secondary" type="button" onClick={toggleMasterMute}>{settings.muted ? 'Ativar todos os sons' : 'Silenciar tudo'}</button>
+                <label className="pause-setting"><span>Qualidade visual</span><select value={settings.quality} onChange={(event) => onSettingsChange({ ...settings, quality: event.target.value as GameSettings['quality'] })}><option value="high">Alta</option><option value="low">Baixa</option></select></label>
+                <label className="pause-setting"><span>Movimento reduzido</span><input type="checkbox" checked={settings.reducedMotion} onChange={(event) => onSettingsChange({ ...settings, reducedMotion: event.target.checked })} /></label>
+                <button className="button button-secondary" type="button" onClick={() => setPauseSettingsOpen(false)}>Voltar à pausa</button>
+              </> : <>
+                <button className="button button-primary" type="button" onClick={togglePause}>Continuar</button>
+                <button className="button button-secondary" type="button" onClick={restart}>Reiniciar fase</button>
+                <button className="button button-secondary" type="button" onClick={() => setPauseSettingsOpen(true)}>Configurações</button>
+                <button className="text-button" type="button" onClick={onLeave}>Voltar ao menu</button>
+              </>}
+            </div>
+          </div>
+        )}
+        {import.meta.env.DEV && (
+          <details className="diagnostics">
+            <summary>Diagnóstico</summary>
+            <span>{snapshot.stats.collisions} colisões</span><span>{snapshot.stats.tunnelAttempts} tentativas</span><span>{snapshot.stats.tunnelSuccesses} sucessos</span>
+            <button type="button" onClick={() => engineRef.current?.addParticles(1)}>Adicionar partícula</button>
+            <button type="button" onClick={() => engineRef.current?.setDebugRoll(7)}>Forçar sorteio 7</button>
+            <button type="button" onClick={() => engineRef.current?.setDebugRoll(null)}>Desativar sorteio forçado</button>
+          </details>
+        )}
+      </div>
+      <footer className="game-controls-hint"><span>Mouse ou toque: mover plataforma</span><span>← → / A D: mover</span><span>Espaço: lançar</span><span>Esc / P: pausar</span></footer>
+    </section>
+  );
+}

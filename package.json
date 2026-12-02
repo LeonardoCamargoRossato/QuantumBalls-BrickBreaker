@@ -1,0 +1,34 @@
+{
+  "name": "quantum-balls-brick-breaker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.ts",
+    "build": "vite build --config vite.config.ts",
+    "preview": "vite preview --config vite.config.ts",
+    "test": "node --test code/tests/unit/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify:assets": "node scripts/verify-assets.mjs",
+    "quality:standard": "npm run typecheck && npm test && npm run verify:assets && npm run build",
+    "quality:critical": "npm run quality:standard && npm run test:e2e && npm run benchmark",
+    "test:e2e": "playwright test --config code/tests/e2e/playwright.config.ts",
+    "benchmark": "node scripts/benchmark-engine.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.7",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-react": "5.2.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

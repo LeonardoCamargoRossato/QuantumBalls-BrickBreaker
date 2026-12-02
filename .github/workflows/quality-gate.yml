@@ -1,0 +1,116 @@
+name: Quantum Balls Quality Gate
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Validation profile
+        type: choice
+        required: true
+        default: standard
+        options:
+          - fast-fix
+          - standard
+          - critical
+
+concurrency:
+  group: qbb-quality-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Build and validate
+    runs-on: ubuntu-latest
+    outputs:
+      has_app: ${{ steps.detect.outputs.has_app }}
+    steps:
+      - name: Check out the reviewed revision
+        uses: actions/checkout@v4
+
+      - name: Detect initialized application
+        id: detect
+        shell: bash
+        run: |
+          if [[ -f package.json ]]; then
+            echo "has_app=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_app=false" >> "$GITHUB_OUTPUT"
+            echo "Repository bootstrap only; application validation is not applicable yet."
+          fi
+
+      - name: Set up Node.js
+        if: steps.detect.outputs.has_app == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install lockfile dependencies
+        if: steps.detect.outputs.has_app == 'true'
+        run: npm ci --no-audit --no-fund
+
+      - name: Check dependency advisories
+        if: steps.detect.outputs.has_app == 'true'
+        run: npm audit --audit-level=high
+
+      - name: Run the Fast Fix profile
+        if: steps.detect.outputs.has_app == 'true' && github.event_name == 'workflow_dispatch' && inputs.profile == 'fast-fix'
+        run: npm run typecheck && npm run verify:assets && npm run build
+
+      - name: Run the Standard profile
+        if: steps.detect.outputs.has_app == 'true' && (github.event_name != 'workflow_dispatch' || inputs.profile != 'fast-fix')
+        run: npm run quality:standard
+
+      - name: Install the Chromium test browser
+        if: steps.detect.outputs.has_app == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'critical') || (github.event_name == 'pull_request' && contains(github.event.pull_request.body, 'RBD-03')))
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the Critical browser suite
+        if: steps.detect.outputs.has_app == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'critical') || (github.event_name == 'pull_request' && contains(github.event.pull_request.body, 'RBD-03')))
+        run: npm run test:e2e
+
+      - name: Measure the 512-particle scenario
+        if: steps.detect.outputs.has_app == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'critical') || (github.event_name == 'pull_request' && contains(github.event.pull_request.body, 'RBD-03')))
+        run: npm run benchmark
+
+      - name: Preserve browser evidence on failure
+        if: failure() && steps.detect.outputs.has_app == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantum-balls-quality-evidence
+          path: |
+            artifacts/playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload the already validated Pages build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.detect.outputs.has_app == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Publish validated build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.quality.outputs.has_app == 'true'
+    needs: quality
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy GitHub Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
