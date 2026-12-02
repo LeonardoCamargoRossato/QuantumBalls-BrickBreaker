@@ -1,4 +1,5 @@
 import type { QuantumBreakoutEngine } from '../engine/QuantumBreakoutEngine.js';
+import { paddleBounceVelocity } from '../physics/frame.js';
 
 const BACKGROUND = '#070b19';
 
@@ -29,26 +30,45 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   ctx.stroke();
   ctx.restore();
 
-  const slitGate = engine.levels[engine.levelIndex]?.slitGate;
-  if (slitGate && engine.cell) {
+  const slitGates = engine.slitGates ?? [];
+  if (slitGates.length && engine.cell) {
     const cell = engine.cell;
-    const gateY = cell.top + slitGate.row * cell.height;
     ctx.save();
     ctx.strokeStyle = 'rgba(102, 222, 255, .78)';
     ctx.lineWidth = Math.max(2, cell.height * 0.12);
     ctx.shadowColor = '#55dcff'; ctx.shadowBlur = 8;
-    for (let column = 0; column < cell.columns; column += 1) {
-      if (slitGate.openings.includes(column)) continue;
-      const x1 = cell.left + column * cell.width + cell.width * 0.06;
-      const x2 = cell.left + (column + 1) * cell.width - cell.width * 0.06;
-      ctx.beginPath(); ctx.moveTo(x1, gateY); ctx.lineTo(x2, gateY); ctx.stroke();
+    for (let index = 0; index < slitGates.length; index += 1) {
+      const gate = slitGates[index];
+      const gateY = cell.top + engine.slitGateRows[index] * cell.height;
+      ctx.strokeStyle = gate.mode === 'boss' ? 'rgba(173,184,204,.9)' : 'rgba(102, 222, 255, .78)';
+      ctx.shadowColor = gate.mode === 'boss' ? 'rgba(160,175,197,.35)' : '#55dcff';
+      for (const [segmentFirst, segmentLast] of gate.segments ?? [[0, cell.columns - 1]]) {
+        const first = Math.max(0, segmentFirst);
+        const last = Math.min(cell.columns - 1, segmentLast);
+        for (let column = first; column <= last; column += 1) {
+          if ((gate.openings ?? []).includes(column)) continue;
+          const x1 = cell.left + column * cell.width + cell.width * 0.06;
+          const x2 = cell.left + (column + 1) * cell.width - cell.width * 0.06;
+          ctx.beginPath(); ctx.moveTo(x1, gateY); ctx.lineTo(x2, gateY); ctx.stroke();
+        }
+      }
+      for (const column of gate.openings ?? []) {
+        const center = cell.left + (column + 0.5) * cell.width;
+        ctx.fillStyle = 'rgba(133, 245, 255, .18)';
+        ctx.fillRect(center - cell.width * 0.28, gateY - cell.height * 0.44, cell.width * 0.56, cell.height * 0.88);
+        ctx.strokeStyle = 'rgba(191, 250, 255, .85)'; ctx.lineWidth = gate.mode === 'boss' ? 2 : 1.4;
+        ctx.beginPath(); ctx.moveTo(center, gateY - cell.height * 0.4); ctx.lineTo(center, gateY + cell.height * 0.4); ctx.stroke();
+      }
     }
-    for (const column of slitGate.openings) {
-      const center = cell.left + (column + 0.5) * cell.width;
-      ctx.fillStyle = 'rgba(133, 245, 255, .18)';
-      ctx.fillRect(center - cell.width * 0.28, gateY - cell.height * 0.44, cell.width * 0.56, cell.height * 0.88);
-      ctx.strokeStyle = 'rgba(191, 250, 255, .85)'; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(center, gateY - cell.height * 0.4); ctx.lineTo(center, gateY + cell.height * 0.4); ctx.stroke();
+    ctx.restore();
+  }
+
+  const level = engine.levels[engine.levelIndex];
+  if (level?.moleculeBonds && engine.cell) {
+    ctx.save(); ctx.strokeStyle = 'rgba(182,225,255,.56)'; ctx.lineWidth = 2;
+    for (const [from, to] of level.moleculeBonds) {
+      const [r1,c1] = from.split(',').map(Number); const [r2,c2] = to.split(',').map(Number);
+      ctx.beginPath(); ctx.moveTo(engine.cell.left+(c1+.5)*engine.cell.width, engine.cell.top+(r1+.5)*engine.cell.height); ctx.lineTo(engine.cell.left+(c2+.5)*engine.cell.width, engine.cell.top+(r2+.5)*engine.cell.height); ctx.stroke();
     }
     ctx.restore();
   }
@@ -89,16 +109,18 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
       ctx.fill();
       if (block.special) {
         ctx.globalAlpha = 1;
-        ctx.fillStyle = block.special === 'radiation' ? '#fff4be' : '#d8fbff';
+        ctx.fillStyle = block.special === 'radiation' ? '#fff4be' : block.special === 'cafe-letter' ? '#fff4ff' : '#d8fbff';
         ctx.font = `800 ${Math.max(12, Math.min(18, block.height * 0.62))}px system-ui`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(block.special === 'radiation' ? 'γ' : 'ν', block.x, block.y + 1);
+        ctx.fillText(block.special === 'radiation' ? 'γ' : block.cafeLabel ?? 'ν', block.x, block.y + 1);
+      } else if (block.atomLabel) {
+        ctx.globalAlpha = 1; ctx.fillStyle = '#eef8ff'; ctx.font = `800 ${Math.max(9, Math.min(13, block.height * 0.5))}px ui-monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(block.atomLabel, block.x, block.y + 1);
       } else if (!block.indestructible && engine.levelIndex >= 30) {
         ctx.globalAlpha = 1;
         ctx.fillStyle = 'rgba(5,12,27,.9)';
         ctx.font = `800 ${Math.max(9, Math.min(12, block.height * 0.5))}px ui-monospace`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(String(block.scoreValue), block.x, block.y + 1);
+        ctx.fillText(String(Number.isInteger(block.hp) ? block.hp : block.hp.toFixed(1)), block.x, block.y + 1);
       }
     }
     ctx.restore();
@@ -113,6 +135,22 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   roundedRect(ctx, paddle.x - paddle.width * 0.22, paddle.y - paddle.height / 2 + 2, paddle.width * 0.44, 2, 1);
   ctx.fill();
   ctx.restore();
+
+  if ((level?.campaignLevel ?? 0) >= 3) {
+    const speed = engine.ballSpeed();
+    ctx.save(); ctx.strokeStyle = 'rgba(211,222,238,.38)'; ctx.fillStyle = 'rgba(211,222,238,.52)'; ctx.lineWidth = 1.1;
+    for (let index = 0; index < 11; index += 1) {
+      const offset = index / 5 - 1;
+      const originX = paddle.x + offset * paddle.width * 0.47;
+      const bounce = paddleBounceVelocity(originX, paddle.x, paddle.width, speed);
+      const dx = bounce.vx / speed; const dy = bounce.vy / speed;
+      const startX = originX + dx * 8; const startY = paddle.y - paddle.height / 2 - 7 + dy * 8;
+      const endX = startX + dx * 13; const endY = startY + dy * 13;
+      ctx.beginPath(); ctx.moveTo(startX,startY); ctx.lineTo(endX,endY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(endX,endY); ctx.lineTo(endX-dx*4-dy*3,endY-dy*4+dx*3); ctx.lineTo(endX-dx*4+dy*3,endY-dy*4-dx*3); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
 
   const criticalY = engine.paddle.y - engine.paddle.height / 2 - 14;
   if (engine.levels[engine.levelIndex]?.movingStones) {
@@ -196,12 +234,15 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     ctx.arc(effect.x, effect.y, 10 + progress * 35, 0, Math.PI * 2);
     ctx.stroke();
     ctx.fillStyle = effect.kind === 'radiation' ? '#fff0ab' : effect.kind === 'interference' ? '#f4deff' : '#c9fbff';
-    ctx.font = `700 ${Math.max(12, Math.min(16, width * 0.04))}px system-ui`;
+    const letterSize = Math.max(24, Math.min(44, width * 0.11)) * (1 + Math.sin(progress * Math.PI) * 0.42);
+    ctx.font = effect.kind === 'tutorial-letter' ? `900 ${letterSize}px system-ui` : `700 ${Math.max(12, Math.min(16, width * 0.04))}px system-ui`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
     ctx.fillText(effect.label ?? 'Tunelamento quântico!', effect.x, effect.y - 18 - rise);
     ctx.restore();
   }
+
+  if (level?.scientificCaption) { ctx.save(); ctx.fillStyle='rgba(221,238,255,.7)'; ctx.font=`600 ${Math.max(10,Math.min(13,width*.033))}px system-ui`; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(level.scientificCaption,width/2,height*.56); ctx.restore(); }
 
   if (engine.status === 'ready') {
     ctx.save();

@@ -1,6 +1,6 @@
 # Product Structure Mapping — Quantum Balls Brick Breaker
 
-**Versão:** 4.0 · **Estado:** campanha expandida · **Data:** 2026-12-02
+**Versão:** 4.1 · **Estado:** tutorial científico e campanha intermediária · **Data:** 2026-12-02
 
 | PSM ID | Área do produto | Interface / módulo | Dados ou recursos | Estado |
 |---|---|---|---|---|
@@ -19,6 +19,8 @@
 | PSM-CHALLENGES | Desafios intermediários | `QuantumBreakoutEngine.js`, `GameCanvas.tsx` | pedras móveis e contagem regressiva | Implementado |
 | PSM-DIFFRACTION | Fendas e difração | `levels.json`, `QuantumBreakoutEngine.js`, `drawGame.ts` | Nível 5, fases 51–60 | Implementado |
 | PSM-INTERFERENCE | Prisma e recombinação | `levels.json`, `QuantumBreakoutEngine.js`, `drawGame.ts` | Nível 6, fases 61–70 | Implementado |
+| PSM-TUTORIAL | Tutorial Café | `GameCanvas.tsx`, `tutorial.json` | Cafeína C₈H₁₀N₄O₂, letras animadas e eventos pausáveis | Implementado |
+| PSM-LIVES | Vidas e recompensas | `QuantumBreakoutEngine.js`, `progress.ts` | 1 inicial, limite 3, marcos de progresso | Implementado |
 
 ## Rotas e estado
 
@@ -26,9 +28,8 @@ A V1 é uma aplicação de página única sem dependência de roteador. As telas
 
 ## Decisões de estabilidade
 
-- `phase-01` a `phase-70` são IDs estáveis; mapas e progresso das fases 01–50 são preservados.
+- `phase-01` a `phase-70` são IDs estáveis; a geometria do nível 0 permanece aprovada e o progresso, recordes e estrelas são preservados durante o enriquecimento declarativo dos níveis seguintes.
 - ID de bloco: `<phase-id>-r<row>-c<column>`.
 - ID de barreira: `<phase-id>-barrier-r<row>-c<column>`.
 - `localStorage` usa a chave versionada `quantum-balls-progress-v1`.
 - Nenhuma chamada a serviço externo é necessária durante a partida.
-
