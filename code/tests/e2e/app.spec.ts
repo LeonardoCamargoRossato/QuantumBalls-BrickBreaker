@@ -45,7 +45,7 @@ test('phase 31 defeat shows retry and initializes repeated attempts with one lif
   for (let level = 0; level < 3; level += 1) await page.getByRole('button', { name: 'Próximo nível' }).click();
   await expect(page.getByRole('button', { name: 'TUTORIAL' })).toHaveCount(0);
   await page.getByRole('button', { name: /Jogar fase 31/i }).click();
-  await page.locator('.diagnostics summary').click();
+  await page.locator('.diagnostics').evaluate((panel) => { (panel as HTMLDetailsElement).open = true; });
   for (let attempt = 0; attempt < 2; attempt += 1) {
     await page.getByRole('button', { name: 'Forçar derrota de teste' }).click();
     await expect(page.getByRole('heading', { name: 'PERDEU!' })).toBeVisible();
