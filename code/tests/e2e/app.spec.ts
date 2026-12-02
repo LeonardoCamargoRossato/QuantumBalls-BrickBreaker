@@ -49,7 +49,7 @@ test('phase 31 defeat shows retry and initializes repeated attempts with one lif
   for (let attempt = 0; attempt < 2; attempt += 1) {
     await page.getByRole('button', { name: 'Forçar derrota de teste' }).click();
     await expect(page.getByRole('heading', { name: 'PERDEU!' })).toBeVisible();
-    await expect(page.getByText('Não foi dessa vez.')).toBeVisible();
+    await expect(page.getByText('Você perdeu sua última partícula.')).toBeVisible();
     await expect(page.getByRole('button', { name: /Tentar de novo/i })).toBeVisible();
     if (attempt === 0) await page.screenshot({ path: 'artifacts/v42-phase31-defeat.png' });
     await page.getByRole('button', { name: /Tentar de novo/i }).click();
