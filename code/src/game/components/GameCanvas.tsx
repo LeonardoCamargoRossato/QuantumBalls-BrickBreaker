@@ -289,7 +289,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
           </div>
         )}
         {tutorialNotice && <aside className="tutorial-toast" aria-live="polite" aria-labelledby="tutorial-notice-title"><button className="tutorial-toast-close" type="button" aria-label="Fechar explicação" onClick={() => closeTutorialNoticeRef.current()}>×</button><strong id="tutorial-notice-title">{tutorialNotice.label}</strong><span>{tutorialNotice.text}</span></aside>}
-        {(import.meta.env.DEV || Boolean((window as Window & { __QBB_E2E__?: boolean }).__QBB_E2E__)) && (
+        {(import.meta.env.DEV || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && (
           <details className="diagnostics">
             <summary>Diagnóstico</summary>
             <span>{snapshot.stats.collisions} colisões</span><span>{snapshot.stats.tunnelAttempts} tentativas</span><span>{snapshot.stats.tunnelSuccesses} sucessos</span>

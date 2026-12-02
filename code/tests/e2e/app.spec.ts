@@ -39,7 +39,6 @@ test('phase selection shows ten levels and only unlocked phases can start', asyn
 });
 
 test('phase 31 defeat shows retry and initializes repeated attempts with one life', async ({ page }) => {
-  await page.addInitScript(() => { Object.defineProperty(window, '__QBB_E2E__', { value: true }); });
   await page.addInitScript(() => localStorage.setItem('quantum-balls-progress-v1', JSON.stringify({ unlockedPhase: 30, lastPhase: 30 })));
   await page.goto('./');
   await page.getByRole('button', { name: 'Fases', exact: true }).click();
