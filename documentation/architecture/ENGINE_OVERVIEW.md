@@ -14,6 +14,9 @@
 - Power-ups que caem e são coletados pela plataforma.
 - Efeitos temporários de sucesso de tunelamento, separados das entidades físicas.
 - Efeitos quânticos temporizados e cascata de neutrinos limitada por geração, projéteis e duração.
+- Pedras móveis por grupo sincronizado; novas pedras surgem no topo em intervalo configurado, até o limite da fase.
+- Portões de difração declaram segmentos, aberturas, linha atual e se acompanham o passo das pedras.
+- Mensagens didáticas e efeitos de letra são eventos do motor, ativos apenas no tutorial dedicado.
 - Atualizações de snapshot do HUD limitadas; a cascata suspende a física convencional e temporizadores competitivos.
 
 ## Busca espacial e escala
@@ -26,7 +29,7 @@ As fases são grades declarativas. Para cada partícula, o motor consulta as cé
 
 ## Campanha e poderes
 
-`levels.json` declara 70 fases em sete níveis, agrupadas por `globalNumber`, `campaignLevel`, `difficulty` e `specialPowers`. `F` emite quatro fótons que param na primeira colisão; `N` mira alvos próximos distintos em uma cascata com probabilidades por geração. O neutrino atravessa barreiras e pode destruí-las. Essas entidades não entram na lista de elétrons ativos. A persistência usa a mesma chave e mantém IDs, mapas e progresso das fases existentes.
+`levels.json` declara 70 fases em sete níveis; `tutorial.json` mantém a aula da cafeína fora da campanha. Resistência inicial também é a pontuação creditada na destruição. `F` emite quatro fótons que param na primeira colisão; `N` mira alvos próximos distintos em uma cascata com probabilidades por geração. O neutrino atravessa barreiras e pode destruí-las. Essas entidades não entram na lista de elétrons ativos. A persistência usa a mesma chave, adiciona apenas `tutorialSeen` e mantém IDs, mapas históricos, recordes e desbloqueios.
 
 ## Responsividade
 
@@ -41,4 +44,4 @@ A trilha chiptune é uma composição original em estilo barroco sintetizada com
 O produto é estático. Não há chamadas de rede da aplicação, contas, banco, API ou dados remotos. O som usa osciladores locais da Web Audio API e só toca após uma interação do usuário.
 
 
-A campanha também declara `slitGate` nas fases 51–60 e prismas `P` nas fases 61–70. A difração é limitada a cinco partículas por passagem e cada mini-partícula tem dano reduzido e duração máxima. Pares do prisma carregam IDs próprios, não se dividem enquanto vinculados e recombinam apenas com a própria parceira quando os halos se sobrepõem.
+Fases 51–59 usam segmentos parciais e fendas acessíveis; a fase 60 é a única barreira completa. A difração distribui igualmente o dano entre cinco mini-partículas. Barreiras móveis usam o mesmo evento de deslocamento das pedras. Fases 61–70 combinam prismas triangulares e portões parciais. Um par perdido deixa a parceira independente com dano reduzido. Desde a fase 31, os 11 vetores desenhados na plataforma vêm da mesma função de ressalto que move a partícula.

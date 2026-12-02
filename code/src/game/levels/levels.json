@@ -39,11 +39,11 @@
     "description": "Abra caminho por uma formação simétrica.",
     "layout": [
       "1..2..2..1..",
-      ".1.2..2.1..",
+      ".1.2..2.1...",
       "..1.222.1...",
       "...12221....",
       "..1.222.1...",
-      ".1.2..2.1..",
+      ".1.2..2.1...",
       "1..2..2..1.."
     ],
     "globalNumber": 3,
@@ -182,7 +182,7 @@
     "name": "Radiação inicial",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      "............",
+      ".GG.GG.GG...",
       "..11111111..",
       "..11F..F11..",
       "...111111...",
@@ -201,7 +201,7 @@
     "name": "Barreiras internas",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      "............",
+      ".GG.GG.GG...",
       "..22222222..",
       "..1T....T1..",
       "..111F1111..",
@@ -220,7 +220,7 @@
     "name": "Plataforma de ricochete",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      "............",
+      ".GG.GG.GG...",
       "1..111111..1",
       "..1..TT..1...",
       "..222F2222..",
@@ -239,7 +239,7 @@
     "name": "Fótons em cadeia",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      "............",
+      ".GG.GG.GG...",
       "..11F111F11..",
       "..1..TT..1...",
       "..11111111..",
@@ -258,7 +258,7 @@
     "name": "Arco de energia",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      "............",
+      ".GG.GG.GG...",
       "1..222222..1",
       "..1T....T1...",
       "..11F11F11..",
@@ -277,7 +277,7 @@
     "name": "Corredor mineral",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      "............",
+      ".GG.GG.GG.G.",
       "..11111111..",
       "1.T.1111.T.1",
       "..22F2222...",
@@ -296,7 +296,7 @@
     "name": "Radiação cruzada",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      "............",
+      ".GG.GG.GG...",
       "..2..F..2...",
       "..11111111..",
       "..T......T...",
@@ -315,7 +315,7 @@
     "name": "Pedras próximas",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      "............",
+      ".GG.GG.GG...",
       "..11T..T11..",
       "..111F1111..",
       "...222222....",
@@ -334,7 +334,7 @@
     "name": "Campo protegido",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      "............",
+      ".GG.GG.GG...",
       "1..111111..1",
       "..T..F..T....",
       "..22222222..",
@@ -353,10 +353,10 @@
     "name": "Pulso amarelo",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      "............",
+      ".GG.GG.GG.G.",
       "..111F1111..",
       "..2T2222T2...",
-      "..11F1111..",
+      "..11F1111...",
       "............"
     ],
     "globalNumber": 20,
@@ -372,7 +372,7 @@
     "name": "Primeiro neutrino",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "............",
+      "#GG.GG.GG.GG",
       "..111N1111..",
       "..1T....T1..",
       "...222222...",
@@ -392,7 +392,7 @@
     "name": "Travessia ciana",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "............",
+      "#GG.GG.GG.G.",
       "..2..N..2...",
       "..TT1111TT..",
       "...222222...",
@@ -412,8 +412,8 @@
     "name": "Alvo protegido",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "............",
-      "1..111111..1",
+      "#GG.GG.GG.GG",
+      "1G.111111..1",
       "..T..N..T....",
       "..22222222..",
       "............"
@@ -432,7 +432,7 @@
     "name": "Corredor neutrino",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "............",
+      "#GG.GG.GG.G.",
       "..11T..T11..",
       "..111N1111..",
       "..2......2...",
@@ -452,7 +452,7 @@
     "name": "Pedras densas",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "............",
+      "#GG.GG.GG.GG",
       "..11111111..",
       "..TTT..TTT...",
       "..222N2222..",
@@ -472,8 +472,8 @@
     "name": "Interação provável",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "............",
-      "..2N222222..",
+      "#GG.GG.GG.GG",
+      "G.2N222222..",
       "..1T....T1..",
       "..11111111..",
       "............"
@@ -492,7 +492,7 @@
     "name": "Campo de neutrinos",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "............",
+      "#GG.GG.GG.G.",
       "1..N11111..1",
       "..T.2222.T...",
       "..1......1...",
@@ -512,8 +512,8 @@
     "name": "Rotas ocultas",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "............",
-      "..111N1111..",
+      "#GG.GG.GG.GG",
+      "G.111N1111..",
       "1.T......T.1",
       "..22222222..",
       "............"
@@ -532,8 +532,8 @@
     "name": "Barreira dupla",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "............",
-      "..2T2N2T2...",
+      "#GG.GG.GG.GG",
+      "GG2T2N2T2G..",
       "..11111111..",
       "..T......T...",
       "..22222222.."
@@ -552,9 +552,9 @@
     "name": "Domínio quântico",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "............",
-      "..111N1111..",
-      "..T222222T...",
+      "#GG.GG.GG.GG",
+      "GG111N1111G#",
+      "G.T222222T.G.",
       "..11T..T11..",
       "..22222222.."
     ],
@@ -572,10 +572,10 @@
     "name": "Pontuação de campo",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
+      "#GG.GG.GG.GG",
+      "..A.B.C.D..#",
       "..T......T..",
-      "...E.K.G....",
+      "...E.K.F....",
       "....N.......",
       "............"
     ],
@@ -592,8 +592,8 @@
     "name": "Pedras próximas",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "............",
-      "..A.T..T.B..",
+      "#GG.GG.GG.GG",
+      "G.A.T..T.B.#",
       "...C.D.E....",
       "..T..N...T..",
       "...K.G.H....",
@@ -612,11 +612,11 @@
     "name": "Valor em cascata",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "............",
-      "..A.BCDE....",
+      "#GG.GG.GG.GG",
+      "GGAGBCDE.G.#",
       "..T..TT..T...",
       "...K.N.G....",
-      "..H.I.J.K....",
+      "..H.I.J.F....",
       "............"
     ],
     "globalNumber": 33,
@@ -632,11 +632,11 @@
     "name": "Precisão mineral",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "............",
-      "..A..B..C...",
+      "#GG.GG.GG.GG",
+      "G.A.#B..C...",
       "..TT...TT....",
       "...D.E.K....",
-      "..G...N...H..",
+      "..G...N...F..",
       "............"
     ],
     "globalNumber": 34,
@@ -652,9 +652,9 @@
     "name": "Alvos de alto valor",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "..T.T..T.T...",
+      "#GG.GG.GG.GG",
+      "GGAGB.C.D..#",
+      ".#T.T..T.T...",
       "...E.K.G....",
       "..H.I.N.J....",
       "............"
@@ -672,11 +672,11 @@
     "name": "Campo estreito",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "............",
-      "..A...B...C..",
+      "#GG.GG.GG.GG",
+      "GGAG#.B...C#.",
       "..T.T..T.T...",
       "N..D.E.K....",
-      "..G.H.I.J....",
+      "..G.H.I.F....",
       "............"
     ],
     "globalNumber": 36,
@@ -692,11 +692,11 @@
     "name": "Rota de ricochete",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "............",
-      "..A.T..T.B..",
-      "..C.D..E.K...",
+      "#GG.GG.GG.GG",
+      "GGAGT..T.B.#",
+      ".#C.D..E.K...",
       "...T.N..T....",
-      "..G.H..I.J...",
+      "..G.H..I.F...",
       "............"
     ],
     "globalNumber": 37,
@@ -712,9 +712,9 @@
     "name": "Pontuação máxima",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "..TT.TT.TT...",
+      "#GG.GG.GG.GG",
+      "GGAGB.C.D..#",
+      ".#TT.TT.TT...",
       "...E.K.G....",
       "..H.N.I.J....",
       "............"
@@ -732,11 +732,11 @@
     "name": "Matriz intermediária",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "............",
-      "..A.B..C.D..",
-      "..T....T.....",
+      "#GG.GG.GG.GG",
+      "GGAGB.GC.D.#",
+      ".#T....T.....",
       "...E.K.G....",
-      "..H.I.J.K....",
+      "..H.I.J.F....",
       "..N........."
     ],
     "globalNumber": 39,
@@ -752,11 +752,11 @@
     "name": "Domínio dos pontos",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "...T....T....",
-      "..E.K.N.G....",
-      "..H.I.J.K....",
+      "#GG.GG.GG.GG",
+      "GGAGB.CGD..#",
+      ".#.T....T....",
+      "..E.K#N.G....",
+      "..H.I.J.F....",
       "............"
     ],
     "globalNumber": 40,
@@ -773,10 +773,10 @@
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
       "............",
-      "..M......M..",
+      "..M.........",
       "....A.B.....",
       "....C.D.....",
-      "....E.N.....",
+      "....F.N.....",
       "............"
     ],
     "globalNumber": 41,
@@ -822,7 +822,7 @@
       "..M......M..",
       "N...A.B.....",
       "...C.D.E....",
-      "....K.G.....",
+      "....K.F....M",
       "............"
     ],
     "globalNumber": 43,
@@ -845,7 +845,7 @@
       "..M..M..M...",
       "....A.B.....",
       "....C.D.....",
-      "....E.N.....",
+      "....F.N....M",
       "............"
     ],
     "globalNumber": 44,
@@ -866,9 +866,9 @@
     "layout": [
       "............",
       "..M......M..",
-      "N..A.B.C....",
-      "....D.E.....",
-      "...K.G.H....",
+      "N..A.B.C...M",
+      "....D.E....M",
+      "...K.G.H...M",
       "............"
     ],
     "globalNumber": 45,
@@ -888,10 +888,10 @@
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
       "............",
-      "..M......M..",
-      "....A.B.....",
-      "...C.D.E....",
-      "....K.N.....",
+      "..M......M.M",
+      "....A.B....M",
+      "...C.D.E...M",
+      "....F.N....M",
       "............"
     ],
     "globalNumber": 46,
@@ -910,11 +910,11 @@
     "name": "Corredor móvel",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "............",
-      "..M......M..",
-      "N..A.B.C....",
-      "...D.E.K....",
-      "....G.H.....",
+      "...........M",
+      "..M......M.M",
+      "N..A.B.C...M",
+      "...D.E.K...M",
+      "....G.F....M",
       "............"
     ],
     "globalNumber": 47,
@@ -933,11 +933,11 @@
     "name": "Zona de impacto",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "............",
-      "..M......M..",
-      "....A.B.....",
-      "....C.D.....",
-      "...E.N.K....",
+      "...........M",
+      "..M......M.M",
+      "....A.B....M",
+      "....C.D....M",
+      "...E.N.K..MM",
       "............"
     ],
     "globalNumber": 48,
@@ -956,11 +956,11 @@
     "name": "Ritmo de defesa",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "............",
-      "..M..M..M...",
-      "N...A.B.....",
-      "...C.D.E....",
-      "....K.G.....",
+      "...........M",
+      "..M..M..M..M",
+      "N...A.B....M",
+      "...C.D.E...M",
+      "....K.F...MM",
       "............"
     ],
     "globalNumber": 49,
@@ -979,11 +979,11 @@
     "name": "Última linha",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "............",
-      "..M......M..",
-      "...A.B.C....",
-      "....D.E.....",
-      "....K.N.....",
+      "...........M",
+      "..M......M.M",
+      "...A.B.C..MM",
+      "....D.E...MM",
+      "....F.N...MM",
       "............"
     ],
     "globalNumber": 50,
@@ -994,7 +994,9 @@
     ],
     "lastBlockChallenge": false,
     "movingStones": {
-      "timeToCriticalSeconds": 75
+      "timeToCriticalSeconds": 75,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
     }
   },
   {
@@ -1002,11 +1004,11 @@
     "name": "Fenda estreita",
     "description": "Intermediário · Atravesse a fenda para difratar a partícula em cinco trajetórias.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "..T......T..",
-      "...E.K.G....",
-      ".....N......",
+      ".GG.GG.GGMGG",
+      "GGAGBGCGDGGM",
+      "G.TG..G..TMM",
+      "...EGK.F.MMM",
+      ".....N...MMM",
       "............"
     ],
     "globalNumber": 51,
@@ -1017,24 +1019,77 @@
     ],
     "lastBlockChallenge": true,
     "slitGate": {
-      "row": 6,
+      "row": 12,
       "mode": "single",
       "openings": [
-        5
+        1,
+        3,
+        8
       ],
-      "splitCount": 5
-    }
+      "splitCount": 5,
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "movesWithStones": false
+    },
+    "movingStones": {
+      "timeToCriticalSeconds": 120,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "atomLabels": {
+      "1,4": "C",
+      "1,5": "C",
+      "2,6": "C",
+      "3,5": "C",
+      "3,4": "C",
+      "2,3": "C"
+    },
+    "moleculeBonds": [
+      [
+        "1,4",
+        "1,5"
+      ],
+      [
+        "1,5",
+        "2,6"
+      ],
+      [
+        "2,6",
+        "3,5"
+      ],
+      [
+        "3,5",
+        "3,4"
+      ],
+      [
+        "3,4",
+        "2,3"
+      ],
+      [
+        "2,3",
+        "1,4"
+      ]
+    ],
+    "scientificCaption": "Benzeno — C₆H₆"
   },
   {
     "id": "phase-52",
     "name": "Leque de difração",
     "description": "Intermediário · A fenda simples espalha partículas menores pelo campo.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "...TT..TT....",
-      "...E.K.G....",
-      ".....N......",
+      ".GG.GG.GG.GG",
+      "GGAGB.CGDGGM",
+      "G.GTT..TT.MMM",
+      "...E.K.G.MMM",
+      ".....N...MMM",
       "............"
     ],
     "globalNumber": 52,
@@ -1045,12 +1100,30 @@
     ],
     "lastBlockChallenge": true,
     "slitGate": {
-      "row": 6,
+      "row": 12,
       "mode": "single",
       "openings": [
-        5
+        1,
+        3,
+        8
       ],
-      "splitCount": 5
+      "splitCount": 5,
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "movesWithStones": false
+    },
+    "movingStones": {
+      "timeToCriticalSeconds": 120,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
     }
   },
   {
@@ -1058,11 +1131,11 @@
     "name": "Padrão de detecção",
     "description": "Intermediário · Use a difração para alcançar alvos separados.",
     "layout": [
-      "............",
-      "..A..B..C...",
-      "..T..T..T....",
-      "...D.E.K....",
-      ".....G.N....",
+      ".GG.GG.GG.GG",
+      "GGAGGBGGCGGM",
+      "..T..T..T.MMM",
+      "...D.E.K.MMM",
+      ".....F.N.MMM",
       "............"
     ],
     "globalNumber": 53,
@@ -1073,12 +1146,30 @@
     ],
     "lastBlockChallenge": true,
     "slitGate": {
-      "row": 6,
+      "row": 12,
       "mode": "single",
       "openings": [
-        5
+        1,
+        3,
+        8
       ],
-      "splitCount": 5
+      "splitCount": 5,
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "movesWithStones": false
+    },
+    "movingStones": {
+      "timeToCriticalSeconds": 120,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
     }
   },
   {
@@ -1086,11 +1177,11 @@
     "name": "Dupla fenda I",
     "description": "Intermediário · Duas aberturas criam rotas de difração distintas.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "..TT....TT...",
-      "...E.K.G....",
-      ".....N......",
+      ".GG.GG.GG.GG",
+      "GGAGB.CGDGGM",
+      "G.TT.G..TTMMM",
+      "...E.K.F.MMM",
+      ".....N...MMM",
       "............"
     ],
     "globalNumber": 54,
@@ -1101,13 +1192,29 @@
     ],
     "lastBlockChallenge": true,
     "slitGate": {
-      "row": 6,
+      "row": 12,
       "mode": "double",
       "openings": [
         3,
         8
       ],
-      "splitCount": 5
+      "splitCount": 5,
+      "segments": [
+        [
+          1,
+          4
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "movesWithStones": false
+    },
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
     }
   },
   {
@@ -1115,11 +1222,11 @@
     "name": "Dupla fenda II",
     "description": "Intermediário · Escolha uma abertura e espalhe o feixe sobre os detectores.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "...T.T.T.....",
-      "...E.K.G....",
-      "....N.......",
+      ".GG.GG.GG.GG",
+      "GGAGB.CGDGGM",
+      "G.GT.T.T..MMM",
+      "...E.K.G.MMM",
+      "....N....MMM",
       "............"
     ],
     "globalNumber": 55,
@@ -1130,13 +1237,29 @@
     ],
     "lastBlockChallenge": true,
     "slitGate": {
-      "row": 6,
+      "row": 12,
       "mode": "double",
       "openings": [
         3,
         8
       ],
-      "splitCount": 5
+      "splitCount": 5,
+      "segments": [
+        [
+          1,
+          4
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "movesWithStones": false
+    },
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
     }
   },
   {
@@ -1144,11 +1267,11 @@
     "name": "Interferência de rotas",
     "description": "Intermediário · As duas fendas ampliam as direções de alcance.",
     "layout": [
-      "............",
-      "..A.B..C.D..",
-      "..T......T..",
-      "...E.K.G....",
-      ".....H.N....",
+      ".GG.GG.GGMGG",
+      "GGAGB.GC.DGM",
+      "G.TG.....TMM",
+      "...E.K.G.MMM",
+      ".....F.N.MMM",
       "............"
     ],
     "globalNumber": 56,
@@ -1159,13 +1282,29 @@
     ],
     "lastBlockChallenge": true,
     "slitGate": {
-      "row": 6,
+      "row": 12,
       "mode": "double",
       "openings": [
         3,
         8
       ],
-      "splitCount": 5
+      "splitCount": 5,
+      "segments": [
+        [
+          1,
+          4
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "movesWithStones": false
+    },
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
     }
   },
   {
@@ -1173,11 +1312,11 @@
     "name": "Fendas entre pedras",
     "description": "Intermediário · Atravesse as aberturas enquanto desvia das pedras.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "..TT.TT.TT...",
-      "...E.K.G....",
-      ".....N......",
+      ".GG.GG.GGMGG",
+      "GGAGB.CGDGGM",
+      "G.TT.TT.TTMGM",
+      "...E.K.F.MMM",
+      ".....N...MMM",
       "............"
     ],
     "globalNumber": 57,
@@ -1188,13 +1327,30 @@
     ],
     "lastBlockChallenge": true,
     "slitGate": {
-      "row": 6,
-      "mode": "double",
+      "row": 12,
+      "mode": "single",
       "openings": [
+        1,
         3,
         8
       ],
-      "splitCount": 5
+      "splitCount": 5,
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "movesWithStones": true
+    },
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
     }
   },
   {
@@ -1202,11 +1358,11 @@
     "name": "Obstáculos de difração",
     "description": "Intermediário · Combine a dupla fenda com barreiras e neutrinos.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "...T....T....",
-      "....E.K......",
-      "....G.N......",
+      ".GG.GG.GG.GG",
+      "GGAGB.CGDGGM",
+      "G.GT....T.MMM",
+      "....E.K...MMM",
+      "....G.N...MMM",
       "............"
     ],
     "globalNumber": 58,
@@ -1217,13 +1373,30 @@
     ],
     "lastBlockChallenge": true,
     "slitGate": {
-      "row": 6,
-      "mode": "double",
+      "row": 12,
+      "mode": "single",
       "openings": [
+        1,
         3,
         8
       ],
-      "splitCount": 5
+      "splitCount": 5,
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "movesWithStones": true
+    },
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
     }
   },
   {
@@ -1231,11 +1404,11 @@
     "name": "Detector fragmentado",
     "description": "Intermediário · A difração ajuda a limpar padrões de alvos resistentes.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "..T..T..T....",
-      "...E.K.G....",
-      ".....N......",
+      ".GG.GG.GG.GG",
+      "GGAGB.CGDGGM",
+      "G.TG.T..T.MMM",
+      "...E.K.F.MMM",
+      ".....N...MMM",
       "............"
     ],
     "globalNumber": 59,
@@ -1246,25 +1419,42 @@
     ],
     "lastBlockChallenge": true,
     "slitGate": {
-      "row": 6,
-      "mode": "double",
+      "row": 12,
+      "mode": "single",
       "openings": [
+        1,
         3,
         8
       ],
-      "splitCount": 5
+      "splitCount": 5,
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "movesWithStones": true
+    },
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
     }
   },
   {
     "id": "phase-60",
-    "name": "Experimento completo",
-    "description": "Intermediário · Dupla fenda, detecção e desafio final de 60 segundos.",
+    "name": "Boss Final: Barreira de Difração",
+    "description": "Boss Final · Barreiras móveis, três fendas e padrão de detecção.",
     "layout": [
-      "............",
-      "..A.B.C.D...",
-      "..TT....TT...",
-      "...E.K.G....",
-      "....N.......",
+      ".GG.GG.GGMGG",
+      "GGAGB.CGDGGM",
+      "G.TT.GG.TTMGG",
+      ".G.E.K.F.MMM",
+      "....N...MMMM",
       "............"
     ],
     "globalNumber": 60,
@@ -1275,26 +1465,39 @@
     ],
     "lastBlockChallenge": true,
     "slitGate": {
-      "row": 6,
-      "mode": "double",
+      "row": 12,
+      "mode": "boss",
       "openings": [
         2,
         5,
         9
       ],
-      "splitCount": 5
-    }
+      "segments": [
+        [
+          -1,
+          12
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    },
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "boss": true
   },
   {
     "id": "phase-61",
     "name": "Prisma inicial",
     "description": "Intermediário · Aprenda a dividir a partícula no prisma quântico.",
     "layout": [
-      "............",
-      "...P........",
-      "..A.B.C.....",
-      "............",
-      "....D.E....."
+      ".GG.GG.GG.GG",
+      "GGGPGGGG..MM",
+      "..A.B.F...MM",
+      ".........MMM",
+      "....D.E..MMM"
     ],
     "globalNumber": 61,
     "campaignLevel": 6,
@@ -1302,18 +1505,60 @@
     "specialPowers": [
       "entangled-pair"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "slitGate": {
+      "row": 4,
+      "mode": "single",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    },
+    "atomLabels": {
+      "1,2": "H",
+      "2,4": "O",
+      "1,6": "H"
+    },
+    "moleculeBonds": [
+      [
+        "1,2",
+        "2,4"
+      ],
+      [
+        "1,6",
+        "2,4"
+      ]
+    ],
+    "scientificCaption": "Água — H₂O"
   },
   {
     "id": "phase-62",
     "name": "Duas trajetórias",
     "description": "Intermediário · Dois prismas abrem trajetórias diferentes para o par.",
     "layout": [
-      "............",
-      "..P......P..",
-      "..A.B.C.D...",
-      "............",
-      "....E.G....."
+      ".GG.GG.GG.GG",
+      "GGPGG....PMM",
+      "..A.B.C.D.MM",
+      ".........MMM",
+      "....E.G..MMM"
     ],
     "globalNumber": 62,
     "campaignLevel": 6,
@@ -1321,18 +1566,44 @@
     "specialPowers": [
       "entangled-pair"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "slitGate": {
+      "row": 4,
+      "mode": "single",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    }
   },
   {
     "id": "phase-63",
     "name": "Halos entrelaçados",
     "description": "Intermediário · Observe os halos e deixe o par reencontrar-se.",
     "layout": [
-      "............",
-      "....P.......",
-      "..A..B..C...",
-      "............",
-      "..D..E..G..."
+      ".GG.GG.GG.GG",
+      "GG.GP.G...MM",
+      "..A..B..F.MM",
+      ".........MMM",
+      "..D..E..GMMM"
     ],
     "globalNumber": 63,
     "campaignLevel": 6,
@@ -1340,18 +1611,44 @@
     "specialPowers": [
       "entangled-pair"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "slitGate": {
+      "row": 4,
+      "mode": "single",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    }
   },
   {
     "id": "phase-64",
     "name": "Recombinação I",
     "description": "Intermediário · A recombinação restaura a força total da partícula.",
     "layout": [
-      "............",
-      "...P........",
-      "..A.B.C.D...",
-      "............",
-      "....E.G....."
+      ".GG.GG.GG.GG",
+      "GG.PG.G...MM",
+      "..A.B.C.F.MM",
+      ".........MMM",
+      "....E.G..MMM"
     ],
     "globalNumber": 64,
     "campaignLevel": 6,
@@ -1359,18 +1656,44 @@
     "specialPowers": [
       "entangled-pair"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "slitGate": {
+      "row": 4,
+      "mode": "single",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    }
   },
   {
     "id": "phase-65",
     "name": "Recombinação II",
     "description": "Intermediário · Atravesse o campo e procure a interferência construtiva.",
     "layout": [
-      "............",
-      "..P......P..",
-      "A..B..C..D..",
-      "............",
-      "...E....G..."
+      ".GG.GG.GG.GG",
+      "GGPGG....PMM",
+      "A..B..C..DMM",
+      ".........MMM",
+      "...E....GMMM"
     ],
     "globalNumber": 65,
     "campaignLevel": 6,
@@ -1378,18 +1701,44 @@
     "specialPowers": [
       "entangled-pair"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "slitGate": {
+      "row": 4,
+      "mode": "single",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    }
   },
   {
     "id": "phase-66",
     "name": "Prismas cruzados",
     "description": "Intermediário · Combine prismas em rotas sucessivas.",
     "layout": [
-      "............",
-      "..P......P..",
-      "..A.B.C.D...",
-      "....P.......",
-      "....E.G....."
+      ".GG.GG.GG.GG",
+      "GGPGG....PMM",
+      "..A.B.C.F.MM",
+      "....P....MMM",
+      "....E.G..MMM"
     ],
     "globalNumber": 66,
     "campaignLevel": 6,
@@ -1397,18 +1746,44 @@
     "specialPowers": [
       "entangled-pair"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "slitGate": {
+      "row": 4,
+      "mode": "single",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    }
   },
   {
     "id": "phase-67",
     "name": "Detector dividido",
     "description": "Intermediário · Reúna o par após alcançar regiões distintas.",
     "layout": [
-      "............",
-      "...P....P...",
-      "..A..B..C...",
-      "............",
-      "..D..E..G..."
+      ".GG.GG.GG.GG",
+      "GG.PG.G.P.MM",
+      "..A..B..F.MM",
+      ".........MMM",
+      "..D..E..GMMM"
     ],
     "globalNumber": 67,
     "campaignLevel": 6,
@@ -1416,18 +1791,44 @@
     "specialPowers": [
       "entangled-pair"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "slitGate": {
+      "row": 4,
+      "mode": "single",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    }
   },
   {
     "id": "phase-68",
     "name": "Entrelaçamento sob pressão",
     "description": "Intermediário · Desvie de pedras e obstáculos sem perder o par.",
     "layout": [
-      "............",
-      "..P..#...P..",
-      "..A.B.C.D...",
-      "...T..T.....",
-      "....E.G....."
+      ".GG.GG.GG.GG",
+      "GGPGG#...PMM",
+      "..A.B.C.D.MM",
+      "...T..T..MMM",
+      "....E.G..MMM"
     ],
     "globalNumber": 68,
     "campaignLevel": 6,
@@ -1435,18 +1836,44 @@
     "specialPowers": [
       "entangled-pair"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "slitGate": {
+      "row": 4,
+      "mode": "single",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    }
   },
   {
     "id": "phase-69",
     "name": "Rede de prismas",
     "description": "Intermediário · Encadeie divisões em prismas diferentes e recombine.",
     "layout": [
-      "............",
-      "P...P...P...",
-      "A.B.C.D.E.G.",
-      "............",
-      "..H..I..J..."
+      ".GG.GG.GG.GG",
+      "PG.GP.GGPGMM",
+      "A.B.C.D.EMFM",
+      ".........MMM",
+      "..H..I..JMMM"
     ],
     "globalNumber": 69,
     "campaignLevel": 6,
@@ -1454,18 +1881,44 @@
     "specialPowers": [
       "entangled-pair"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "slitGate": {
+      "row": 4,
+      "mode": "single",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    }
   },
   {
     "id": "phase-70",
     "name": "Interferência construtiva",
     "description": "Intermediário · Conclua a campanha dominando divisão e recombinação.",
     "layout": [
-      "............",
-      "..P......P..",
-      "A.B.C.D.E.G.",
-      "....P.......",
-      "..H..I..J..."
+      ".GG.GG.GG.GG",
+      "GGPGG.G..PMM",
+      "A.B.C.D.EMFM",
+      "....P....MMM",
+      "..H..I..JMMM"
     ],
     "globalNumber": 70,
     "campaignLevel": 6,
@@ -1473,6 +1926,32 @@
     "specialPowers": [
       "entangled-pair"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 14
+    },
+    "slitGate": {
+      "row": 4,
+      "mode": "single",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "segments": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    }
   }
 ]

@@ -14,6 +14,62 @@ test('seventy declarative phases preserve identifiers, grouping and unique layou
   assert.ok(levels.slice(60).every((level) => level.layout.join('').includes('P')));
 });
 
+test('tutorial, density, stone counts and diffraction boss configuration stay in campaign scope', () => {
+  const targets = (level) => level.layout.join('').replace(/[.#TMP ]/g, '').length;
+  assert.ok(levels.slice(10, 20).reduce((sum, level) => sum + targets(level), 0) >= Math.ceil(189 * 1.3));
+  assert.ok(levels.slice(20, 30).reduce((sum, level) => sum + targets(level), 0) >= Math.ceil(173 * 1.5));
+  assert.ok(levels.slice(30, 40).reduce((sum, level) => sum + targets(level), 0) >= Math.ceil(106 * 2));
+  for (let phase = 41; phase <= 50; phase += 1) assert.equal((levels[phase - 1].layout.join('').match(/M/g) ?? []).length, phase - 40);
+  assert.ok(levels.slice(49).every((level) => (level.layout.join('').match(/M/g) ?? []).length >= 10));
+  assert.ok(levels.slice(50, 59).every((level) => (level.slitGate.openings.length >= 2 && level.slitGate.segments.length > 0)));
+  assert.ok(levels.slice(53, 56).every((level) => level.slitGate.mode === 'double' && level.slitGate.openings.length === 2));
+  assert.equal(levels[59].boss, true);
+  assert.deepEqual(levels[59].slitGate.openings.length, 3);
+  assert.deepEqual(levels[59].slitGate.segments, [[-1, 12]]);
+  assert.ok(levels.slice(60).every((level) => level.layout.join('').includes('P') && level.slitGate));
+});
+
+test('new attempt starts with one life and milestone rewards stop at three', () => {
+  const engine = new QuantumBreakoutEngine(levels, { random: () => 0.99 });
+  engine.startLevel(30);
+  assert.equal(engine.lives, 1);
+  const targets = [...engine.blocks].filter((block) => !block.indestructible);
+  for (const block of targets.slice(0, Math.ceil(targets.length * 0.8))) engine.destroyBlock(block);
+  assert.equal(engine.lives, 3);
+  engine.applyPowerup({ id: 'extra-life', label: '♥' });
+  assert.equal(engine.lives, 3);
+});
+
+test('last life waits for short-lived photons to resolve or expire', () => {
+  const engine = new QuantumBreakoutEngine(levels);
+  engine.startLevel(0);
+  engine.status = 'playing';
+  engine.releaseAllParticles();
+  engine.photons = [{ x: 20, y: 55, vx: 0, vy: 0, radius: 1, life: 0.02 }];
+  engine.step(0.01);
+  assert.equal(engine.lives, 1);
+  assert.equal(engine.status, 'playing');
+  engine.step(0.02);
+  assert.equal(engine.lives, 0);
+  assert.equal(engine.status, 'lost');
+});
+
+test('phase 60 moves its diffraction barrier with stones and spawns the next stone at the top', () => {
+  const engine = new QuantumBreakoutEngine(levels, { random: () => 0.5 });
+  engine.resize(400, 800);
+  engine.startLevel(59);
+  const before = engine.blocks.filter((block) => block.moving).map((block) => block.row);
+  const gateRow = engine.slitGateRows[0];
+  const interval = engine.blocks.find((block) => block.moving).moveInterval;
+  engine.updateMovingStones(interval + 0.01);
+  assert.equal(engine.slitGateRows[0], gateRow + 1);
+  assert.ok(engine.blocks.some((block) => block.moving && before.includes(block.row - 1)));
+  engine.stoneSpawnElapsed = 17.99;
+  engine.updateMovingStones(0.02);
+  const spawned = engine.blocks.find((block) => block.moving && block.row === -1);
+  assert.ok(spawned);
+});
+
 test('slit diffraction splits into five reduced-force mini-particles once', () => {
   const events = [];
   const engine = new QuantumBreakoutEngine(levels, { onEvent: (event) => events.push(event) });
@@ -22,14 +78,15 @@ test('slit diffraction splits into five reduced-force mini-particles once', () =
   engine.launch();
   const original = engine.particles[0];
   const originalRadius = original.radius;
-  original.x = engine.cell.left + (5.5 * engine.cell.width);
+  original.x = engine.cell.left + (3.5 * engine.cell.width);
   const gateY = engine.cell.top + levels[50].slitGate.row * engine.cell.height;
   original.y = gateY + 1;
   original.vx = 0;
   original.vy = -engine.ballSpeed();
   engine.step(1 / 120);
   assert.equal(engine.particles.length, 5);
-  assert.ok(engine.particles.every((particle) => particle.diffractionUsed && particle.damage === 0.5 && particle.radius < originalRadius));
+  assert.ok(engine.particles.every((particle) => particle.diffractionUsed && particle.damage === 0.2 && particle.radius < originalRadius));
+  assert.equal(engine.particles.reduce((sum, particle) => sum + particle.damage, 0), 1);
   assert.ok(engine.effects.some((effect) => effect.label === 'Difração quântica'));
   assert.ok(events.some((event) => event.type === 'sound' && event.tone === 'diffraction'));
 });
@@ -269,7 +326,7 @@ test('intermediate levels apply real speed, unique block scores and temporary ca
   }
   engine.startLevel(30);
   const scored = engine.blocks.find((block) => block.scoreValue === 50);
-  assert.ok(scored && scored.hp === 1 && scored.blockType === 'common');
+  assert.ok(scored && scored.hp === 50 && scored.resistanceOriginal === 50 && scored.blockType === 'common');
   const original = engine.score;
   engine.destroyBlock(scored);
   engine.destroyBlock(scored);

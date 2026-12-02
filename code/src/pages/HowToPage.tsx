@@ -1,10 +1,11 @@
-interface HowToPageProps { onBack: () => void; }
+interface HowToPageProps { onBack: () => void; onTutorial: () => void; }
 
-export function HowToPage({ onBack }: HowToPageProps) {
+export function HowToPage({ onBack, onTutorial }: HowToPageProps) {
   return (
     <main className="subpage page-narrow">
       <button className="back-link" type="button" onClick={onBack}>← Voltar ao início</button>
       <p className="eyebrow">GUIA RÁPIDO</p><h1>Como jogar</h1>
+      <button className="button button-primary button-large" type="button" onClick={onTutorial}>Jogar tutorial · Café</button>
       <div className="guide-grid">
         <article className="guide-card"><span>01</span><h2>Controle a plataforma</h2><p>Arraste o dedo no celular, mova o mouse ou use ← → e A/D no computador. Mude o ponto de impacto para direcionar a partícula.</p></article>
         <article className="guide-card"><span>02</span><h2>Quebre os blocos</h2><p>Blocos numerados precisam de mais de uma colisão. Limpe todos os blocos destrutíveis para avançar. Barreiras cinzas permanecem no campo.</p></article>

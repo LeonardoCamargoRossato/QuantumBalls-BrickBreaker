@@ -14,8 +14,9 @@ export default function App() {
   const [progress, setProgress] = useState<PlayerProgress>(() => loadProgress());
   const [view, setView] = useState<View>('home');
   const [phase, setPhase] = useState(0);
+  const [tutorialActive, setTutorialActive] = useState(false);
   const [startingScore, setStartingScore] = useState(0);
-  const [startingLives, setStartingLives] = useState(3);
+  const [startingLives, setStartingLives] = useState(1);
   const [outcome, setOutcome] = useState<{ outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number; reason?: string } | null>(null);
   const levels = useMemo(() => levelsData, []);
 
@@ -24,7 +25,7 @@ export default function App() {
     saveProgress(next);
   };
 
-  const startGame = (index: number, resume = false, score = 0, lives = 3) => {
+  const startGame = (index: number, resume = false, score = 0, lives = 1) => {
     const root = document.documentElement;
     if (!document.fullscreenElement) {
       if (root.requestFullscreen) void root.requestFullscreen().catch(() => {
@@ -35,6 +36,7 @@ export default function App() {
     }
     const selected = Math.max(0, Math.min(levels.length - 1, index));
     setPhase(selected);
+    setTutorialActive(false);
     setStartingScore(score);
     setStartingLives(lives);
     setOutcome(null);
@@ -42,8 +44,15 @@ export default function App() {
     setView('game');
   };
 
+  const startTutorial = () => {
+    if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.().catch(() => document.documentElement.classList.add('game-expanded'));
+    setTutorialActive(true);
+    setPhase(0); setStartingScore(0); setStartingLives(1); setOutcome(null); setView('game');
+  };
+
   const handleFinish = (result: { outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number; reason?: string }) => {
     setOutcome(result);
+    if (tutorialActive) { if (result.outcome === 'cleared') persist({ ...progress, tutorialSeen: true }); return; }
     const levelId = levels[result.levelIndex].id;
     const cleared = result.outcome === 'cleared';
     const next: PlayerProgress = {
@@ -62,27 +71,28 @@ export default function App() {
     else void document.exitFullscreen?.();
   };
   const backHome = () => {
-    setOutcome(null); setView('home'); document.documentElement.classList.remove('game-expanded');
+    setOutcome(null); setTutorialActive(false); setView('home'); document.documentElement.classList.remove('game-expanded');
     if (document.fullscreenElement) void document.exitFullscreen?.();
   };
   const nextPhase = () => {
     if (!outcome || outcome.outcome !== 'cleared' || outcome.levelIndex >= levels.length - 1) return;
-    startGame(outcome.levelIndex + 1, true, outcome.score, outcome.lives);
+    startGame(outcome.levelIndex + 1, true, outcome.score, 1);
   };
 
   if (view === 'game') {
     return (
       <div className="app game-app">
-        <GameCanvas key={`${phase}-${startingScore}-${startingLives}`} phase={phase} initialScore={startingScore} initialLives={startingLives} settings={progress.settings} onSettingsChange={changeSettings} onFinish={handleFinish} onLeave={backHome} />
+        <GameCanvas key={`${tutorialActive ? 'tutorial' : phase}-${startingScore}-${startingLives}`} phase={phase} initialScore={startingScore} initialLives={startingLives} tutorial={tutorialActive} settings={progress.settings} onSettingsChange={changeSettings} onFinish={handleFinish} onLeave={backHome} onTutorialSkip={() => { persist({ ...progress, tutorialSeen: true }); startGame(0, true); }} />
         {outcome && (
           <div className="game-overlay result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
             <div className="overlay-card">
               <p className="eyebrow">{outcome.outcome === 'cleared' ? 'CAMPO LIMPO' : 'FIM DE JOGO'}</p>
-              <h2 id="result-title">{outcome.outcome === 'cleared' ? (outcome.levelIndex === levels.length - 1 ? 'Campanha concluída!' : 'Fase concluída!') : outcome.reason === 'timeout' ? 'Tempo esgotado!' : outcome.reason === 'stone-invasion' ? 'As pedras chegaram à plataforma!' : 'A partícula escapou.'}</h2>
+              <h2 id="result-title">{tutorialActive ? (outcome.outcome === 'cleared' ? 'Tutorial concluído!' : 'Vamos tentar de novo?') : outcome.outcome === 'cleared' ? (outcome.levelIndex === levels.length - 1 ? 'Campanha concluída!' : 'Fase concluída!') : outcome.reason === 'timeout' ? 'Tempo esgotado!' : outcome.reason === 'stone-invasion' ? 'As pedras chegaram à plataforma!' : 'A partícula escapou.'}</h2>
               <p className="result-score">{outcome.score.toLocaleString('pt-BR')} <small>pontos</small></p>
               {outcome.outcome === 'cleared' && <p className="result-stars">{'★'.repeat(outcome.stars ?? 1)}{'☆'.repeat(3 - (outcome.stars ?? 1))}</p>}
-              {outcome.outcome === 'cleared' && outcome.levelIndex < levels.length - 1 && <button className="button button-primary" type="button" onClick={nextPhase}>Próxima fase <span aria-hidden="true">→</span></button>}
-              {outcome.outcome === 'lost' && <button className="button button-primary" type="button" onClick={() => startGame(outcome.levelIndex, true)}>Tentar novamente</button>}
+              {tutorialActive && outcome.outcome === 'cleared' && <button className="button button-primary" type="button" onClick={() => { setOutcome(null); startGame(0); }}>Começar fase 01 <span aria-hidden="true">→</span></button>}
+              {outcome.outcome === 'cleared' && !tutorialActive && outcome.levelIndex < levels.length - 1 && <button className="button button-primary" type="button" onClick={nextPhase}>Próxima fase <span aria-hidden="true">→</span></button>}
+              {outcome.outcome === 'lost' && <button className="button button-primary" type="button" onClick={() => tutorialActive ? startTutorial() : startGame(outcome.levelIndex, true)}>Tentar novamente</button>}
               <button className="button button-secondary" type="button" onClick={backHome}>Voltar ao menu</button>
             </div>
           </div>
@@ -105,10 +115,10 @@ export default function App() {
         <button className="header-locale" type="button" disabled aria-label="Idioma ativo: português do Brasil">🇧🇷 <span>PT-BR</span></button>
       </header>
 
-      {view === 'home' && <HomePage progress={progress} onPlay={() => startGame(0)} onContinue={() => startGame(progress.lastPhase, true)} onLevels={() => setView('levels')} onHowTo={() => setView('how-to')} onSettings={() => setView('settings')} onAbout={() => setView('about')} />}
-      {view === 'levels' && <LevelSelectionPage levels={levels} progress={progress} onSelect={(index) => startGame(index)} onBack={backHome} />}
+      {view === 'home' && <HomePage progress={progress} onPlay={() => progress.tutorialSeen ? startGame(0) : startTutorial()} onContinue={() => startGame(progress.lastPhase, true)} onLevels={() => setView('levels')} onHowTo={() => setView('how-to')} onSettings={() => setView('settings')} onAbout={() => setView('about')} />}
+      {view === 'levels' && <LevelSelectionPage levels={levels} progress={progress} onSelect={(index) => startGame(index)} onTutorial={startTutorial} onBack={backHome} />}
       {view === 'settings' && <SettingsPage settings={progress.settings} onChange={changeSettings} onFullscreen={toggleFullscreen} onBack={backHome} />}
-      {view === 'how-to' && <HowToPage onBack={backHome} />}
+      {view === 'how-to' && <HowToPage onBack={backHome} onTutorial={startTutorial} />}
       {view === 'about' && <AboutPage onBack={backHome} />}
       {view !== 'home' && <footer className="site-footer"><button type="button" onClick={() => setView('settings')}>Configurações</button><button type="button" onClick={() => setView('about')}>Sobre o jogo</button><span>Quantum Games · Uma abstração lúdica de fenômenos físicos</span></footer>}
     </div>

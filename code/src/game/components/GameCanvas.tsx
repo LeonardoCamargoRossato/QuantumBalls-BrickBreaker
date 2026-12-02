@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import levelsData from '../levels/levels.json';
+import tutorialData from '../levels/tutorial.json';
 import { QuantumBreakoutEngine } from '../engine/QuantumBreakoutEngine.js';
 import { drawGame } from '../rendering/drawGame';
 import { SoundController } from '../audio/sound';
@@ -10,10 +11,12 @@ interface GameCanvasProps {
   phase: number;
   initialScore: number;
   initialLives: number;
+  tutorial?: boolean;
   settings: GameSettings;
   onSettingsChange: (settings: GameSettings) => void;
   onFinish: (result: { outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number; reason?: string }) => void;
   onLeave: () => void;
+  onTutorialSkip: () => void;
 }
 
 interface Snapshot {
@@ -30,17 +33,28 @@ interface Snapshot {
   recoveryRemaining: number;
 }
 
-export function GameCanvas({ phase, initialScore, initialLives, settings, onSettingsChange, onFinish, onLeave }: GameCanvasProps) {
+type EngineLevel = {
+  id: string; name?: string; layout: string[]; campaignLevel?: number; tutorial?: boolean; boss?: boolean;
+  atomLabels?: Record<string, string>; moleculeBonds?: string[][]; scientificCaption?: string; lastBlockChallenge?: boolean;
+  movingStones?: { timeToCriticalSeconds: number; stepSeconds?: number; spawnIntervalSeconds?: number; maxActive?: number };
+  slitGate?: { row: number; mode: string; openings: number[]; segments?: number[][]; movesWithStones?: boolean; splitCount?: number };
+  slitGates?: { row: number; mode: string; openings: number[]; segments?: number[][]; movesWithStones?: boolean; splitCount?: number }[];
+};
+
+export function GameCanvas({ phase, initialScore, initialLives, tutorial = false, settings, onSettingsChange, onFinish, onLeave, onTutorialSkip }: GameCanvasProps) {
+  const activeLevels: EngineLevel[] = tutorial ? tutorialData as unknown as EngineLevel[] : levelsData as unknown as EngineLevel[];
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<QuantumBreakoutEngine | null>(null);
   const soundRef = useRef<SoundController | null>(null);
   const settingsRef = useRef(settings);
   const callbacksRef = useRef({ onFinish, onLeave });
   const keysRef = useRef(new Set<string>());
-  const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 3, particles: 1, blocks: 0, phase: phase + 1, phases: levelsData.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0 });
+  const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 1, particles: 1, blocks: 0, phase: tutorial ? 0 : phase + 1, phases: tutorial ? 1 : levelsData.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0 });
+  const [tutorialIntro, setTutorialIntro] = useState(tutorial);
+  const [tutorialNotice, setTutorialNotice] = useState<{ label: string; text: string } | null>(null);
   const [pauseSettingsOpen, setPauseSettingsOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement) || document.documentElement.classList.contains('game-expanded'));
-  const [showMoveHint, setShowMoveHint] = useState(phase < 10);
+  const [showMoveHint, setShowMoveHint] = useState(tutorial || phase < 10);
 
   settingsRef.current = settings;
   callbacksRef.current = { onFinish, onLeave };
@@ -50,7 +64,7 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
     if (!canvas) return;
     const sound = new SoundController(settingsRef.current);
     soundRef.current = sound;
-    const engine = new QuantumBreakoutEngine(levelsData, {
+    const engine = new QuantumBreakoutEngine(activeLevels, {
       reducedMotion: settingsRef.current.reducedMotion,
       onSnapshot: (next) => setSnapshot(next as Snapshot),
       onEnd: (result) => callbacksRef.current.onFinish(result),
@@ -60,6 +74,10 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
         if (event.type === 'powerup') sound.play('powerup');
         if (event.type === 'quantum-result') sound.play(event.result === 'success' ? 'neutrino-success' : 'neutrino-fail');
         if (event.type === 'cinematic') sound.setCinematicMode(event.active);
+        if (event.type === 'tutorial-event' && tutorial) {
+          setTutorialNotice({ label: event.label, text: event.text });
+          if (engineRef.current?.status === 'playing') engineRef.current.pause();
+        }
       },
     });
     engineRef.current = engine;
@@ -155,7 +173,7 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
       engineRef.current = null;
       soundRef.current = null;
     };
-  }, [phase, initialLives, initialScore]);
+  }, [phase, initialLives, initialScore, tutorial]);
 
   useEffect(() => {
     soundRef.current?.configure(settings);
@@ -200,7 +218,7 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
   };
 
   const restart = () => {
-    engineRef.current?.startLevel(phase, { score: 0, lives: 3 });
+    engineRef.current?.startLevel(phase, { score: 0, lives: 1 });
   };
 
   const fullscreen = () => {
@@ -219,17 +237,16 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
     <section className="game-shell" aria-label="Área de jogo">
       <header className="game-hud">
         <button className="icon-button" type="button" onClick={onLeave} aria-label="Voltar ao menu" title="Menu">⌂</button>
-        <div className="hud-metric"><span>FASE</span><strong>{String(snapshot.phase).padStart(2, '0')}<small> / {snapshot.phases}</small></strong></div>
+        <div className="hud-metric"><span>{tutorial ? 'TUTORIAL' : 'FASE'}</span><strong>{tutorial ? 'CAFÉ' : String(snapshot.phase).padStart(2, '0')}<small>{tutorial ? '' : ` / ${snapshot.phases}`}</small></strong></div>
         <div className="hud-metric"><span>PONTOS</span><strong>{snapshot.score.toLocaleString('pt-BR')}</strong></div>
         <div className="hud-metric hud-lives"><span>VIDAS</span><strong aria-label={`${snapshot.lives} vidas`}>{'●'.repeat(Math.max(0, snapshot.lives))}<i>{'○'.repeat(Math.max(0, 3 - snapshot.lives))}</i></strong></div>
-        <div className="hud-metric hud-particles"><span>PARTÍCULAS</span><strong>{snapshot.particles}<small> / 512</small></strong></div>
         <button className="icon-button" type="button" onClick={fullscreen} aria-label={isFullscreen ? 'Sair da tela cheia' : 'Entrar em tela cheia'} title={isFullscreen ? 'Sair da tela cheia' : 'Entrar em tela cheia'}>{isFullscreen ? '↙' : '⛶'}</button>
         <button className="icon-button" type="button" onClick={toggleMasterMute} aria-label={settings.muted ? 'Ativar áudio' : 'Silenciar áudio'} title={settings.muted ? 'Ativar áudio' : 'Silenciar áudio'}>{settings.muted ? '🔇' : '🔊'}</button>
         <button className="icon-button" type="button" onClick={togglePause} aria-label={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'} title={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'}>{snapshot.status === 'paused' ? '▶' : 'Ⅱ'}</button>
       </header>
       <div className="canvas-wrap">
         <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label="Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas" role="application" tabIndex={0} />
-        {showMoveHint && <div className="game-move-hint" aria-live="polite">← Deslize para mover →</div>}
+        {showMoveHint && <div className="game-move-hint" aria-live="polite">{tutorial && <span className="tutorial-finger" aria-hidden="true">☝</span>}{tutorial ? 'Deslize para mover · mouse ou setas no computador' : '← Deslize para mover →'}</div>}
         {snapshot.lastBlockRemaining !== null && <div className={`last-block-timer${snapshot.lastBlockRemaining <= 10 ? ' is-critical' : snapshot.lastBlockRemaining <= 20 ? ' is-warning' : ''}`} role="timer" aria-live="off">{String(Math.floor(snapshot.lastBlockRemaining / 60)).padStart(2,'0')}:{String(Math.ceil(snapshot.lastBlockRemaining % 60)).padStart(2,'0')}</div>}
         {snapshot.status === 'paused' && (
           <div className="game-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
@@ -253,6 +270,8 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
             </div>
           </div>
         )}
+        {tutorialIntro && <div className="game-overlay tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tutorial-title"><div className="overlay-card"><p className="eyebrow">TUTORIAL · CAFÉ</p><h2 id="tutorial-title">Uma molécula em jogo</h2><p>Aprenda a rebater partículas e forme a palavra CAFÉ sobre a cafeína.</p><p>No celular, deslize; no computador, use o mouse ou as setas.</p><p><strong>Cafeína — C₈H₁₀N₄O₂</strong></p><button className="button button-primary" type="button" onClick={() => { setTutorialIntro(false); setShowMoveHint(true); soundRef.current?.unlock(); engineRef.current?.launch(); }}>Começar tutorial</button><button className="text-button" type="button" onClick={onTutorialSkip}>Pular tutorial</button></div></div>}
+        {tutorialNotice && <div className="game-overlay tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tutorial-notice-title"><div className="overlay-card"><button className="icon-button tutorial-close" type="button" aria-label="Fechar explicação" onClick={() => { setTutorialNotice(null); engineRef.current?.resume(); }}>×</button><p className="eyebrow">APRENDA JOGANDO</p><h2 id="tutorial-notice-title">{tutorialNotice.label}</h2><p>{tutorialNotice.text}</p><button className="button button-primary" type="button" onClick={() => { setTutorialNotice(null); engineRef.current?.resume(); }}>Continuar</button></div></div>}
         {import.meta.env.DEV && (
           <details className="diagnostics">
             <summary>Diagnóstico</summary>

@@ -4,22 +4,38 @@ test('home offers a playable game and the canvas can be paused and resumed', asy
   await page.goto('./');
   await expect(page.getByRole('heading', { name: /Quebre blocos/i })).toBeVisible();
   await page.getByRole('button', { name: 'Jogar agora' }).click();
+  await expect(page.getByRole('heading', { name: 'Uma molécula em jogo' })).toBeVisible();
+  await page.getByRole('button', { name: 'Começar tutorial' }).click();
   const canvas = page.getByTestId('game-canvas');
   await expect(canvas).toBeVisible();
   const bounds = await canvas.boundingBox();
   expect(bounds?.width).toBeGreaterThan(280);
   expect(bounds?.height).toBeGreaterThan(300);
+  const tutorialContinue = page.getByRole('button', { name: 'Continuar' });
+  if (await tutorialContinue.isVisible().catch(() => false)) await tutorialContinue.click();
   await page.getByRole('button', { name: 'Pausar' }).click();
   await expect(page.getByRole('heading', { name: 'Respire e continue' })).toBeVisible();
   await page.getByRole('button', { name: 'Continuar' }).click();
   await expect(page.getByRole('heading', { name: 'Respire e continue' })).toBeHidden();
 });
 
+test('tutorial can be skipped once and normal play opens the campaign afterward', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Jogar agora' }).click();
+  await expect(page.getByRole('heading', { name: 'Uma molécula em jogo' })).toBeVisible();
+  await page.getByRole('button', { name: 'Pular tutorial' }).click();
+  await expect(page.getByText('01')).toBeVisible();
+  await page.getByRole('button', { name: 'Voltar ao menu' }).click();
+  await page.getByRole('button', { name: 'Jogar agora' }).click();
+  await expect(page.getByRole('heading', { name: 'Uma molécula em jogo' })).toBeHidden();
+});
+
 test('phase selection shows ten levels and only unlocked phases can start', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Fases', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Selecione uma fase' })).toBeVisible();
-  await expect(page.locator('.level-card')).toHaveCount(10);
+  await expect(page.locator('.level-card')).toHaveCount(11);
+  await expect(page.getByRole('button', { name: 'Jogar tutorial Café' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Fase 2 bloqueada/i })).toBeDisabled();
   await page.getByRole('button', { name: /Jogar fase 1/i }).click();
   await expect(page.getByTestId('game-canvas')).toBeVisible();

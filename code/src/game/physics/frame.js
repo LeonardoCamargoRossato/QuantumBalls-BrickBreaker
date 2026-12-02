@@ -10,7 +10,9 @@ export function frameSeconds(deltaMs, maxMs = 50) {
  * Adapted from GH-Arcade's games/breakout/scenes/GameScene.ts (MIT, same commit).
  * The impact offset maps smoothly to an angle, with a vertical minimum to avoid flat loops.
  */
-export function paddleBounceVelocity(ballX, paddleX, paddleWidth, speed, maxAngle = 1.08) {
+export const PADDLE_MAX_BOUNCE_ANGLE = 1.08;
+
+export function paddleBounceVelocity(ballX, paddleX, paddleWidth, speed, maxAngle = PADDLE_MAX_BOUNCE_ANGLE) {
   const offset = Math.max(-1, Math.min(1, (ballX - paddleX) / (paddleWidth / 2)));
   const angle = offset * maxAngle;
   let vx = speed * Math.sin(angle);
