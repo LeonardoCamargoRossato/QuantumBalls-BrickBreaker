@@ -29,11 +29,41 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   ctx.stroke();
   ctx.restore();
 
+  const slitGate = engine.levels[engine.levelIndex]?.slitGate;
+  if (slitGate && engine.cell) {
+    const cell = engine.cell;
+    const gateY = cell.top + slitGate.row * cell.height;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(102, 222, 255, .78)';
+    ctx.lineWidth = Math.max(2, cell.height * 0.12);
+    ctx.shadowColor = '#55dcff'; ctx.shadowBlur = 8;
+    for (let column = 0; column < cell.columns; column += 1) {
+      if (slitGate.openings.includes(column)) continue;
+      const x1 = cell.left + column * cell.width + cell.width * 0.06;
+      const x2 = cell.left + (column + 1) * cell.width - cell.width * 0.06;
+      ctx.beginPath(); ctx.moveTo(x1, gateY); ctx.lineTo(x2, gateY); ctx.stroke();
+    }
+    for (const column of slitGate.openings) {
+      const center = cell.left + (column + 0.5) * cell.width;
+      ctx.fillStyle = 'rgba(133, 245, 255, .18)';
+      ctx.fillRect(center - cell.width * 0.28, gateY - cell.height * 0.44, cell.width * 0.56, cell.height * 0.88);
+      ctx.strokeStyle = 'rgba(191, 250, 255, .85)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(center, gateY - cell.height * 0.4); ctx.lineTo(center, gateY + cell.height * 0.4); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   for (const block of engine.blocks) {
     ctx.save();
     const x = block.x - block.width / 2;
     const y = block.y - block.height / 2;
-    if (block.indestructible) {
+    if (block.special === 'prism') {
+      ctx.fillStyle = 'rgba(101, 223, 255, .22)';
+      ctx.strokeStyle = 'rgba(151, 245, 255, .95)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(block.x, y + 1); ctx.lineTo(x + block.width - 2, y + block.height - 1); ctx.lineTo(x + 2, y + block.height - 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d7fbff'; ctx.font = `700 ${Math.max(8, Math.min(12, block.height * 0.4))}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✦', block.x, block.y + block.height * 0.12);
+    } else if (block.indestructible) {
       ctx.fillStyle = block.tunnelable ? '#555f70' : '#434b5a';
       roundedRect(ctx, x, y, block.width, block.height, Math.min(5, block.height * 0.24));
       ctx.fill();
@@ -104,7 +134,26 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   }
 
   ctx.save();
+  const linkedPairs = new Map<number, { x: number; y: number }>();
+  ctx.setLineDash([4, 5]);
+  ctx.lineWidth = 1.2;
   for (const particle of engine.particles) {
+    if (!particle.entangled || particle.pairId == null) continue;
+    const linked = linkedPairs.get(particle.pairId);
+    if (linked) {
+      ctx.beginPath(); ctx.moveTo(linked.x, linked.y); ctx.lineTo(particle.x, particle.y);
+      ctx.strokeStyle = 'rgba(112, 230, 255, .42)'; ctx.stroke();
+      linkedPairs.delete(particle.pairId);
+    } else linkedPairs.set(particle.pairId, particle);
+  }
+  ctx.setLineDash([]);
+  for (const particle of engine.particles) {
+    if (particle.entangled) {
+      ctx.beginPath(); ctx.arc(particle.x, particle.y, particle.radius * 2, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(112, 247, 255, .82)'; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.beginPath(); ctx.arc(particle.x, particle.y, particle.radius * 2.5, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(107, 200, 255, .3)'; ctx.lineWidth = 1; ctx.stroke();
+    }
     ctx.fillStyle = '#9ce8ff';
     ctx.beginPath();
     ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
@@ -141,12 +190,12 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     const rise = reducedMotion ? 0 : progress * 36;
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.strokeStyle = effect.kind?.startsWith('neutrino') ? '#66efff' : effect.kind === 'radiation' ? '#ffd65d' : '#55e9ff';
+    ctx.strokeStyle = effect.kind?.startsWith('neutrino') ? '#66efff' : effect.kind === 'radiation' ? '#ffd65d' : effect.kind === 'interference' ? '#e0a6ff' : '#55e9ff';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(effect.x, effect.y, 10 + progress * 35, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.fillStyle = effect.kind === 'radiation' ? '#fff0ab' : '#c9fbff';
+    ctx.fillStyle = effect.kind === 'radiation' ? '#fff0ab' : effect.kind === 'interference' ? '#f4deff' : '#c9fbff';
     ctx.font = `700 ${Math.max(12, Math.min(16, width * 0.04))}px system-ui`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';

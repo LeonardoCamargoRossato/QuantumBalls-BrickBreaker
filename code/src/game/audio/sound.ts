@@ -1,6 +1,6 @@
 import type { GameSettings } from '../../storage/progress';
 
-export type SoundName = 'launch' | 'hit' | 'break' | 'tunnel' | 'powerup' | 'victory' | 'lose' | 'radiation' | 'neutrino' | 'neutrino-impact' | 'neutrino-success' | 'neutrino-fail' | 'neutrino-branch' | 'neutrino-end';
+export type SoundName = 'launch' | 'hit' | 'break' | 'tunnel' | 'powerup' | 'victory' | 'lose' | 'radiation' | 'neutrino' | 'neutrino-impact' | 'neutrino-success' | 'neutrino-fail' | 'neutrino-branch' | 'neutrino-end' | 'diffraction' | 'prism-split' | 'interference';
 
 const TONES: Record<SoundName, [number, number]> = {
   launch: [430, 690],
@@ -17,6 +17,9 @@ const TONES: Record<SoundName, [number, number]> = {
   'neutrino-fail': [410, 230],
   'neutrino-branch': [780, 1240],
   'neutrino-end': [620, 420],
+  diffraction: [510, 920],
+  'prism-split': [420, 880],
+  interference: [640, 1120],
 };
 
 // Original baroque-style chiptune phrase, composed for this game (MIDI notes).

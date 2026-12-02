@@ -1,6 +1,6 @@
 # Fases e regras de jogo
 
-A campanha contém 60 fases em seis níveis de dez fases. As fases 01–30 mantêm identificadores, mapas e progresso existentes. Cada célula usa `.` vazia, `1`–`3` resistência legada, `A`–`J` pontuação (10 a 100 pontos), `T` pedra elegível a tunelamento, `#` pedra comum, `M` pedra móvel, `F` bomba de radiação e `N` neutrino letal. Blocos de pontuação separam `scoreValue`, `hp` e `blockType`; especiais e pedras nunca mostram números sobre seus ícones.
+A campanha contém 70 fases em sete níveis de dez fases. As fases 01–30 mantêm identificadores, mapas e progresso existentes. Cada célula usa `.` vazia, `1`–`3` resistência legada, `A`–`J` pontuação (10 a 100 pontos), `T` pedra elegível a tunelamento, `#` pedra comum, `M` pedra móvel, `F` bomba de radiação e `N` neutrino letal. Blocos de pontuação separam `scoreValue`, `hp` e `blockType`; especiais e pedras nunca mostram números sobre seus ícones.
 
 | Nível | Fases | Dificuldade | Velocidade | Mecanismo |
 |---:|---|---|---:|---|
@@ -32,3 +32,6 @@ O limite inicial é 512 elétrons. O power-up azul adiciona três; o laranja tri
 ## Abstração
 
 Probabilidades fixas, níveis de velocidade e metáforas de partículas são escolhas de game design, não previsões da física de sistemas quânticos reais. Controles direcionais opcionais ficam documentados para uma rodada futura, sem implementação nesta versão.
+
+
+As fases 51–60 introduzem fendas simples e duplas: ao cruzar uma abertura, a partícula se torna cinco mini-partículas com metade do dano e vida limitada. A barreira bloqueia cruzamentos fora das fendas; o desafio de último bloco continua. As fases 61–70 incluem prismas triangulares indestrutíveis. Um contato divide a partícula em um par vinculado de metade da força; halos que se sobrepõem recombinam o par e restauram a força total. Um par perdido deixa a parceira independente com dano reduzido.

@@ -53,3 +53,25 @@ test('mobile canvas uses the available area without horizontal page overflow', a
   expect(bounds?.width).toBeGreaterThan(350);
   expect(bounds?.height).toBeGreaterThan(500);
 });
+
+test('V4 campaign exposes level 6, migrates a cleared legacy phase 60, and keeps a vertical canvas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem('quantum-balls-progress-v1', JSON.stringify({
+    unlockedPhase: 59,
+    lastPhase: 59,
+    bestScores: { 'phase-60': 180 },
+    stars: { 'phase-60': 1 },
+  })));
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Fases', exact: true }).click();
+  for (let level = 0; level < 6; level += 1) await page.getByRole('button', { name: 'Próximo nível' }).click();
+  await expect(page.getByText('Fases 61–70')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Jogar fase 61/i })).toBeEnabled();
+  await page.getByRole('button', { name: /Jogar fase 61/i }).click();
+  const canvas = page.getByTestId('game-canvas');
+  await expect(canvas).toBeVisible();
+  await page.setViewportSize({ width: 1024, height: 768 });
+  const bounds = await canvas.boundingBox();
+  expect(bounds?.height).toBeGreaterThan(bounds?.width ?? 0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

@@ -999,8 +999,8 @@
   },
   {
     "id": "phase-51",
-    "name": "Último alvo",
-    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "name": "Fenda estreita",
+    "description": "Intermediário · Atravesse a fenda para difratar a partícula em cinco trajetórias.",
     "layout": [
       "............",
       "..A.B.C.D...",
@@ -1015,12 +1015,20 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": true
+    "lastBlockChallenge": true,
+    "slitGate": {
+      "row": 6,
+      "mode": "single",
+      "openings": [
+        5
+      ],
+      "splitCount": 5
+    }
   },
   {
     "id": "phase-52",
-    "name": "Contagem regressiva",
-    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "name": "Leque de difração",
+    "description": "Intermediário · A fenda simples espalha partículas menores pelo campo.",
     "layout": [
       "............",
       "..A.B.C.D...",
@@ -1035,12 +1043,20 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": true
+    "lastBlockChallenge": true,
+    "slitGate": {
+      "row": 6,
+      "mode": "single",
+      "openings": [
+        5
+      ],
+      "splitCount": 5
+    }
   },
   {
     "id": "phase-53",
-    "name": "Um minuto",
-    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "name": "Padrão de detecção",
+    "description": "Intermediário · Use a difração para alcançar alvos separados.",
     "layout": [
       "............",
       "..A..B..C...",
@@ -1055,12 +1071,20 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": true
+    "lastBlockChallenge": true,
+    "slitGate": {
+      "row": 6,
+      "mode": "single",
+      "openings": [
+        5
+      ],
+      "splitCount": 5
+    }
   },
   {
     "id": "phase-54",
-    "name": "Pressão final",
-    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "name": "Dupla fenda I",
+    "description": "Intermediário · Duas aberturas criam rotas de difração distintas.",
     "layout": [
       "............",
       "..A.B.C.D...",
@@ -1075,12 +1099,21 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": true
+    "lastBlockChallenge": true,
+    "slitGate": {
+      "row": 6,
+      "mode": "double",
+      "openings": [
+        3,
+        8
+      ],
+      "splitCount": 5
+    }
   },
   {
     "id": "phase-55",
-    "name": "Foco no alvo",
-    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "name": "Dupla fenda II",
+    "description": "Intermediário · Escolha uma abertura e espalhe o feixe sobre os detectores.",
     "layout": [
       "............",
       "..A.B.C.D...",
@@ -1095,12 +1128,21 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": true
+    "lastBlockChallenge": true,
+    "slitGate": {
+      "row": 6,
+      "mode": "double",
+      "openings": [
+        3,
+        8
+      ],
+      "splitCount": 5
+    }
   },
   {
     "id": "phase-56",
-    "name": "Reta decisiva",
-    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "name": "Interferência de rotas",
+    "description": "Intermediário · As duas fendas ampliam as direções de alcance.",
     "layout": [
       "............",
       "..A.B..C.D..",
@@ -1115,12 +1157,21 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": true
+    "lastBlockChallenge": true,
+    "slitGate": {
+      "row": 6,
+      "mode": "double",
+      "openings": [
+        3,
+        8
+      ],
+      "splitCount": 5
+    }
   },
   {
     "id": "phase-57",
-    "name": "Campo contra o tempo",
-    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "name": "Fendas entre pedras",
+    "description": "Intermediário · Atravesse as aberturas enquanto desvia das pedras.",
     "layout": [
       "............",
       "..A.B.C.D...",
@@ -1135,12 +1186,21 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": true
+    "lastBlockChallenge": true,
+    "slitGate": {
+      "row": 6,
+      "mode": "double",
+      "openings": [
+        3,
+        8
+      ],
+      "splitCount": 5
+    }
   },
   {
     "id": "phase-58",
-    "name": "Última oportunidade",
-    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "name": "Obstáculos de difração",
+    "description": "Intermediário · Combine a dupla fenda com barreiras e neutrinos.",
     "layout": [
       "............",
       "..A.B.C.D...",
@@ -1155,12 +1215,21 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": true
+    "lastBlockChallenge": true,
+    "slitGate": {
+      "row": 6,
+      "mode": "double",
+      "openings": [
+        3,
+        8
+      ],
+      "splitCount": 5
+    }
   },
   {
     "id": "phase-59",
-    "name": "Desafio de 60 segundos",
-    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "name": "Detector fragmentado",
+    "description": "Intermediário · A difração ajuda a limpar padrões de alvos resistentes.",
     "layout": [
       "............",
       "..A.B.C.D...",
@@ -1175,12 +1244,21 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": true
+    "lastBlockChallenge": true,
+    "slitGate": {
+      "row": 6,
+      "mode": "double",
+      "openings": [
+        3,
+        8
+      ],
+      "splitCount": 5
+    }
   },
   {
     "id": "phase-60",
-    "name": "Fechamento",
-    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "name": "Experimento completo",
+    "description": "Intermediário · Dupla fenda, detecção e desafio final de 60 segundos.",
     "layout": [
       "............",
       "..A.B.C.D...",
@@ -1195,6 +1273,206 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": true
+    "lastBlockChallenge": true,
+    "slitGate": {
+      "row": 6,
+      "mode": "double",
+      "openings": [
+        2,
+        5,
+        9
+      ],
+      "splitCount": 5
+    }
+  },
+  {
+    "id": "phase-61",
+    "name": "Prisma inicial",
+    "description": "Intermediário · Aprenda a dividir a partícula no prisma quântico.",
+    "layout": [
+      "............",
+      "...P........",
+      "..A.B.C.....",
+      "............",
+      "....D.E....."
+    ],
+    "globalNumber": 61,
+    "campaignLevel": 6,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "entangled-pair"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-62",
+    "name": "Duas trajetórias",
+    "description": "Intermediário · Dois prismas abrem trajetórias diferentes para o par.",
+    "layout": [
+      "............",
+      "..P......P..",
+      "..A.B.C.D...",
+      "............",
+      "....E.G....."
+    ],
+    "globalNumber": 62,
+    "campaignLevel": 6,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "entangled-pair"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-63",
+    "name": "Halos entrelaçados",
+    "description": "Intermediário · Observe os halos e deixe o par reencontrar-se.",
+    "layout": [
+      "............",
+      "....P.......",
+      "..A..B..C...",
+      "............",
+      "..D..E..G..."
+    ],
+    "globalNumber": 63,
+    "campaignLevel": 6,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "entangled-pair"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-64",
+    "name": "Recombinação I",
+    "description": "Intermediário · A recombinação restaura a força total da partícula.",
+    "layout": [
+      "............",
+      "...P........",
+      "..A.B.C.D...",
+      "............",
+      "....E.G....."
+    ],
+    "globalNumber": 64,
+    "campaignLevel": 6,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "entangled-pair"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-65",
+    "name": "Recombinação II",
+    "description": "Intermediário · Atravesse o campo e procure a interferência construtiva.",
+    "layout": [
+      "............",
+      "..P......P..",
+      "A..B..C..D..",
+      "............",
+      "...E....G..."
+    ],
+    "globalNumber": 65,
+    "campaignLevel": 6,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "entangled-pair"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-66",
+    "name": "Prismas cruzados",
+    "description": "Intermediário · Combine prismas em rotas sucessivas.",
+    "layout": [
+      "............",
+      "..P......P..",
+      "..A.B.C.D...",
+      "....P.......",
+      "....E.G....."
+    ],
+    "globalNumber": 66,
+    "campaignLevel": 6,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "entangled-pair"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-67",
+    "name": "Detector dividido",
+    "description": "Intermediário · Reúna o par após alcançar regiões distintas.",
+    "layout": [
+      "............",
+      "...P....P...",
+      "..A..B..C...",
+      "............",
+      "..D..E..G..."
+    ],
+    "globalNumber": 67,
+    "campaignLevel": 6,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "entangled-pair"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-68",
+    "name": "Entrelaçamento sob pressão",
+    "description": "Intermediário · Desvie de pedras e obstáculos sem perder o par.",
+    "layout": [
+      "............",
+      "..P..#...P..",
+      "..A.B.C.D...",
+      "...T..T.....",
+      "....E.G....."
+    ],
+    "globalNumber": 68,
+    "campaignLevel": 6,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "entangled-pair"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-69",
+    "name": "Rede de prismas",
+    "description": "Intermediário · Encadeie divisões em prismas diferentes e recombine.",
+    "layout": [
+      "............",
+      "P...P...P...",
+      "A.B.C.D.E.G.",
+      "............",
+      "..H..I..J..."
+    ],
+    "globalNumber": 69,
+    "campaignLevel": 6,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "entangled-pair"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-70",
+    "name": "Interferência construtiva",
+    "description": "Intermediário · Conclua a campanha dominando divisão e recombinação.",
+    "layout": [
+      "............",
+      "..P......P..",
+      "A.B.C.D.E.G.",
+      "....P.......",
+      "..H..I..J..."
+    ],
+    "globalNumber": 70,
+    "campaignLevel": 6,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "entangled-pair"
+    ],
+    "lastBlockChallenge": false
   }
 ]

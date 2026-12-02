@@ -26,7 +26,7 @@ As fases são grades declarativas. Para cada partícula, o motor consulta as cé
 
 ## Campanha e poderes
 
-`levels.json` declara 60 fases em seis níveis, agrupadas por `globalNumber`, `campaignLevel`, `difficulty` e `specialPowers`. `F` emite quatro fótons que param na primeira colisão; `N` mira alvos próximos distintos em uma cascata com probabilidades por geração. O neutrino atravessa barreiras e pode destruí-las. Essas entidades não entram na lista de elétrons ativos. A persistência usa a mesma chave e mantém IDs, mapas e progresso das fases existentes.
+`levels.json` declara 70 fases em sete níveis, agrupadas por `globalNumber`, `campaignLevel`, `difficulty` e `specialPowers`. `F` emite quatro fótons que param na primeira colisão; `N` mira alvos próximos distintos em uma cascata com probabilidades por geração. O neutrino atravessa barreiras e pode destruí-las. Essas entidades não entram na lista de elétrons ativos. A persistência usa a mesma chave e mantém IDs, mapas e progresso das fases existentes.
 
 ## Responsividade
 
@@ -39,3 +39,6 @@ A trilha chiptune é uma composição original em estilo barroco sintetizada com
 ## Segurança e dependências
 
 O produto é estático. Não há chamadas de rede da aplicação, contas, banco, API ou dados remotos. O som usa osciladores locais da Web Audio API e só toca após uma interação do usuário.
+
+
+A campanha também declara `slitGate` nas fases 51–60 e prismas `P` nas fases 61–70. A difração é limitada a cinco partículas por passagem e cada mini-partícula tem dano reduzido e duração máxima. Pares do prisma carregam IDs próprios, não se dividem enquanto vinculados e recombinam apenas com a própria parceira quando os halos se sobrepõem.

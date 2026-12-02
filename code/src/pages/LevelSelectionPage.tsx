@@ -18,8 +18,8 @@ export function LevelSelectionPage({ levels, progress, onSelect, onBack }: Level
       <p className="eyebrow">CAMPANHA PRINCIPAL · {campaignLevel <= 2 ? 'INICIANTE' : 'INTERMEDIÁRIO'}</p><h1>Selecione uma fase</h1>
       <div className="campaign-pager" aria-label="Níveis da campanha">
         {campaignLevel > 0 && <button type="button" aria-label="Nível anterior" onClick={() => setCampaignLevel(campaignLevel - 1)}>←</button>}
-        <div><strong>Nível {campaignLevel}</strong><span>{campaignLevel <= 2 ? 'Iniciante' : 'Intermediário'} · Fases {String(levelStart + 1).padStart(2, '0')}–{String(levelStart + 10).padStart(2, '0')}</span><span>Velocidade: {[0.7,0.8,0.9,1,1.1,1.2][campaignLevel].toFixed(2).replace('.', ',')}x</span></div>
-        {campaignLevel < 5 && <button type="button" aria-label="Próximo nível" onClick={() => setCampaignLevel(campaignLevel + 1)}>→</button>}
+        <div><strong>Nível {campaignLevel}</strong><span>{campaignLevel <= 2 ? 'Iniciante' : 'Intermediário'} · Fases {String(levelStart + 1).padStart(2, '0')}–{String(levelStart + 10).padStart(2, '0')}</span><span>Velocidade: {[0.7,0.8,0.9,1,1.1,1.2,1.3][campaignLevel].toFixed(2).replace('.', ',')}x</span></div>
+        {campaignLevel < 6 && <button type="button" aria-label="Próximo nível" onClick={() => setCampaignLevel(campaignLevel + 1)}>→</button>}
       </div>
       <p className="subpage-intro">Conclua uma fase para liberar a próxima. As fases bloqueadas mostram a progressão da campanha. Estrelas e recordes ficam salvos neste dispositivo.</p>
       <div className="level-grid">
