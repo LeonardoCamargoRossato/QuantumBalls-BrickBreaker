@@ -36,6 +36,7 @@ interface Snapshot {
 type EngineLevel = {
   id: string; name?: string; layout: string[]; campaignLevel?: number; tutorial?: boolean; boss?: boolean;
   atomLabels?: Record<string, string>; wordLabels?: Record<string, string>; moleculeBonds?: string[][]; scientificCaption?: string; lastBlockChallenge?: boolean;
+  guaranteedPowerups?: Record<string, string>;
   movingStones?: { timeToCriticalSeconds: number; stepSeconds?: number; spawnIntervalSeconds?: number; maxActive?: number };
   slitGate?: { row: number; mode: string; openings: number[]; segments?: number[][]; movesWithStones?: boolean; splitCount?: number };
   slitGates?: { row: number; mode: string; openings: number[]; segments?: number[][]; movesWithStones?: boolean; splitCount?: number }[];
@@ -43,6 +44,7 @@ type EngineLevel = {
 
 export function GameCanvas({ phase, initialScore, initialLives, tutorial = false, settings, onSettingsChange, onFinish, onLeave, onTutorialSkip }: GameCanvasProps) {
   const activeLevels: EngineLevel[] = tutorial ? tutorialData as unknown as EngineLevel[] : levelsData as unknown as EngineLevel[];
+  const scientificCaption = tutorial ? undefined : activeLevels[phase]?.scientificCaption;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<QuantumBreakoutEngine | null>(null);
   const soundRef = useRef<SoundController | null>(null);
@@ -295,7 +297,10 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
         )}
         {(import.meta.env.DEV || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && <button className="diagnostics-test-trigger" type="button" onClick={() => { const engine = engineRef.current; if (!engine) return; engine.lives = 1; engine.releaseAllParticles(); engine.photons.length = 0; engine.neutrinos.length = 0; engine.cascade = null; engine.status = 'playing'; engine.loseParticleSet(); }}>Forçar derrota de teste</button>}
       </div>
-      <footer className="game-controls-hint"><span>Mouse ou toque: mover plataforma</span><span>← → / A D: mover</span><span>Espaço: lançar</span><span>Esc / P: pausar</span></footer>
+      <footer className={`game-controls-hint${scientificCaption ? ' has-caption' : ''}`}>
+        <div className="game-controls-row"><span>Mouse ou toque: mover plataforma</span><span>← → / A D: mover</span><span>Espaço: lançar</span><span>Esc / P: pausar</span></div>
+        {scientificCaption && <span className="science-caption">{scientificCaption}</span>}
+      </footer>
     </section>
   );
 }

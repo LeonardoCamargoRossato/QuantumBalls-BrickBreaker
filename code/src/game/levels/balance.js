@@ -6,9 +6,17 @@ export const CAMPAIGN_BALANCE = Object.freeze({
   advanced: Object.freeze({ campaignLevels: [7, 9], targetAverageBlocks: null, maximumResistance: 20 }),
 });
 
+export const GAMEPLAY_LIMITS = Object.freeze({
+  multiplierDropsPerAttempt: 3,
+  radiationBlocksPerPhase: 3,
+  originalNeutrinosPerPhase: 2,
+  diffractionRegionsPerPhase: 3,
+  movingStonesPerColumn: 1,
+});
+
 // Layout symbols are stable; their current resistance values are deliberately
 // modest so legacy layouts cannot reintroduce 50/100 hit blocks.
-export const RESISTANCE_SYMBOLS = Object.freeze({ A: 2, B: 3, C: 4, D: 5, E: 6, G: 1, H: 2, I: 3, J: 4, K: 7 });
+export const RESISTANCE_SYMBOLS = Object.freeze({ A: 2, B: 3, C: 4, D: 5, E: 6, G: 1, H: 2, I: 3, J: 4, K: 7, L: 10 });
 
 export function resistanceForSymbol(symbol) {
   return Math.max(1, RESISTANCE_SYMBOLS[symbol] ?? (Number(symbol) || 1));

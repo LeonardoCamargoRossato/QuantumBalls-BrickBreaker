@@ -14,7 +14,16 @@
     "campaignLevel": 0,
     "difficulty": "Iniciante",
     "specialPowers": [],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "1,2": "add-three",
+      "1,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 0,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-02",
@@ -31,7 +40,16 @@
     "campaignLevel": 0,
     "difficulty": "Iniciante",
     "specialPowers": [],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 0,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-03",
@@ -50,7 +68,16 @@
     "campaignLevel": 0,
     "difficulty": "Iniciante",
     "specialPowers": [],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,9": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 0,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-04",
@@ -67,7 +94,16 @@
     "campaignLevel": 0,
     "difficulty": "Iniciante",
     "specialPowers": [],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 0,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-05",
@@ -85,7 +121,16 @@
     "campaignLevel": 0,
     "difficulty": "Iniciante",
     "specialPowers": [],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,9": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 0,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-06",
@@ -103,7 +148,16 @@
     "campaignLevel": 0,
     "difficulty": "Iniciante",
     "specialPowers": [],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 0,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-07",
@@ -121,7 +175,16 @@
     "campaignLevel": 0,
     "difficulty": "Iniciante",
     "specialPowers": [],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 0,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-08",
@@ -138,7 +201,16 @@
     "campaignLevel": 0,
     "difficulty": "Iniciante",
     "specialPowers": [],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 0,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-09",
@@ -156,7 +228,16 @@
     "campaignLevel": 0,
     "difficulty": "Iniciante",
     "specialPowers": [],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,8": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 0,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-10",
@@ -175,7 +256,16 @@
     "campaignLevel": 0,
     "difficulty": "Iniciante",
     "specialPowers": [],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 0,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-11",
@@ -194,14 +284,23 @@
     "specialPowers": [
       "radiation-bomb"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-12",
     "name": "Barreiras internas",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      ".GG.GG.GG...",
+      ".FG.GG.GG...",
       "..22222222..",
       "..1T....T1..",
       "..111F1111..",
@@ -213,7 +312,16 @@
     "specialPowers": [
       "radiation-bomb"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-13",
@@ -221,7 +329,7 @@
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
       ".GG.GG.GG...",
-      "1..111111..1",
+      "1..111111..F",
       "..1..TT..1...",
       "..222F2222..",
       "............"
@@ -232,7 +340,16 @@
     "specialPowers": [
       "radiation-bomb"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-14",
@@ -251,7 +368,16 @@
     "specialPowers": [
       "radiation-bomb"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-15",
@@ -270,7 +396,16 @@
     "specialPowers": [
       "radiation-bomb"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-16",
@@ -279,7 +414,7 @@
     "layout": [
       ".GG.GG.GG.G.",
       "..11111111..",
-      "1.T.1111.T.1",
+      "1.T.1111.T.F",
       "..22F2222...",
       "............"
     ],
@@ -289,14 +424,23 @@
     "specialPowers": [
       "radiation-bomb"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-17",
     "name": "Radiação cruzada",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      ".GG.GG.GG...",
+      ".FG.GG.GG...",
       "..2..F..2...",
       "..11111111..",
       "..T......T...",
@@ -308,14 +452,23 @@
     "specialPowers": [
       "radiation-bomb"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-18",
     "name": "Pedras próximas",
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
-      ".GG.GG.GG...",
+      ".FG.GG.GG...",
       "..11T..T11..",
       "..111F1111..",
       "...222222....",
@@ -327,7 +480,16 @@
     "specialPowers": [
       "radiation-bomb"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-19",
@@ -335,7 +497,7 @@
     "description": "Pedras indestrutíveis e bomba de radiação.",
     "layout": [
       ".GG.GG.GG...",
-      "1..111111..1",
+      "1..111111..F",
       "..T..F..T....",
       "..22222222..",
       "............"
@@ -346,7 +508,16 @@
     "specialPowers": [
       "radiation-bomb"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-20",
@@ -365,14 +536,23 @@
     "specialPowers": [
       "radiation-bomb"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 0
+    }
   },
   {
     "id": "phase-21",
     "name": "Primeiro neutrino",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#FG.GG.GG.GG",
+      "#FG.GG.GG.GF",
       "..111N1111..",
       "..1T....T1..",
       "...222222...",
@@ -385,14 +565,23 @@
       "radiation-bomb",
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-22",
     "name": "Travessia ciana",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#FG.GG.GG.G.",
+      "#FG.GG.GG.F.",
       "..2..N..2...",
       "..TT1111TT..",
       "...222222...",
@@ -405,14 +594,23 @@
       "radiation-bomb",
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-23",
     "name": "Alvo protegido",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#FG.GG.GG.GG",
+      "#FG.GG.GG.GF",
       "1G.111111..1",
       "..T..N..T....",
       "..22222222..",
@@ -425,14 +623,23 @@
       "radiation-bomb",
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-24",
     "name": "Corredor neutrino",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#FG.GG.GG.G.",
+      "#FG.GG.GG.F.",
       "..11T..T11..",
       "..111N1111..",
       "..2......2...",
@@ -445,14 +652,23 @@
       "radiation-bomb",
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-25",
     "name": "Pedras densas",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#FG.GG.GG.GG",
+      "#FG.GG.GG.GF",
       "..11111111..",
       "..TTT..TTT...",
       "..222N2222..",
@@ -465,14 +681,23 @@
       "radiation-bomb",
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-26",
     "name": "Interação provável",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#FG.GG.GG.GG",
+      "#FG.GG.GG.GF",
       "G.2N222222..",
       "..1T....T1..",
       "..11111111..",
@@ -485,7 +710,16 @@
       "radiation-bomb",
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-27",
@@ -493,7 +727,7 @@
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
       "#FG.GG.GG.G.",
-      "1..N11111..1",
+      "1..N11111..F",
       "..T.2222.T...",
       "..1......1...",
       "............"
@@ -505,14 +739,23 @@
       "radiation-bomb",
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-28",
     "name": "Rotas ocultas",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#FG.GG.GG.GG",
+      "#FG.GG.GG.GF",
       "G.111N1111..",
       "1.T......T.1",
       "..22222222..",
@@ -525,14 +768,23 @@
       "radiation-bomb",
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-29",
     "name": "Barreira dupla",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#FG.GG.GG.GG",
+      "#FG.GG.GG.GF",
       "GG2T2N2T2G..",
       "..11111111..",
       "..T......T...",
@@ -545,14 +797,23 @@
       "radiation-bomb",
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-30",
     "name": "Domínio quântico",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#FG.GG.GG.GG",
+      "#FG.GG.GG.GF",
       "GG111N1111G#",
       "G.T222222T.G.",
       "..11T..T11..",
@@ -565,7 +826,16 @@
       "radiation-bomb",
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-31",
@@ -578,7 +848,7 @@
       "...E.K.F....",
       "....N.......",
       "..G.GGG.G..",
-      "G..G..G...."
+      "F..G..G....."
     ],
     "globalNumber": 31,
     "campaignLevel": 3,
@@ -586,14 +856,23 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-32",
     "name": "Pedras próximas",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "#GG.GG.GG.GG",
+      "#FG.GG.GG.GF",
       "G.A.T..T.B.#",
       "...C.D.E....",
       "..T..N...T..",
@@ -607,7 +886,16 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-33",
@@ -615,7 +903,7 @@
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
       "#GG.GG.GG.GG",
-      "GGAGBCDE.G.#",
+      "FGAGBCDE.G.#",
       "..T..TT..T...",
       "...K.N.G....",
       "..H.I.J.F....",
@@ -627,7 +915,16 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-34",
@@ -635,7 +932,7 @@
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
       "#GG.GG.GG.GG",
-      "G.A.#B..C...",
+      "F.A.#B..C...",
       "..TT...TT....",
       "...D.E.K....",
       "..G...N...F..",
@@ -649,14 +946,23 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-35",
     "name": "Alvos de alto valor",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "#GG.GG.GG.GG",
+      "#FG.GG.GG.GF",
       "GGAGB.C.D..#",
       ".#T.T..T.T...",
       "...E.K.G....",
@@ -670,7 +976,16 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-36",
@@ -678,7 +993,7 @@
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
       "#GG.GG.GG.GG",
-      "GGAG#.B...C#.",
+      "FGAG#.B...C#.",
       "..T.T..T.T...",
       "N..D.E.K....",
       "..G.H.I.F....",
@@ -692,7 +1007,16 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-37",
@@ -700,7 +1024,7 @@
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
       "#GG.GG.GG.GG",
-      "GGAGT..T.B.#",
+      "FGAGT..T.B.#",
       ".#C.D..E.K...",
       "...T.N..T....",
       "..G.H..I.F...",
@@ -714,14 +1038,23 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-38",
     "name": "Pontuação máxima",
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
-      "#GG.GG.GG.GG",
+      "#FG.GG.GG.GF",
       "GGAGB.C.D..#",
       ".#TT.TT.TT...",
       "...E.K.G....",
@@ -737,7 +1070,16 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-39",
@@ -745,7 +1087,7 @@
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
       "#GG.GG.GG.GG",
-      "GGAGB.GC.D.#",
+      "FGAGB.GC.D.#",
       ".#T....T.....",
       "...E.K.G....",
       "..H.I.J.F....",
@@ -761,7 +1103,16 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-40",
@@ -769,7 +1120,7 @@
     "description": "Blocos comuns rendem de 10 a 100 pontos.",
     "layout": [
       "#GG.GG.GG.GG",
-      "GGAGB.CGD..#",
+      "FGAGB.CGD..#",
       ".#.T....T....",
       "..E.K#N.G....",
       "..H.I.J.F....",
@@ -782,7 +1133,16 @@
     "specialPowers": [
       "lethal-neutrino"
     ],
-    "lastBlockChallenge": false
+    "lastBlockChallenge": false,
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-41",
@@ -790,12 +1150,12 @@
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
       ".G..G..G..G.",
-      "..M.........",
+      "............",
       "....A.B.....",
       "....C.D.....",
       "....F.N.....",
-      "..GG..GG..GG",
-      "G.G..G.G..G.",
+      "..GG..GG..GF",
+      "GMG..G.G..G.",
       "...GGG......"
     ],
     "globalNumber": 41,
@@ -806,7 +1166,31 @@
     ],
     "lastBlockChallenge": false,
     "movingStones": {
-      "timeToCriticalSeconds": 120
+      "timeToCriticalSeconds": 120,
+      "spawnIntervalSeconds": 32,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
     }
   },
   {
@@ -814,9 +1198,9 @@
     "name": "Barreiras em marcha",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "..GG..GG..GG",
-      "..M......M..",
-      "...A.B.C....",
+      "..FG.MGG..GF",
+      "............",
+      "...A.B.CM...",
       "...D.E.K....",
       "....G.N.....",
       "G.G..G.G..G.",
@@ -831,7 +1215,31 @@
     ],
     "lastBlockChallenge": false,
     "movingStones": {
-      "timeToCriticalSeconds": 120
+      "timeToCriticalSeconds": 120,
+      "spawnIntervalSeconds": 32,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
     }
   },
   {
@@ -839,12 +1247,12 @@
     "name": "Tempo de reação",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "G.G..G.G..G.",
-      "..M......M..",
+      "F.G..G.G..G.",
+      "......M.....",
       "N...A.B.....",
-      "...C.D.E....",
-      "....K.F....M",
-      "...GGGGG....",
+      "...C.D.E.M..",
+      "....K.F.....",
+      ".M.GGGGG....",
       "G..GG..GG..G",
       ".GG....GG..."
     ],
@@ -856,7 +1264,31 @@
     ],
     "lastBlockChallenge": false,
     "movingStones": {
-      "timeToCriticalSeconds": 120
+      "timeToCriticalSeconds": 120,
+      "spawnIntervalSeconds": 32,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
     }
   },
   {
@@ -865,12 +1297,12 @@
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
       "...GGGGG....",
-      "..M..M..M...",
-      "....A.B.....",
+      "........M...",
+      "....A.B...M.",
       "....C.D.....",
-      "....F.N....M",
-      "G..GG..GG..G",
-      ".GG....GG..G",
+      "..M.F.N.....",
+      "G..GG..GG..F",
+      ".GG..M.GG..G",
       "..G.GGG.G..",
       "G..G..G...."
     ],
@@ -882,7 +1314,31 @@
     ],
     "lastBlockChallenge": false,
     "movingStones": {
-      "timeToCriticalSeconds": 105
+      "timeToCriticalSeconds": 105,
+      "spawnIntervalSeconds": 32,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
     }
   },
   {
@@ -890,12 +1346,12 @@
     "name": "Pressão crescente",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "G..GG..GG..G",
-      "..M......M..",
-      "N..A.B.C...M",
-      "....D.E....M",
-      "...K.G.H...M",
-      ".GG....GG..G",
+      "F..GG.MGG..F",
+      "............",
+      "N..A.B.C.M..",
+      "M...D.E.....",
+      ".M.K.G.H....",
+      ".GGM...GG..G",
       "..G.GGG.G..",
       "G..G..G..G.",
       ".G..G..G...."
@@ -908,7 +1364,31 @@
     ],
     "lastBlockChallenge": false,
     "movingStones": {
-      "timeToCriticalSeconds": 105
+      "timeToCriticalSeconds": 105,
+      "spawnIntervalSeconds": 26,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
     }
   },
   {
@@ -916,13 +1396,13 @@
     "name": "Queda sincronizada",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      ".GG....GG..G",
-      "..M......M.M",
-      "....A.B....M",
-      "...C.D.E...M",
-      "....F.N....M",
+      ".GG....GG..F",
+      "........M.M.",
+      "....A.B.....",
+      "..MCMD.E....",
+      "....FMN.....",
       "..G.GGG.G..",
-      "G..G..G..G.",
+      "G..G..GM.G..",
       ".G..G..G..G.",
       "..GG..GG..GG",
       "G.G..G......"
@@ -935,7 +1415,31 @@
     ],
     "lastBlockChallenge": false,
     "movingStones": {
-      "timeToCriticalSeconds": 105
+      "timeToCriticalSeconds": 105,
+      "spawnIntervalSeconds": 26,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
     }
   },
   {
@@ -944,13 +1448,13 @@
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
       "...........M",
-      "..M......M.M",
-      "N..A.B.C...M",
-      "...D.E.K...M",
-      "....G.F....M",
+      "M........M..",
+      "N..A.B.C....",
+      ".M.D.E.K....",
+      "...MG.F.M...",
       "..G.GGG.G..",
-      "G..G..G..G.",
-      ".G..G..G..G.",
+      "F..G..G..G..",
+      ".G..G.MG..G.",
       "..GG..GG..GG",
       "G.G..G.G..G.",
       "...GGG......"
@@ -963,7 +1467,31 @@
     ],
     "lastBlockChallenge": false,
     "movingStones": {
-      "timeToCriticalSeconds": 90
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 26,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "2,3": "add-three",
+      "2,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
     }
   },
   {
@@ -971,14 +1499,14 @@
     "name": "Zona de impacto",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "...........M",
-      "..M......M.M",
-      "....A.B....M",
-      "....C.D....M",
-      "...E.N.K..MM",
-      "G..G..G..G.",
-      ".G..G..G..G.",
-      "..GG..GG..GG",
+      "..........M.",
+      ".M..........",
+      "..M.F.B.....",
+      "....CMD.....",
+      "...EMN.K....",
+      "G..G..GM.G..",
+      ".G..G..GMMG.",
+      "..GG..GG..GF",
       "G.G..G.G..G.",
       "...GGGGG....",
       "G..GG..GG..G",
@@ -992,7 +1520,31 @@
     ],
     "lastBlockChallenge": false,
     "movingStones": {
-      "timeToCriticalSeconds": 90
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 26,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "3,4": "add-three",
+      "4,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
     }
   },
   {
@@ -1000,14 +1552,14 @@
     "name": "Ritmo de defesa",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "...........M",
-      "..M..M..M..M",
-      "N...A.B....M",
-      "...C.D.E...M",
-      "....K.F...MM",
-      ".G..G..G..G.",
+      "..M......M..",
+      "M...........",
+      "NM.MAMB.....",
+      "...C.D.E....",
+      "....K.F.M...",
+      ".G..G.MG..GM",
       "..GG..GG..GG",
-      "G.G..G.G..G.",
+      "F.G..G.G..G.",
       "...GGGGG....",
       "G..GG..GG..G",
       ".GG....GG..G",
@@ -1021,7 +1573,31 @@
     ],
     "lastBlockChallenge": false,
     "movingStones": {
-      "timeToCriticalSeconds": 75
+      "timeToCriticalSeconds": 75,
+      "spawnIntervalSeconds": 26,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "2,4": "add-three",
+      "3,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
     }
   },
   {
@@ -1029,14 +1605,14 @@
     "name": "Última linha",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "...........M",
-      "..M......M.M",
-      "...A.B.C..MM",
-      "....D.E...MM",
-      "....F.N...MM",
-      "..GG..GG..GG",
+      ".M..........",
+      "..MM........",
+      "...AMBMC....",
+      "....DME.....",
+      "....F.NM....",
+      "..GG..GGMMGF",
       "G.G..G.G..G.",
-      "...GGGGG....",
+      "...GGGGG..M.",
       "G..GG..GG..G",
       ".GG....G...."
     ],
@@ -1049,8 +1625,30 @@
     "lastBlockChallenge": false,
     "movingStones": {
       "timeToCriticalSeconds": 75,
-      "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "spawnIntervalSeconds": 26,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "2,3": "add-three",
+      "2,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
     }
   },
   {
@@ -1058,12 +1656,13 @@
     "name": "Fenda estreita",
     "description": "Intermediário · Atravesse a fenda para difratar a partícula em cinco trajetórias.",
     "layout": [
-      ".GG.GG.GGMGG",
-      "GGAGBGCGDGGM",
-      "G.TG..G..TMM",
-      "...EGK.F.MMM",
-      ".....N...MMM",
-      "............"
+      "MGGMGG.GG.GG",
+      "FGAGBGCGDGG.",
+      "G.TG.MGM.T..",
+      "...EGK.FM...",
+      ".....NM...M.",
+      "...........M",
+      "..M......M.."
     ],
     "globalNumber": 51,
     "campaignLevel": 5,
@@ -1072,31 +1671,16 @@
       "lethal-neutrino"
     ],
     "lastBlockChallenge": true,
-    "slitGate": {
-      "row": 12,
-      "mode": "single",
-      "openings": [
-        1,
-        3,
-        8
-      ],
-      "splitCount": 5,
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "movesWithStones": true
-    },
     "movingStones": {
       "timeToCriticalSeconds": 120,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
     "atomLabels": {
       "1,4": "C",
@@ -1132,19 +1716,61 @@
         "1,4"
       ]
     ],
-    "scientificCaption": "Benzeno — C₆H₆"
+    "scientificCaption": "Benzeno — C₆H₆",
+    "slitGate": {
+      "row": 12,
+      "mode": "single",
+      "openings": [
+        3
+      ],
+      "segments": [
+        [
+          2,
+          4
+        ]
+      ],
+      "splitCount": 5,
+      "movesWithStones": true
+    },
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "moleculeRegion": {
+      "rows": [
+        1,
+        3
+      ],
+      "columns": [
+        3,
+        6
+      ]
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-52",
     "name": "Leque de difração",
     "description": "Intermediário · A fenda simples espalha partículas menores pelo campo.",
     "layout": [
-      ".GG.GG.GG.GG",
-      "GGAGB.CGDGGM",
-      "G.GTT..TT.MMM",
-      "...E.K.G.MMM",
-      ".....N...MMM",
-      "...GG......."
+      ".GGMGG.GG.FG",
+      "FGAGB.C.DGG.",
+      "G.GTT..TT....",
+      "..ME.KMG...M",
+      "M...MN.M.M..",
+      "G..GG.....M.",
+      ".M.........."
     ],
     "globalNumber": 52,
     "campaignLevel": 5,
@@ -1153,31 +1779,16 @@
       "lethal-neutrino"
     ],
     "lastBlockChallenge": true,
-    "slitGate": {
-      "row": 12,
-      "mode": "single",
-      "openings": [
-        1,
-        3,
-        8
-      ],
-      "splitCount": 5,
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "movesWithStones": true
-    },
     "movingStones": {
       "timeToCriticalSeconds": 120,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
     "scientificCaption": "Metano — CH₄",
     "wordLabels": {
@@ -1212,19 +1823,46 @@
         "1,6",
         "3,5"
       ]
-    ]
+    ],
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "1,1": "add-three",
+      "0,11": "triple"
+    },
+    "moleculeRegion": {
+      "rows": [
+        1,
+        3
+      ],
+      "columns": [
+        3,
+        8
+      ]
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-53",
     "name": "Padrão de detecção",
     "description": "Intermediário · Use a difração para alcançar alvos separados.",
     "layout": [
-      ".GG.GG.GG.GG",
-      "GGAGGBGGCGGM",
-      "..T..T..T.MMM",
-      "...D.E.K.MMM",
-      ".....F.N.MMM",
-      "G..GG..G...."
+      ".GGMGG.GG.GF",
+      "GGAGGBGGCGG.",
+      "..T..T.MT....",
+      "...D.E.KM.M.",
+      ".M...F.N...M",
+      "G.MGGM.G....",
+      "M...M......."
     ],
     "globalNumber": 53,
     "campaignLevel": 5,
@@ -1233,46 +1871,47 @@
       "lethal-neutrino"
     ],
     "lastBlockChallenge": true,
-    "slitGate": {
-      "row": 12,
-      "mode": "single",
-      "openings": [
-        1,
-        3,
-        8
-      ],
-      "splitCount": 5,
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "movesWithStones": true
-    },
     "movingStones": {
       "timeToCriticalSeconds": 120,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
-    "scientificCaption": "Padrão de detecção quântica"
+    "scientificCaption": "Padrão de detecção quântica",
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-54",
     "name": "Dupla fenda I",
     "description": "Intermediário · Duas aberturas criam rotas de difração distintas.",
     "layout": [
-      ".GG.GG.GG.GG",
-      "GGAGB.CGDGGM",
-      "G.TT.G..TTMMM",
-      "...E.K.F.MMM",
-      ".....N...MMM",
-      ".GG....GG..G",
-      "..G........"
+      ".GG.GGMGG.GG",
+      "FGAGB.CGDGG.",
+      "G.TTMG.MTT.M.",
+      "...E.K.FMM..",
+      "MM...N......",
+      ".GG..M.GG..G",
+      "..GM........"
     ],
     "globalNumber": 54,
     "campaignLevel": 5,
@@ -1281,45 +1920,64 @@
       "lethal-neutrino"
     ],
     "lastBlockChallenge": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "scientificCaption": "Dupla fenda · padrão de ondas",
     "slitGate": {
       "row": 12,
       "mode": "double",
       "openings": [
-        3,
-        8
+        4,
+        6
       ],
-      "splitCount": 5,
       "segments": [
         [
-          1,
-          4
-        ],
-        [
-          7,
-          10
+          3,
+          7
         ]
       ],
+      "splitCount": 5,
       "movesWithStones": true
     },
-    "movingStones": {
-      "timeToCriticalSeconds": 90,
-      "spawnIntervalSeconds": 18,
-      "maxActive": 14
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
     },
-    "scientificCaption": "Dupla fenda · padrão de ondas"
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-55",
     "name": "Dupla fenda II",
     "description": "Intermediário · Escolha uma abertura e espalhe o feixe sobre os detectores.",
     "layout": [
-      ".GG.GG.GG.GG",
-      "GGAGB.CGDGGM",
-      "G.GT.T.T..MMM",
-      "...E.K.G.MMM",
-      "....N....MMM",
+      ".FG.GG.GGMGF",
+      "GGAGB.CGDGG.",
+      "G.GT.T.TM.M..",
+      ".M.E.K.G...M",
+      "..M.N..M....",
       "..G.GGG.G..",
-      "G..G..G...."
+      "G..GMMG.....",
+      "......M....."
     ],
     "globalNumber": 55,
     "campaignLevel": 5,
@@ -1328,46 +1986,48 @@
       "lethal-neutrino"
     ],
     "lastBlockChallenge": true,
-    "slitGate": {
-      "row": 12,
-      "mode": "double",
-      "openings": [
-        3,
-        8
-      ],
-      "splitCount": 5,
-      "segments": [
-        [
-          1,
-          4
-        ],
-        [
-          7,
-          10
-        ]
-      ],
-      "movesWithStones": true
-    },
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
-    "scientificCaption": "Rede cristalina"
+    "scientificCaption": "Rede cristalina",
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-56",
     "name": "Interferência de rotas",
     "description": "Intermediário · As duas fendas ampliam as direções de alcance.",
     "layout": [
-      ".GG.GG.GGMGG",
-      "GGAGB.GC.DGM",
-      "G.TG.....TMM",
-      "...E.K.G.MMM",
-      ".....F.N.MMM",
-      "G..G..G..G.",
-      ".G..G..G..G.",
-      "..GG........"
+      ".GG.GGMGG.GF",
+      "GGA...G..DGM",
+      "G.TG.....TM.",
+      "M.ME.K.G.M..",
+      ".M.M.F.N....",
+      "G..G.MG..G..",
+      ".G..G..GM.G.",
+      "G.GG........"
     ],
     "globalNumber": 56,
     "campaignLevel": 5,
@@ -1376,30 +2036,16 @@
       "lethal-neutrino"
     ],
     "lastBlockChallenge": true,
-    "slitGate": {
-      "row": 12,
-      "mode": "double",
-      "openings": [
-        3,
-        8
-      ],
-      "splitCount": 5,
-      "segments": [
-        [
-          1,
-          4
-        ],
-        [
-          7,
-          10
-        ]
-      ],
-      "movesWithStones": true
-    },
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
     "scientificCaption": "Dióxido de carbono — CO₂",
     "wordLabels": {
@@ -1421,21 +2067,47 @@
         "1,6",
         "1,8"
       ]
-    ]
+    ],
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "1,0": "add-three",
+      "0,7": "triple"
+    },
+    "moleculeRegion": {
+      "rows": [
+        1,
+        1
+      ],
+      "columns": [
+        2,
+        8
+      ]
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-57",
     "name": "Fendas entre pedras",
     "description": "Intermediário · Atravesse as aberturas enquanto desvia das pedras.",
     "layout": [
-      ".GG.GG.GGMGG",
-      "GGAGB.CGDGGM",
-      "G.TT.TT.TTMGM",
-      "...E.K.F.MMM",
-      ".....N...MMM",
-      ".G..G..G..G.",
+      "MGG.GG.GGMGG",
+      "FGAGB.CGDGG.",
+      "GMTT.TT.TTMG.",
+      "..ME.K.F....",
+      "...MMN......",
+      ".G..GMMG..G.",
       "..GG..GG..GG",
-      "G.G........."
+      "G.G....M...."
     ],
     "globalNumber": 57,
     "campaignLevel": 5,
@@ -1444,47 +2116,68 @@
       "lethal-neutrino"
     ],
     "lastBlockChallenge": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
+    },
+    "scientificCaption": "Difração em rede cristalina",
     "slitGate": {
       "row": 12,
       "mode": "single",
       "openings": [
-        1,
-        3,
         8
       ],
-      "splitCount": 5,
       "segments": [
         [
-          0,
-          4
-        ],
-        [
           7,
-          11
+          9
         ]
       ],
+      "splitCount": 5,
       "movesWithStones": true
     },
-    "movingStones": {
-      "timeToCriticalSeconds": 90,
-      "spawnIntervalSeconds": 18,
-      "maxActive": 14
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
     },
-    "scientificCaption": "Difração em rede cristalina"
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-58",
     "name": "Obstáculos de difração",
     "description": "Intermediário · Combine a dupla fenda com barreiras e neutrinos.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".FG.GG.GG.GF",
       "GGAGB.CGDGGM",
-      "G.GT....T.MMM",
-      "....E.K...MMM",
-      "....G.N...MMM",
-      "..GG..GG..GG",
-      "G.G..G.G..G.",
-      "...GGG......"
+      "G.GTM...T....",
+      "M.M.EMK......",
+      "...MG.NM.....",
+      "..GG..GGM.GG",
+      "G.G..GMG..G.",
+      "...GGG....M.",
+      "............",
+      "......TTTTT.",
+      "......T...T.",
+      "......T1L1T.",
+      "......TT.TT."
     ],
     "globalNumber": 58,
     "campaignLevel": 5,
@@ -1493,46 +2186,57 @@
       "lethal-neutrino"
     ],
     "lastBlockChallenge": true,
-    "slitGate": {
-      "row": 12,
-      "mode": "single",
-      "openings": [
-        1,
-        3,
-        8
-      ],
-      "splitCount": 5,
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "movesWithStones": true
-    },
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
-    "scientificCaption": "Orbital p"
+    "scientificCaption": "Orbital p",
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "staticStoneFormation": "ricochet-chamber",
+    "staticStoneFormationRows": [
+      9,
+      12
+    ],
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "staticFormationPolicy": {
+      "purpose": "destructible-ricochet-chamber",
+      "entrance": "bottom-center",
+      "balancedException": true
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-59",
     "name": "Detector fragmentado",
     "description": "Intermediário · A difração ajuda a limpar padrões de alvos resistentes.",
     "layout": [
-      ".GG.GG.GG.GG",
-      "GGAGB.CGDGGM",
-      "G.TG.T..T.MMM",
-      "...E.K.F.MMM",
-      ".....N...MMM",
-      "G.G..G.G..G.",
-      "...GGGGG....",
+      "MGGMGG.GG.GG",
+      "FGAGB.CGDGG.",
+      "GMTG.T..T.M..",
+      "...EMK.FM...",
+      ".....NMM....",
+      "G.G..G.G..GM",
+      "...GGGGG.M..",
       "G..GG..GG..G"
     ],
     "globalNumber": 59,
@@ -1542,45 +2246,47 @@
       "lethal-neutrino"
     ],
     "lastBlockChallenge": true,
-    "slitGate": {
-      "row": 12,
-      "mode": "single",
-      "openings": [
-        1,
-        3,
-        8
-      ],
-      "splitCount": 5,
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "movesWithStones": true
-    },
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
-    "scientificCaption": "Interferência de ondas"
+    "scientificCaption": "Interferência de ondas",
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-60",
     "name": "Boss Final: Barreira de Difração",
     "description": "Boss Final · Barreiras móveis, três fendas e padrão de detecção.",
     "layout": [
-      ".GG.GG.GGMGG",
-      "GGAGB.CGDGGM",
-      "G.TT.GG.TTMGG",
-      ".G.E.K.F.MMM",
-      "....N...MMMM",
-      "...GGGG....."
+      "MGG.GG.GG.GG",
+      "FGAGBMCGDGG.",
+      "G.TTMGGMTT.GG",
+      ".GME.K.F....",
+      "....N...MM..",
+      "...GGGG...M.",
+      ".M.........M"
     ],
     "globalNumber": 60,
     "campaignLevel": 5,
@@ -1589,42 +2295,96 @@
       "lethal-neutrino"
     ],
     "lastBlockChallenge": true,
-    "slitGate": {
-      "row": 12,
-      "mode": "boss",
-      "openings": [
-        2,
-        5,
-        9
-      ],
-      "segments": [
-        [
-          -1,
-          12
-        ]
-      ],
-      "splitCount": 5,
-      "movesWithStones": true
-    },
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
     "boss": true,
-    "scientificCaption": "Boss Final · difração e dupla fenda"
+    "scientificCaption": "Boss Final · difração e dupla fenda",
+    "slitGates": [
+      {
+        "row": 9,
+        "mode": "boss",
+        "openings": [
+          2
+        ],
+        "segments": [
+          [
+            1,
+            3
+          ]
+        ],
+        "splitCount": 5,
+        "movesWithStones": true
+      },
+      {
+        "row": 11,
+        "mode": "boss",
+        "openings": [
+          5
+        ],
+        "segments": [
+          [
+            4,
+            6
+          ]
+        ],
+        "splitCount": 5,
+        "movesWithStones": true
+      },
+      {
+        "row": 13,
+        "mode": "boss",
+        "openings": [
+          9
+        ],
+        "segments": [
+          [
+            8,
+            10
+          ]
+        ],
+        "splitCount": 5,
+        "movesWithStones": true
+      }
+    ],
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-61",
     "name": "Prisma inicial",
     "description": "Intermediário · Aprenda a dividir a partícula no prisma quântico.",
     "layout": [
-      ".NG.GG.GG.GG",
-      "GGGPGGGG..MM",
-      "..A.B.F...MM",
-      ".........MMM",
-      "....D.E..MMM",
-      "G..GG..G...."
+      ".NGMGG.GG.GG",
+      "FGG.G.GG....",
+      ".MA.B.F.M...",
+      "....MMM.....",
+      "....D.E....M",
+      "G.MGG..G.M..",
+      "M..P........",
+      "........P..."
     ],
     "globalNumber": 61,
     "campaignLevel": 6,
@@ -1637,28 +2397,13 @@
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
-    },
-    "slitGate": {
-      "row": 4,
-      "mode": "single",
-      "openings": [
-        2,
-        5,
-        9
-      ],
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "splitCount": 5,
-      "movesWithStones": true
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
     "atomLabels": {
       "1,2": "H",
@@ -1675,20 +2420,58 @@
         "2,4"
       ]
     ],
-    "scientificCaption": "Água — H₂O"
+    "scientificCaption": "Água — H₂O",
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "prismPositions": [
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "prismDistribution": "mid-field-pair",
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "moleculeRegion": {
+      "rows": [
+        1,
+        2
+      ],
+      "columns": [
+        2,
+        6
+      ]
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-62",
     "name": "Duas trajetórias",
     "description": "Intermediário · Dois prismas abrem trajetórias diferentes para o par.",
     "layout": [
-      ".NG.GG.GG.GG",
-      "GGPGG....PMM",
-      "..A.B.C.D.MM",
-      ".........MMM",
-      "....E.G..MMM",
+      ".NF.GG.GG.GF",
+      "GG.GGMM.....",
+      "..A.B.CMD...",
+      "....M...MM..",
+      ".M..E.G...M.",
       ".GG....GG..G",
-      "..G.GG....."
+      ".PGMGG......",
+      "..M.....P..."
     ],
     "globalNumber": 62,
     "campaignLevel": 6,
@@ -1701,44 +2484,56 @@
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
-    "slitGate": {
-      "row": 4,
-      "mode": "single",
-      "openings": [
-        2,
-        5,
-        9
-      ],
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "splitCount": 5,
-      "movesWithStones": true
+    "scientificCaption": "Orbital molecular",
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
     },
-    "scientificCaption": "Orbital molecular"
+    "prismPositions": [
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "prismDistribution": "mid-field-pair",
+    "guaranteedPowerups": {
+      "0,4": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-63",
     "name": "Halos entrelaçados",
     "description": "Intermediário · Observe os halos e deixe o par reencontrar-se.",
     "layout": [
-      ".NG.GG.GG.GG",
-      "GG.GP.G...MM",
-      "..A..B..F.MM",
-      ".........MMM",
-      "..D..E..GMMM",
-      "..G.GGG.G..",
-      "G..G..G..G.",
-      ".G.........."
+      ".NGMGG.GG.GG",
+      "FG.G..GMM...",
+      "..A..BM.F.M.",
+      "..M........M",
+      "..D..E..GM..",
+      "M.G.GGG.G...",
+      "G.PG.MG..G..",
+      ".G......P..."
     ],
     "globalNumber": 63,
     "campaignLevel": 6,
@@ -1751,44 +2546,71 @@
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
+    "scientificCaption": "Par entrelaçado",
     "slitGate": {
-      "row": 4,
+      "row": 9,
       "mode": "single",
       "openings": [
-        2,
-        5,
-        9
+        2
       ],
       "segments": [
         [
-          0,
-          4
-        ],
-        [
-          7,
-          11
+          1,
+          3
         ]
       ],
       "splitCount": 5,
       "movesWithStones": true
     },
-    "scientificCaption": "Par entrelaçado"
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "prismPositions": [
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "prismDistribution": "mid-field-pair",
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-64",
     "name": "Recombinação I",
     "description": "Intermediário · A recombinação restaura a força total da partícula.",
     "layout": [
-      ".NG.GG.GG.GG",
-      "GG.PG.G...MM",
-      "..A.B.C.F.MM",
-      ".........MMM",
-      "....E.G..MMM",
-      "G..G..G..G.",
-      ".G..G..G..G.",
-      "..GG..GG...."
+      ".NG.GGMGG.GG",
+      "FG..G.GM...M",
+      "..A.B.C.FM..",
+      "M.........M.",
+      ".M.ME.G.....",
+      "G.MGM.G..G..",
+      ".G.PG..G..G.",
+      "..GG..GGP..."
     ],
     "globalNumber": 64,
     "campaignLevel": 6,
@@ -1801,44 +2623,56 @@
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
-    "slitGate": {
-      "row": 4,
-      "mode": "single",
-      "openings": [
-        2,
-        5,
-        9
-      ],
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "splitCount": 5,
-      "movesWithStones": true
+    "scientificCaption": "Interferência construtiva",
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
     },
-    "scientificCaption": "Interferência construtiva"
+    "prismPositions": [
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "prismDistribution": "mid-field-pair",
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-65",
     "name": "Recombinação II",
     "description": "Intermediário · Atravesse o campo e procure a interferência construtiva.",
     "layout": [
-      ".NG.GG.GG.GG",
-      "GGPGG....PMM",
-      "A..B..C..DMM",
-      ".........MMM",
-      "...E....GMMM",
-      ".G..G..G..G.",
-      "..GG..GG..GG",
-      "G.G..G.G...."
+      ".NG.GG.GG.GF",
+      "FG.GG...M.M.",
+      "A..B..C..D.M",
+      ".MM.........",
+      "M..E...MG...",
+      ".G.MGM.G..G.",
+      ".PGGM.GG..GG",
+      "G.G..G.GP..."
     ],
     "globalNumber": 65,
     "campaignLevel": 6,
@@ -1851,28 +2685,13 @@
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
-    },
-    "slitGate": {
-      "row": 4,
-      "mode": "single",
-      "openings": [
-        2,
-        5,
-        9
-      ],
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "splitCount": 5,
-      "movesWithStones": true
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
     "scientificCaption": "Metano — CH₄",
     "wordLabels": {
@@ -1907,21 +2726,58 @@
         "2,6",
         "4,3"
       ]
-    ]
+    ],
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "prismPositions": [
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "prismDistribution": "mid-field-pair",
+    "guaranteedPowerups": {
+      "1,1": "add-three",
+      "4,8": "triple"
+    },
+    "moleculeRegion": {
+      "rows": [
+        2,
+        4
+      ],
+      "columns": [
+        0,
+        9
+      ]
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-66",
     "name": "Prismas cruzados",
     "description": "Intermediário · Combine prismas em rotas sucessivas.",
     "layout": [
-      ".NG.GG.GG.GG",
-      "GGPGG....PMM",
-      "..A.B.C.F.MM",
-      "....P....MMM",
-      "....E.G..MMM",
-      "..GG..GG..GG",
-      "G.G..G.G..G.",
-      "...GGGGG...."
+      ".NG.GG.GGMGG",
+      "FG.GG..M...M",
+      "M.A.B.C.F...",
+      ".M...M......",
+      "...ME.G.....",
+      "..GGM.GGM.GG",
+      "G.GP.GMG..G.",
+      "...GGGGGP..."
     ],
     "globalNumber": 66,
     "campaignLevel": 6,
@@ -1934,28 +2790,13 @@
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
-    },
-    "slitGate": {
-      "row": 4,
-      "mode": "single",
-      "openings": [
-        2,
-        5,
-        9
-      ],
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "splitCount": 5,
-      "movesWithStones": true
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
     "scientificCaption": "Dióxido de carbono — CO₂",
     "wordLabels": {
@@ -1977,7 +2818,44 @@
         "2,4",
         "2,6"
       ]
-    ]
+    ],
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "prismPositions": [
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "prismDistribution": "mid-field-pair",
+    "guaranteedPowerups": {
+      "1,1": "add-three",
+      "0,7": "triple"
+    },
+    "moleculeRegion": {
+      "rows": [
+        2,
+        2
+      ],
+      "columns": [
+        2,
+        6
+      ]
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-67",
@@ -1985,13 +2863,13 @@
     "description": "Intermediário · Reúna o par após alcançar regiões distintas.",
     "layout": [
       ".NG.GG.GG.GG",
-      "GG.PG.G.P.MM",
-      "..A..B..F.MM",
-      ".........MMM",
-      "..D..E..GMMM",
+      "FGM.G.G...MM",
+      ".MA..B..F...",
+      "....MM......",
+      "..D..EMMG...",
       "G.G..G.G..G.",
-      "...GGGGG....",
-      "G..GG..GG..G",
+      "..PGGGGGMM..",
+      "G..GG..GGP.G",
       ".GG........."
     ],
     "globalNumber": 67,
@@ -2005,44 +2883,71 @@
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
+    "scientificCaption": "Rede cristalina",
     "slitGate": {
-      "row": 4,
+      "row": 11,
       "mode": "single",
       "openings": [
-        2,
-        5,
-        9
+        5
       ],
       "segments": [
         [
-          0,
-          4
-        ],
-        [
-          7,
-          11
+          4,
+          6
         ]
       ],
       "splitCount": 5,
       "movesWithStones": true
     },
-    "scientificCaption": "Rede cristalina"
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "prismPositions": [
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        9
+      ]
+    ],
+    "prismDistribution": "mid-field-pair",
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-68",
     "name": "Entrelaçamento sob pressão",
     "description": "Intermediário · Desvie de pedras e obstáculos sem perder o par.",
     "layout": [
-      ".NG.GG.GG.GG",
-      "GGPGG#...PMM",
-      "..A.B.C.D.MM",
-      "...T..T..MMM",
-      "....E.G..MMM",
-      "...GGGGG....",
-      "G..GG..GG..G",
-      ".GG....GG..G",
+      "MNF.GG.GGMGF",
+      "GG.GG#......",
+      ".MAMBMC.D...",
+      "..MT..T.....",
+      "....E.G.M...",
+      "...GGGGG..MM",
+      "G.PGG.MGG..G",
+      ".GG....GGP.G",
       "..G.GGG...."
     ],
     "globalNumber": 68,
@@ -2056,44 +2961,56 @@
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
-    "slitGate": {
-      "row": 4,
-      "mode": "single",
-      "openings": [
-        2,
-        5,
+    "scientificCaption": "Padrão de ondas",
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "prismPositions": [
+      [
+        6,
+        2
+      ],
+      [
+        7,
         9
-      ],
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "splitCount": 5,
-      "movesWithStones": true
+      ]
+    ],
+    "prismDistribution": "mid-field-pair",
+    "guaranteedPowerups": {
+      "0,4": "add-three",
+      "0,7": "triple"
     },
-    "scientificCaption": "Padrão de ondas"
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-69",
     "name": "Rede de prismas",
     "description": "Intermediário · Encadeie divisões em prismas diferentes e recombine.",
     "layout": [
-      ".NG.GG.GG.GG",
-      "PG.GP.GGPGMM",
-      "A.B.C.D.EMFM",
-      ".........MMM",
-      "..H..I..JMMM",
-      "G..GG..GG..G",
-      ".GG....GG..G",
-      "..G.GGG.G..",
+      ".NGMGG.GG.GG",
+      ".GMG..GG.G..",
+      "FMB.C.D.E.F.",
+      "....MMM.....",
+      "..H..I.MJ...",
+      "G..GG..GGM.G",
+      "MGGP...GG.MG",
+      "..G.GGGPG...",
       "G..G......."
     ],
     "globalNumber": 69,
@@ -2107,43 +3024,56 @@
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
-    "slitGate": {
-      "row": 4,
-      "mode": "single",
-      "openings": [
-        2,
-        5,
-        9
-      ],
-      "segments": [
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          11
-        ]
-      ],
-      "splitCount": 5,
-      "movesWithStones": true
+    "scientificCaption": "Rede de prismas",
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
     },
-    "scientificCaption": "Rede de prismas"
+    "prismPositions": [
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "prismDistribution": "mid-field-pair",
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   },
   {
     "id": "phase-70",
     "name": "Interferência construtiva",
     "description": "Intermediário · Conclua a campanha dominando divisão e recombinação.",
     "layout": [
-      ".NG.GG.GG.GG",
-      "GGPGG.G..PMM",
-      "A.B.C.D.EMFM",
-      "....P....MMM",
-      "..H..I..JMMM",
+      "MNG.GG.GG.GG",
+      "FG.GGMG.....",
+      "A.BMC.DME.F.",
+      "........M...",
+      "..H.MIM.J.MM",
       ".GG....GG..G",
-      "..G.GGG.G.."
+      "..GPGGG.G...",
+      "..M.....P..."
     ],
     "globalNumber": 70,
     "campaignLevel": 6,
@@ -2156,29 +3086,56 @@
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
-      "maxActive": 14
+      "maxActive": 12,
+      "spawnPolicy": {
+        "maxPerColumn": 1,
+        "distribution": "balanced-left-center-right",
+        "waitWhenFull": true,
+        "seed": "phase-number"
+      }
     },
+    "scientificCaption": "Interferência construtiva",
     "slitGate": {
-      "row": 4,
+      "row": 9,
       "mode": "single",
       "openings": [
-        2,
-        5,
         9
       ],
       "segments": [
         [
-          0,
-          4
-        ],
-        [
-          7,
-          11
+          8,
+          10
         ]
       ],
       "splitCount": 5,
       "movesWithStones": true
     },
-    "scientificCaption": "Interferência construtiva"
+    "stoneLayoutMode": "scattered",
+    "stoneSpawnPolicy": {
+      "distribution": "balanced-third-and-free-column",
+      "maxPerColumn": 1,
+      "waitWhenFull": true,
+      "seed": "phase-number"
+    },
+    "prismPositions": [
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "prismDistribution": "mid-field-pair",
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
+    "powerDistribution": {
+      "multiplierDrops": 2,
+      "radiationBlocks": 2,
+      "originalNeutrinos": 1
+    }
   }
 ]

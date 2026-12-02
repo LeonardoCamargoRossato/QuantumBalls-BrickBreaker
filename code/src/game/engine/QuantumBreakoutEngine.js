@@ -4,7 +4,7 @@
 /** @typedef {{ random?: () => number, onEvent?: (event: EngineEvent) => void, onSnapshot?: (snapshot: EngineSnapshot) => void, onEnd?: (result: EngineResult) => void, maxParticles?: number, reducedMotion?: boolean }} EngineOptions */
 
 import { circleRectContact, circleTriangleContact, frameSeconds, paddleBounceVelocity, resolveBarrierImpact } from '../physics/frame.js';
-import { resistanceForSymbol } from '../levels/balance.js';
+import { GAMEPLAY_LIMITS, resistanceForSymbol } from '../levels/balance.js';
 
 export const MAX_PARTICLES = 512;
 export const MAX_LIVES = 3;
@@ -21,7 +21,7 @@ export const NEUTRINO_CASCADE_LIMITS = Object.freeze({ maxGeneration: 8, maxProj
 export const LEVEL_SPEEDS = Object.freeze([0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3]);
 
 export class QuantumBreakoutEngine {
-  /** @param {Array<{id: string, name?: string, layout: string[], campaignLevel?: number, tutorial?: boolean, boss?: boolean, atomLabels?: Record<string,string>, wordLabels?: Record<string,string>, moleculeBonds?: string[][], scientificCaption?: string, lastBlockChallenge?: boolean, movingStones?: {timeToCriticalSeconds: number, stepSeconds?: number, spawnIntervalSeconds?: number, maxActive?: number}, slitGates?: Array<{row:number,mode:string,openings:number[],segments?:number[][],splitCount?:number,movesWithStones?:boolean}>, slitGate?: {row: number, mode: string, openings: number[], segments?:number[][],movesWithStones?:boolean, splitCount?: number}}>} levels @param {EngineOptions} [options] */
+  /** @param {Array<{id: string, name?: string, layout: string[], campaignLevel?: number, tutorial?: boolean, boss?: boolean, atomLabels?: Record<string,string>, wordLabels?: Record<string,string>, moleculeBonds?: string[][], scientificCaption?: string, lastBlockChallenge?: boolean, guaranteedPowerups?: Record<string,string>, movingStones?: {timeToCriticalSeconds: number, stepSeconds?: number, spawnIntervalSeconds?: number, maxActive?: number}, slitGates?: Array<{row:number,mode:string,openings:number[],segments?:number[][],splitCount?:number,movesWithStones?:boolean}>, slitGate?: {row: number, mode: string, openings: number[], segments?:number[][],movesWithStones?:boolean, splitCount?: number}}>} levels @param {EngineOptions} [options] */
   constructor(levels, { random = Math.random, onEvent = () => {}, onSnapshot = () => {}, onEnd = () => {}, maxParticles = MAX_PARTICLES, reducedMotion = false } = {}) {
     this.levels = levels;
     this.random = random;
@@ -65,6 +65,8 @@ export class QuantumBreakoutEngine {
     this.nextPairId = 1;
     this.stoneMovementElapsed = 0;
     this.stoneSpawnElapsed = 0;
+    this.spawnColumnCursor = 0;
+    this.powerupCounts = { multipliers: 0, reservedMultipliers: 0 };
     this.slitGates = [];
     this.slitGateRows = [];
     this.destroyedTargets = 0;
@@ -148,7 +150,7 @@ export class QuantumBreakoutEngine {
           maxHp: hp,
           resistanceOriginal: hp,
           indestructible: barrier || prism,
-          tunnelable: symbol === 'T',
+          tunnelable: symbol === 'T' || symbol === 'M',
           special,
           atomLabel,
           wordLabel,
@@ -220,6 +222,13 @@ export class QuantumBreakoutEngine {
     this.simulationTime = 0;
     this.stoneMovementElapsed = 0;
     this.stoneSpawnElapsed = 0;
+    const selectedLevel = this.levels[Math.max(0, Math.min(this.levels.length - 1, index))];
+    this.spawnColumnCursor = ((selectedLevel?.globalNumber ?? index + 1) * 5) % 12;
+    const guaranteed = Object.values(selectedLevel?.guaranteedPowerups ?? {});
+    this.powerupCounts = {
+      multipliers: 0,
+      reservedMultipliers: guaranteed.filter((kind) => kind === 'add-three' || kind === 'triple').length,
+    };
     this.endReason = null;
     this.score = score;
     this.levelScore = 0;
@@ -232,7 +241,7 @@ export class QuantumBreakoutEngine {
     this.pausedFromStatus = null;
     this.spawnParticle(true);
     this.configureMovingStones();
-    if (this.levels[this.levelIndex]?.boss) this.effects.push({ x: this.width / 2, y: 82, elapsed: 0, duration: 2.5, kind: 'boss', label: 'BOSS FINAL — BARREIRA DE DIFRAÇÃO' });
+    if (this.levels[this.levelIndex]?.boss) this.effects.push({ x: this.width / 2, y: 82, elapsed: 0, duration: 2.5, kind: 'boss', label: 'BOSS FINAL — INTERFERÊNCIA' });
     this.emitSnapshot();
   }
 
@@ -334,6 +343,7 @@ export class QuantumBreakoutEngine {
       if (this.status !== 'playing') return;
       this.resolvePaddle(particle);
       this.refreshPrismContacts(particle);
+      this.refreshBarrierContacts(particle);
       this.resolveNearbyBlocks(particle);
       if (this.cascade || this.status !== 'playing') return;
       if (particle.y - particle.radius > this.paddle.y + this.paddle.height / 2) this.releaseParticleAt(i);
@@ -392,8 +402,10 @@ export class QuantumBreakoutEngine {
           id: this.nextParticleId++, x: source.x, y: source.y,
           vx: Math.cos(heading) * speed, vy: Math.sin(heading) * speed,
           radius: source.radius * 0.72, attached: false, damage: source.damage / count,
-          pairId: null, entangled: false, diffractionUsed: true, lifeRemaining: 7.5,
-          visitedPrisms: new Set(source.visitedPrisms ?? []),
+          pairId: null, entangled: false, diffractionUsed: true,
+          // Keep one reduced-force particle playable when the temporary fan expires.
+          lifeRemaining: index === Math.floor(count / 2) ? null : 7.5,
+          visitedPrisms: new Set(source.visitedPrisms ?? []), barrierContacts: new Set(), trajectoryState: null,
         });
         this.particles.push(mini);
       }
@@ -478,12 +490,18 @@ export class QuantumBreakoutEngine {
           this.noteCollision();
           return;
         } else if (block.indestructible && block.special !== 'prism') {
-          const outcome = resolveBarrierImpact(particle, block, contact, this.particles.length, () => {
+          const contacts = particle.barrierContacts ?? (particle.barrierContacts = new Set());
+          const newContact = !contacts.has(block.id);
+          contacts.add(block.id);
+          const activeBallCount = newContact ? this.particles.length : 2;
+          const outcome = resolveBarrierImpact(particle, block, contact, activeBallCount, () => {
             this.stats.tunnelAttempts += 1;
             if (this.debugRoll !== null) return this.debugRoll;
             return Math.floor(this.random() * 20) + 1;
           });
           if (outcome.kind === 'tunneled') {
+            // Teleportation exits the contact immediately; the next physical impact is a new trial.
+            contacts.delete(block.id);
             this.stats.tunnelSuccesses += 1;
             const effect = { x: block.x, y: block.y, elapsed: 0, duration: 2 };
             this.effects.push(effect);
@@ -526,7 +544,7 @@ export class QuantumBreakoutEngine {
         id: this.nextParticleId++, x: source.x, y: source.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
         radius: source.radius, attached: false, damage: source.damage * 0.5, pairId, entangled: true,
         entangledAge: 0,
-        diffractionUsed: source.diffractionUsed, lifeRemaining: source.lifeRemaining, visitedPrisms: new Set(), prismContacts: new Map(source.prismContacts),
+        diffractionUsed: source.diffractionUsed, lifeRemaining: source.lifeRemaining, visitedPrisms: new Set(), prismContacts: new Map(source.prismContacts), barrierContacts: new Set(), trajectoryState: null,
       });
       this.particles.push(half);
     }
@@ -562,24 +580,42 @@ export class QuantumBreakoutEngine {
     }
   }
 
-  noteTrajectorySurface(particle, surface) {
-    const state = particle.trajectoryState ?? (particle.trajectoryState = { last: null, patterns: new Map() });
-    if (state.last && state.last !== surface) {
-      const key = `${state.last}>${surface}`;
-      const prior = state.patterns.get(key);
-      const record = prior && this.simulationTime - prior.lastTime <= 2 ? prior : { count: 0 };
-      record.count += 1;
-      record.lastTime = this.simulationTime;
-      state.patterns.set(key, record);
-      if (record.count >= 5) {
-        const speed = Math.hypot(particle.vx, particle.vy) || this.ballSpeed();
-        const angle = Math.atan2(particle.vy, particle.vx) + (particle.id % 2 ? 0.035 : -0.035);
-        particle.vx = Math.cos(angle) * speed;
-        particle.vy = Math.sin(angle) * speed;
-        record.count = 0;
+  refreshBarrierContacts(particle) {
+    if (!particle.barrierContacts?.size) return;
+    for (const barrierId of particle.barrierContacts) {
+      const barrier = this.blocks.find((block) => block.id === barrierId);
+      if (!barrier || !circleRectContact(particle.x, particle.y, particle.radius, barrier, particle.vx, particle.vy)) {
+        particle.barrierContacts.delete(barrierId);
       }
     }
+  }
+
+  noteTrajectorySurface(particle, surface) {
+    let state = particle.trajectoryState;
+    if (!state || state.progress !== this.destroyedTargets || this.simulationTime - state.lastTime > 3) {
+      state = particle.trajectoryState = { last: null, recent: [], patterns: new Map(), progress: this.destroyedTargets, lastTime: this.simulationTime };
+    }
+    state.lastTime = this.simulationTime;
+    if (state.last === surface) return;
     state.last = surface;
+    state.recent.push(surface);
+    if (state.recent.length > 8) state.recent.shift();
+    if (state.recent.length < 5 || new Set(state.recent.slice(-5)).size < 2) return;
+
+    const key = state.recent.slice(-5).join('>');
+    const prior = state.patterns.get(key);
+    const record = prior && this.simulationTime - prior.lastTime <= 2.5 ? prior : { count: 0 };
+    record.count += 1;
+    record.lastTime = this.simulationTime;
+    state.patterns.set(key, record);
+    if (record.count >= 3) {
+      const speed = Math.hypot(particle.vx, particle.vy) || this.ballSpeed();
+      const angle = Math.atan2(particle.vy, particle.vx) + (particle.id % 2 ? 0.045 : -0.045);
+      particle.vx = Math.cos(angle) * speed;
+      particle.vy = Math.sin(angle) * speed;
+      state.recent.length = 0;
+      state.patterns.clear();
+    }
   }
 
   emitTutorialEvent(key, label, text) {
@@ -633,6 +669,7 @@ export class QuantumBreakoutEngine {
     this.score += points;
     this.levelScore += points;
     if (!block.indestructible) this.destroyedTargets += 1;
+    if (!block.indestructible) for (const particle of this.particles) particle.trajectoryState = null;
     if (block.cafeLabel || block.wordLabel) { this.effects.push({ x: block.x, y: block.y, elapsed: 0, duration: 1.05, kind: 'tutorial-letter', label: block.cafeLabel ?? block.wordLabel }); this.onEvent({ type: 'sound', tone: 'tutorial-letter' }); }
     for (const [milestone, fraction] of [[40, 0.4], [75, 0.75]]) {
       if (!this.lifeMilestones.has(milestone) && this.initialTargetCount > 0 && this.destroyedTargets / this.initialTargetCount >= fraction) {
@@ -807,14 +844,26 @@ export class QuantumBreakoutEngine {
     }
     const spawn = this.levels[this.levelIndex]?.movingStones;
     const activeStones = this.blocks.filter((block) => block.moving);
-    if (spawn?.spawnIntervalSeconds && activeStones.length < (spawn.maxActive ?? 14)) {
+    const maxActiveStones = Math.min(spawn?.maxActive ?? 12, this.cell.columns);
+    if (spawn?.spawnIntervalSeconds && activeStones.length < maxActiveStones) {
       this.stoneSpawnElapsed += dt;
       if (this.stoneSpawnElapsed >= spawn.spawnIntervalSeconds) {
         this.stoneSpawnElapsed = 0;
-        const occupiedEntryColumns = new Set(this.blocks.filter((block) => block.moving && block.row <= 0).map((block) => block.column));
-        const freeColumns = Array.from({ length: this.cell.columns }, (_, column) => column).filter((column) => !occupiedEntryColumns.has(column) && !this.grid[0]?.[column]);
+        const occupiedColumns = new Set(activeStones.map((block) => block.column));
+        const freeColumns = Array.from({ length: this.cell.columns }, (_, column) => column)
+          .filter((column) => !occupiedColumns.has(column) && !this.grid[0]?.[column]);
         if (freeColumns.length && this.movingStoneTemplate) {
-          const column = freeColumns[Math.floor(this.random() * freeColumns.length)];
+          const zones = [0, 1, 2].map((zone) => ({
+            zone,
+            occupied: activeStones.filter((stone) => Math.floor(stone.column / Math.ceil(this.cell.columns / 3)) === zone).length,
+          }));
+          const leastOccupied = Math.min(...zones.map((item) => item.occupied));
+          const preferredZones = zones.filter((item) => item.occupied === leastOccupied).map((item) => item.zone);
+          const balancedColumns = freeColumns.filter((column) => preferredZones.includes(Math.floor(column / Math.ceil(this.cell.columns / 3))));
+          const choices = (balancedColumns.length ? balancedColumns : freeColumns)
+            .sort((a, b) => ((a - this.spawnColumnCursor + this.cell.columns) % this.cell.columns) - ((b - this.spawnColumnCursor + this.cell.columns) % this.cell.columns));
+          const column = choices[Math.floor(this.random() * choices.length)];
+          this.spawnColumnCursor = (column + 1) % this.cell.columns;
           const stone = { ...this.movingStoneTemplate, id: `falling-stone-${this.nextParticleId++}`, row: -1, column, x: this.cell.left + (column + 0.5) * this.cell.width, y: this.cell.top - this.cell.height, targetY: this.cell.top + this.cell.height / 2, animationFromY: this.cell.top - this.cell.height, animationElapsed: 0, animationDuration: 0.24, moveElapsed: 0, moving: true };
           this.blocks.push(stone);
         }
@@ -854,7 +903,18 @@ export class QuantumBreakoutEngine {
   }
 
   spawnPowerup(x, y, kind = null) {
-    const type = kind ?? POWERUPS[Math.floor(this.random() * POWERUPS.length)].id;
+    const isMultiplier = (id) => id === 'add-three' || id === 'triple';
+    let type = kind;
+    if (type && isMultiplier(type)) {
+      if (this.powerupCounts.reservedMultipliers > 0) this.powerupCounts.reservedMultipliers -= 1;
+      else if (this.powerupCounts.multipliers + this.powerupCounts.reservedMultipliers >= GAMEPLAY_LIMITS.multiplierDropsPerAttempt) return null;
+      this.powerupCounts.multipliers += 1;
+    } else if (!type) {
+      const multiplierBudgetUsed = this.powerupCounts.multipliers + this.powerupCounts.reservedMultipliers;
+      const choices = multiplierBudgetUsed >= GAMEPLAY_LIMITS.multiplierDropsPerAttempt ? POWERUPS.filter((item) => !isMultiplier(item.id)) : POWERUPS;
+      type = choices[Math.floor(this.random() * choices.length)].id;
+      if (isMultiplier(type)) this.powerupCounts.multipliers += 1;
+    }
     const definition = POWERUPS.find((item) => item.id === type) ?? POWERUPS[0];
     const powerup = this.powerupPool.pop() ?? {};
     Object.assign(powerup, { x, y, vy: 115, ...definition, active: true });
@@ -913,7 +973,7 @@ export class QuantumBreakoutEngine {
         entangledAge: 0,
         diffractionUsed: false,
         lifeRemaining: null,
-        visitedPrisms: new Set(),
+        visitedPrisms: new Set(), barrierContacts: new Set(), trajectoryState: null,
       });
       this.particles.push(particle);
     }
@@ -940,6 +1000,7 @@ export class QuantumBreakoutEngine {
       diffractionUsed: source?.diffractionUsed ?? false,
       lifeRemaining: null,
       visitedPrisms: new Set(source?.visitedPrisms ?? []),
+      barrierContacts: new Set(), trajectoryState: null,
     });
     this.particles.push(particle);
     return particle;
@@ -976,6 +1037,8 @@ export class QuantumBreakoutEngine {
       particle.attached = false;
       particle.prismContacts = null;
       particle.trajectoryState = null;
+      particle.barrierContacts?.clear?.();
+      particle.barrierContacts = null;
       particle.visitedPrisms?.clear?.();
       this.particlePool.push(particle);
     }
