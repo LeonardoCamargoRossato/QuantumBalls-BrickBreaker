@@ -86,6 +86,7 @@ test('V4 campaign exposes level 6, migrates a cleared legacy phase 60, and keeps
   await page.getByRole('button', { name: /Jogar fase 61/i }).click();
   const canvas = page.getByTestId('game-canvas');
   await expect(canvas).toBeVisible();
+  await page.getByRole('button', { name: 'Sair da tela cheia' }).click();
   await page.setViewportSize({ width: 1024, height: 768 });
   const bounds = await canvas.boundingBox();
   expect(bounds?.height).toBeGreaterThan(bounds?.width ?? 0);
