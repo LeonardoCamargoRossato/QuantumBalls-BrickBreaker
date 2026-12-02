@@ -56,7 +56,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   const showTutorialNoticeRef = useRef<(notice: { label: string; text: string }) => void>(() => {});
   const closeTutorialNoticeRef = useRef<() => void>(() => {});
   const [pauseSettingsOpen, setPauseSettingsOpen] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement) || document.documentElement.classList.contains('game-expanded'));
+  const [isFullscreen, setIsFullscreen] = useState(document.documentElement.classList.contains('game-expanded'));
   const [showMoveHint, setShowMoveHint] = useState(tutorial || phase < 10);
 
   settingsRef.current = settings;
@@ -162,8 +162,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
         frame = requestAnimationFrame(draw);
       }
     };
-    const onFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement) || document.documentElement.classList.contains('game-expanded'));
-    document.addEventListener('fullscreenchange', onFullscreenChange);
+    const onFullscreenChange = () => setIsFullscreen(document.documentElement.classList.contains('game-expanded'));
     window.addEventListener('game-expanded', onFullscreenChange);
     onFullscreenChange();
     window.addEventListener('keydown', onKeyDown);
@@ -178,7 +177,6 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVisibilityChange);
-      document.removeEventListener('fullscreenchange', onFullscreenChange);
       window.removeEventListener('game-expanded', onFullscreenChange);
       sound.dispose();
       engineRef.current = null;
@@ -240,12 +238,9 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
 
   const fullscreen = () => {
     const root = document.documentElement;
-    if (document.fullscreenElement || root.classList.contains('game-expanded')) {
-      if (document.fullscreenElement) void document.exitFullscreen?.();
-      root.classList.remove('game-expanded'); setIsFullscreen(false);
-    } else if (root.requestFullscreen) {
-      void root.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => { root.classList.add('game-expanded'); setIsFullscreen(true); });
-    } else { root.classList.add('game-expanded'); setIsFullscreen(true); }
+    root.classList.toggle('game-expanded');
+    setIsFullscreen(root.classList.contains('game-expanded'));
+    window.dispatchEvent(new Event('game-expanded'));
   };
 
   const toggleMasterMute = () => onSettingsChange({ ...settings, muted: !settings.muted });
@@ -261,10 +256,10 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
         <button className="icon-button" type="button" onClick={toggleMasterMute} aria-label={settings.muted ? 'Ativar áudio' : 'Silenciar áudio'} title={settings.muted ? 'Ativar áudio' : 'Silenciar áudio'}>{settings.muted ? '🔇' : '🔊'}</button>
         <button className="icon-button" type="button" onClick={togglePause} aria-label={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'} title={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'}>{snapshot.status === 'paused' ? '▶' : 'Ⅱ'}</button>
       </header>
+      {tutorial && <div className="tutorial-action-bar"><button className="tutorial-skip" type="button" onClick={onTutorialSkip}>Pular tutorial</button></div>}
       <div className="canvas-wrap">
         <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label="Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas" role="application" tabIndex={0} />
         {showMoveHint && <div className="game-move-hint" aria-live="polite">{tutorial && <span className="tutorial-finger" aria-hidden="true">☝</span>}{tutorial ? 'Deslize para mover · mouse ou setas no computador' : '← Deslize para mover →'}</div>}
-        {tutorial && <button className="tutorial-skip" type="button" onClick={onTutorialSkip}>Pular tutorial</button>}
         {snapshot.lastBlockRemaining !== null && <div className={`last-block-timer${snapshot.lastBlockRemaining <= 10 ? ' is-critical' : snapshot.lastBlockRemaining <= 20 ? ' is-warning' : ''}`} role="timer" aria-live="off">{String(Math.floor(snapshot.lastBlockRemaining / 60)).padStart(2,'0')}:{String(Math.ceil(snapshot.lastBlockRemaining % 60)).padStart(2,'0')}</div>}
         {snapshot.status === 'paused' && (
           <div className="game-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">

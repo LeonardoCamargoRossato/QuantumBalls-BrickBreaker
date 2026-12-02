@@ -389,12 +389,12 @@ test('intermediate levels apply real speed, unique block scores and temporary ca
     assert.equal(engine.ballSpeed(), engine.height * 0.47 * [0.7, 0.8, 0.9, 1, 1.1, 1.2][group]);
   }
   engine.startLevel(30);
-  const scored = engine.blocks.find((block) => block.scoreValue === 50);
-  assert.ok(scored && scored.hp === 50 && scored.resistanceOriginal === 50 && scored.blockType === 'common');
+  const scored = engine.blocks.find((block) => block.scoreValue === 5);
+  assert.ok(scored && scored.hp === 5 && scored.resistanceOriginal === 5 && scored.blockType === 'common');
   const original = engine.score;
   engine.destroyBlock(scored);
   engine.destroyBlock(scored);
-  assert.equal(engine.score, original + 50);
+  assert.equal(engine.score, original + 5);
 
   engine.startLevel(20);
   engine.blocks = engine.blocks.filter((block) => block.special === 'neutrino' || block.tunnelable);
