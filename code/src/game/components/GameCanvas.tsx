@@ -39,7 +39,7 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
   const keysRef = useRef(new Set<string>());
   const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 3, particles: 1, blocks: 0, phase: phase + 1, phases: levelsData.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0 });
   const [pauseSettingsOpen, setPauseSettingsOpen] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement));
+  const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement) || document.documentElement.classList.contains('game-expanded'));
   const [showMoveHint, setShowMoveHint] = useState(phase < 10);
 
   settingsRef.current = settings;
