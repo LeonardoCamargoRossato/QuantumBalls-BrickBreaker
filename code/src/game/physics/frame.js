@@ -46,6 +46,43 @@ export function circleRectContact(x, y, radius, rect, velocityX = 0, velocityY =
   return { nx, ny, overlap: Math.min(overlapX, overlapY) };
 }
 
+/** Circle contact against the same upright triangular prism shown by drawGame. */
+export function circleTriangleContact(x, y, radius, triangle, velocityX = 0, velocityY = 0) {
+  const vertices = [
+    { x: triangle.x, y: triangle.y - triangle.height / 2 },
+    { x: triangle.x + triangle.width / 2, y: triangle.y + triangle.height / 2 },
+    { x: triangle.x - triangle.width / 2, y: triangle.y + triangle.height / 2 },
+  ];
+  let closest = null;
+  let distanceSquared = Infinity;
+  for (let i = 0; i < vertices.length; i += 1) {
+    const a = vertices[i], b = vertices[(i + 1) % vertices.length];
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy)));
+    const point = { x: a.x + t * dx, y: a.y + t * dy };
+    const d2 = (x - point.x) ** 2 + (y - point.y) ** 2;
+    if (d2 < distanceSquared) { closest = point; distanceSquared = d2; }
+  }
+  if (!closest) return null;
+  const signs = vertices.map((a, i) => {
+    const b = vertices[(i + 1) % vertices.length];
+    return (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x);
+  });
+  const inside = signs.every((value) => value >= 0) || signs.every((value) => value <= 0);
+  if (!inside && distanceSquared > radius * radius) return null;
+  let nx = inside ? closest.x - x : x - closest.x;
+  let ny = inside ? closest.y - y : y - closest.y;
+  let length = Math.hypot(nx, ny);
+  if (length < 1e-7) {
+    const centerX = triangle.x - closest.x, centerY = triangle.y - closest.y;
+    length = Math.hypot(centerX, centerY) || 1;
+    nx = -centerX; ny = -centerY;
+  }
+  nx /= length; ny /= length;
+  if (!inside && velocityX * nx + velocityY * ny > 0) { nx *= -1; ny *= -1; }
+  return { nx, ny, overlap: radius - Math.sqrt(distanceSquared) + (inside ? Math.sqrt(distanceSquared) * 2 : 0) };
+}
+
 /** Resolve a single eligible block impact using the independent 1-in-20 lottery. */
 export function resolveBarrierImpact(ball, barrier, normal, activeBallCount, randomInteger) {
   const canTunnel = barrier.indestructible === true && barrier.tunnelable === true && activeBallCount === 1;

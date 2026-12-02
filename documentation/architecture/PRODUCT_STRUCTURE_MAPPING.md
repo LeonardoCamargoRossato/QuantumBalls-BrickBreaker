@@ -1,6 +1,6 @@
 # Product Structure Mapping — Quantum Balls Brick Breaker
 
-**Versão:** 4.1 · **Estado:** tutorial científico e campanha intermediária · **Data:** 2026-12-02
+**Versão:** 4.2 · **Estado:** recuperação de gameplay e consolidação da campanha · **Data:** 2026-12-02
 
 | PSM ID | Área do produto | Interface / módulo | Dados ou recursos | Estado |
 |---|---|---|---|---|
@@ -18,9 +18,10 @@
 | PSM-QUANTUM-POWERS | Poderes quânticos | `QuantumBreakoutEngine.js`, `drawGame.ts` | fótons e cascatas com limites determinísticos | Implementado |
 | PSM-CHALLENGES | Desafios intermediários | `QuantumBreakoutEngine.js`, `GameCanvas.tsx` | pedras móveis e contagem regressiva | Implementado |
 | PSM-DIFFRACTION | Fendas e difração | `levels.json`, `QuantumBreakoutEngine.js`, `drawGame.ts` | Nível 5, fases 51–60 | Implementado |
-| PSM-INTERFERENCE | Prisma e recombinação | `levels.json`, `QuantumBreakoutEngine.js`, `drawGame.ts` | Nível 6, fases 61–70 | Implementado |
-| PSM-TUTORIAL | Tutorial Café | `GameCanvas.tsx`, `tutorial.json` | Cafeína C₈H₁₀N₄O₂, letras animadas e eventos pausáveis | Implementado |
+| PSM-INTERFERENCE | Prisma e recombinação | `levels.json`, `QuantumBreakoutEngine.js`, `drawGame.ts`, `physics/frame.js` | Nível 6, fases 61–70, contato triangular e guarda de trajetórias | Implementado |
+| PSM-TUTORIAL | Tutorial Café | `GameCanvas.tsx`, `tutorial.json`, `progress.ts` | Cafeína C₈H₁₀N₄O₂, letras animadas, avisos compactos e versão migrável | Implementado |
 | PSM-LIVES | Vidas e recompensas | `QuantumBreakoutEngine.js`, `progress.ts` | 1 inicial, limite 3, marcos de progresso | Implementado |
+| PSM-RECOVERY | Derrota e repetição | `App.tsx`, `GameCanvas.tsx`, `QuantumBreakoutEngine.js` | Motivos de derrota, reinício da mesma fase e tentativa isolada | Implementado |
 
 ## Rotas e estado
 

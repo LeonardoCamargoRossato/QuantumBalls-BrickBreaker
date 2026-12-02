@@ -372,7 +372,7 @@
     "name": "Primeiro neutrino",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#GG.GG.GG.GG",
+      "#FG.GG.GG.GG",
       "..111N1111..",
       "..1T....T1..",
       "...222222...",
@@ -392,7 +392,7 @@
     "name": "Travessia ciana",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#GG.GG.GG.G.",
+      "#FG.GG.GG.G.",
       "..2..N..2...",
       "..TT1111TT..",
       "...222222...",
@@ -412,7 +412,7 @@
     "name": "Alvo protegido",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#GG.GG.GG.GG",
+      "#FG.GG.GG.GG",
       "1G.111111..1",
       "..T..N..T....",
       "..22222222..",
@@ -432,7 +432,7 @@
     "name": "Corredor neutrino",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#GG.GG.GG.G.",
+      "#FG.GG.GG.G.",
       "..11T..T11..",
       "..111N1111..",
       "..2......2...",
@@ -452,7 +452,7 @@
     "name": "Pedras densas",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#GG.GG.GG.GG",
+      "#FG.GG.GG.GG",
       "..11111111..",
       "..TTT..TTT...",
       "..222N2222..",
@@ -472,7 +472,7 @@
     "name": "Interação provável",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#GG.GG.GG.GG",
+      "#FG.GG.GG.GG",
       "G.2N222222..",
       "..1T....T1..",
       "..11111111..",
@@ -492,7 +492,7 @@
     "name": "Campo de neutrinos",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#GG.GG.GG.G.",
+      "#FG.GG.GG.G.",
       "1..N11111..1",
       "..T.2222.T...",
       "..1......1...",
@@ -512,7 +512,7 @@
     "name": "Rotas ocultas",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#GG.GG.GG.GG",
+      "#FG.GG.GG.GG",
       "G.111N1111..",
       "1.T......T.1",
       "..22222222..",
@@ -532,7 +532,7 @@
     "name": "Barreira dupla",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#GG.GG.GG.GG",
+      "#FG.GG.GG.GG",
       "GG2T2N2T2G..",
       "..11111111..",
       "..T......T...",
@@ -552,7 +552,7 @@
     "name": "Domínio quântico",
     "description": "Atravesse pedras e acompanhe a interação do neutrino.",
     "layout": [
-      "#GG.GG.GG.GG",
+      "#FG.GG.GG.GG",
       "GG111N1111G#",
       "G.T222222T.G.",
       "..11T..T11..",
@@ -1037,7 +1037,7 @@
           11
         ]
       ],
-      "movesWithStones": false
+      "movesWithStones": true
     },
     "movingStones": {
       "timeToCriticalSeconds": 120,
@@ -1118,13 +1118,47 @@
           11
         ]
       ],
-      "movesWithStones": false
+      "movesWithStones": true
     },
     "movingStones": {
       "timeToCriticalSeconds": 120,
       "spawnIntervalSeconds": 18,
       "maxActive": 14
-    }
+    },
+    "scientificCaption": "Metano — CH₄",
+    "wordLabels": {
+      "0,1": "M",
+      "0,2": "E",
+      "0,4": "T",
+      "0,5": "A",
+      "0,7": "N",
+      "0,8": "O"
+    },
+    "atomLabels": {
+      "1,4": "H",
+      "1,6": "C",
+      "1,8": "H",
+      "3,3": "H",
+      "3,5": "H"
+    },
+    "moleculeBonds": [
+      [
+        "1,6",
+        "1,4"
+      ],
+      [
+        "1,6",
+        "1,8"
+      ],
+      [
+        "1,6",
+        "3,3"
+      ],
+      [
+        "1,6",
+        "3,5"
+      ]
+    ]
   },
   {
     "id": "phase-53",
@@ -1164,13 +1198,14 @@
           11
         ]
       ],
-      "movesWithStones": false
+      "movesWithStones": true
     },
     "movingStones": {
       "timeToCriticalSeconds": 120,
       "spawnIntervalSeconds": 18,
       "maxActive": 14
-    }
+    },
+    "scientificCaption": "Padrão de detecção quântica"
   },
   {
     "id": "phase-54",
@@ -1209,13 +1244,14 @@
           10
         ]
       ],
-      "movesWithStones": false
+      "movesWithStones": true
     },
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
       "maxActive": 14
-    }
+    },
+    "scientificCaption": "Dupla fenda · padrão de ondas"
   },
   {
     "id": "phase-55",
@@ -1254,13 +1290,14 @@
           10
         ]
       ],
-      "movesWithStones": false
+      "movesWithStones": true
     },
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
       "maxActive": 14
-    }
+    },
+    "scientificCaption": "Rede cristalina"
   },
   {
     "id": "phase-56",
@@ -1299,13 +1336,34 @@
           10
         ]
       ],
-      "movesWithStones": false
+      "movesWithStones": true
     },
     "movingStones": {
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
       "maxActive": 14
-    }
+    },
+    "scientificCaption": "Dióxido de carbono — CO₂",
+    "wordLabels": {
+      "0,1": "C",
+      "0,2": "O",
+      "0,4": "₂"
+    },
+    "atomLabels": {
+      "1,2": "O",
+      "1,6": "C",
+      "1,8": "O"
+    },
+    "moleculeBonds": [
+      [
+        "1,2",
+        "1,6"
+      ],
+      [
+        "1,6",
+        "1,8"
+      ]
+    ]
   },
   {
     "id": "phase-57",
@@ -1351,7 +1409,8 @@
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
       "maxActive": 14
-    }
+    },
+    "scientificCaption": "Difração em rede cristalina"
   },
   {
     "id": "phase-58",
@@ -1397,7 +1456,8 @@
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
       "maxActive": 14
-    }
+    },
+    "scientificCaption": "Orbital p"
   },
   {
     "id": "phase-59",
@@ -1443,7 +1503,8 @@
       "timeToCriticalSeconds": 90,
       "spawnIntervalSeconds": 18,
       "maxActive": 14
-    }
+    },
+    "scientificCaption": "Interferência de ondas"
   },
   {
     "id": "phase-60",
@@ -1486,14 +1547,15 @@
       "spawnIntervalSeconds": 18,
       "maxActive": 14
     },
-    "boss": true
+    "boss": true,
+    "scientificCaption": "Boss Final · difração e dupla fenda"
   },
   {
     "id": "phase-61",
     "name": "Prisma inicial",
     "description": "Intermediário · Aprenda a dividir a partícula no prisma quântico.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".NG.GG.GG.GG",
       "GGGPGGGG..MM",
       "..A.B.F...MM",
       ".........MMM",
@@ -1503,7 +1565,8 @@
     "campaignLevel": 6,
     "difficulty": "Intermediário",
     "specialPowers": [
-      "entangled-pair"
+      "entangled-pair",
+      "lethal-neutrino"
     ],
     "lastBlockChallenge": false,
     "movingStones": {
@@ -1554,7 +1617,7 @@
     "name": "Duas trajetórias",
     "description": "Intermediário · Dois prismas abrem trajetórias diferentes para o par.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".NG.GG.GG.GG",
       "GGPGG....PMM",
       "..A.B.C.D.MM",
       ".........MMM",
@@ -1564,7 +1627,8 @@
     "campaignLevel": 6,
     "difficulty": "Intermediário",
     "specialPowers": [
-      "entangled-pair"
+      "entangled-pair",
+      "lethal-neutrino"
     ],
     "lastBlockChallenge": false,
     "movingStones": {
@@ -1592,14 +1656,15 @@
       ],
       "splitCount": 5,
       "movesWithStones": true
-    }
+    },
+    "scientificCaption": "Orbital molecular"
   },
   {
     "id": "phase-63",
     "name": "Halos entrelaçados",
     "description": "Intermediário · Observe os halos e deixe o par reencontrar-se.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".NG.GG.GG.GG",
       "GG.GP.G...MM",
       "..A..B..F.MM",
       ".........MMM",
@@ -1609,7 +1674,8 @@
     "campaignLevel": 6,
     "difficulty": "Intermediário",
     "specialPowers": [
-      "entangled-pair"
+      "entangled-pair",
+      "lethal-neutrino"
     ],
     "lastBlockChallenge": false,
     "movingStones": {
@@ -1637,14 +1703,15 @@
       ],
       "splitCount": 5,
       "movesWithStones": true
-    }
+    },
+    "scientificCaption": "Par entrelaçado"
   },
   {
     "id": "phase-64",
     "name": "Recombinação I",
     "description": "Intermediário · A recombinação restaura a força total da partícula.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".NG.GG.GG.GG",
       "GG.PG.G...MM",
       "..A.B.C.F.MM",
       ".........MMM",
@@ -1654,7 +1721,8 @@
     "campaignLevel": 6,
     "difficulty": "Intermediário",
     "specialPowers": [
-      "entangled-pair"
+      "entangled-pair",
+      "lethal-neutrino"
     ],
     "lastBlockChallenge": false,
     "movingStones": {
@@ -1682,14 +1750,15 @@
       ],
       "splitCount": 5,
       "movesWithStones": true
-    }
+    },
+    "scientificCaption": "Interferência construtiva"
   },
   {
     "id": "phase-65",
     "name": "Recombinação II",
     "description": "Intermediário · Atravesse o campo e procure a interferência construtiva.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".NG.GG.GG.GG",
       "GGPGG....PMM",
       "A..B..C..DMM",
       ".........MMM",
@@ -1699,7 +1768,8 @@
     "campaignLevel": 6,
     "difficulty": "Intermediário",
     "specialPowers": [
-      "entangled-pair"
+      "entangled-pair",
+      "lethal-neutrino"
     ],
     "lastBlockChallenge": false,
     "movingStones": {
@@ -1727,14 +1797,48 @@
       ],
       "splitCount": 5,
       "movesWithStones": true
-    }
+    },
+    "scientificCaption": "Metano — CH₄",
+    "wordLabels": {
+      "0,2": "M",
+      "0,4": "E",
+      "0,5": "T",
+      "0,7": "A",
+      "0,8": "N",
+      "0,10": "O"
+    },
+    "atomLabels": {
+      "2,0": "H",
+      "2,3": "H",
+      "2,6": "C",
+      "2,9": "H",
+      "4,3": "H"
+    },
+    "moleculeBonds": [
+      [
+        "2,6",
+        "2,0"
+      ],
+      [
+        "2,6",
+        "2,3"
+      ],
+      [
+        "2,6",
+        "2,9"
+      ],
+      [
+        "2,6",
+        "4,3"
+      ]
+    ]
   },
   {
     "id": "phase-66",
     "name": "Prismas cruzados",
     "description": "Intermediário · Combine prismas em rotas sucessivas.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".NG.GG.GG.GG",
       "GGPGG....PMM",
       "..A.B.C.F.MM",
       "....P....MMM",
@@ -1744,7 +1848,8 @@
     "campaignLevel": 6,
     "difficulty": "Intermediário",
     "specialPowers": [
-      "entangled-pair"
+      "entangled-pair",
+      "lethal-neutrino"
     ],
     "lastBlockChallenge": false,
     "movingStones": {
@@ -1772,14 +1877,35 @@
       ],
       "splitCount": 5,
       "movesWithStones": true
-    }
+    },
+    "scientificCaption": "Dióxido de carbono — CO₂",
+    "wordLabels": {
+      "0,2": "C",
+      "0,4": "O",
+      "0,5": "₂"
+    },
+    "atomLabels": {
+      "2,2": "O",
+      "2,4": "C",
+      "2,6": "O"
+    },
+    "moleculeBonds": [
+      [
+        "2,2",
+        "2,4"
+      ],
+      [
+        "2,4",
+        "2,6"
+      ]
+    ]
   },
   {
     "id": "phase-67",
     "name": "Detector dividido",
     "description": "Intermediário · Reúna o par após alcançar regiões distintas.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".NG.GG.GG.GG",
       "GG.PG.G.P.MM",
       "..A..B..F.MM",
       ".........MMM",
@@ -1789,7 +1915,8 @@
     "campaignLevel": 6,
     "difficulty": "Intermediário",
     "specialPowers": [
-      "entangled-pair"
+      "entangled-pair",
+      "lethal-neutrino"
     ],
     "lastBlockChallenge": false,
     "movingStones": {
@@ -1817,14 +1944,15 @@
       ],
       "splitCount": 5,
       "movesWithStones": true
-    }
+    },
+    "scientificCaption": "Rede cristalina"
   },
   {
     "id": "phase-68",
     "name": "Entrelaçamento sob pressão",
     "description": "Intermediário · Desvie de pedras e obstáculos sem perder o par.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".NG.GG.GG.GG",
       "GGPGG#...PMM",
       "..A.B.C.D.MM",
       "...T..T..MMM",
@@ -1834,7 +1962,8 @@
     "campaignLevel": 6,
     "difficulty": "Intermediário",
     "specialPowers": [
-      "entangled-pair"
+      "entangled-pair",
+      "lethal-neutrino"
     ],
     "lastBlockChallenge": false,
     "movingStones": {
@@ -1862,14 +1991,15 @@
       ],
       "splitCount": 5,
       "movesWithStones": true
-    }
+    },
+    "scientificCaption": "Padrão de ondas"
   },
   {
     "id": "phase-69",
     "name": "Rede de prismas",
     "description": "Intermediário · Encadeie divisões em prismas diferentes e recombine.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".NG.GG.GG.GG",
       "PG.GP.GGPGMM",
       "A.B.C.D.EMFM",
       ".........MMM",
@@ -1879,7 +2009,8 @@
     "campaignLevel": 6,
     "difficulty": "Intermediário",
     "specialPowers": [
-      "entangled-pair"
+      "entangled-pair",
+      "lethal-neutrino"
     ],
     "lastBlockChallenge": false,
     "movingStones": {
@@ -1907,14 +2038,15 @@
       ],
       "splitCount": 5,
       "movesWithStones": true
-    }
+    },
+    "scientificCaption": "Rede de prismas"
   },
   {
     "id": "phase-70",
     "name": "Interferência construtiva",
     "description": "Intermediário · Conclua a campanha dominando divisão e recombinação.",
     "layout": [
-      ".GG.GG.GG.GG",
+      ".NG.GG.GG.GG",
       "GGPGG.G..PMM",
       "A.B.C.D.EMFM",
       "....P....MMM",
@@ -1924,7 +2056,8 @@
     "campaignLevel": 6,
     "difficulty": "Intermediário",
     "specialPowers": [
-      "entangled-pair"
+      "entangled-pair",
+      "lethal-neutrino"
     ],
     "lastBlockChallenge": false,
     "movingStones": {
@@ -1952,6 +2085,7 @@
       ],
       "splitCount": 5,
       "movesWithStones": true
-    }
+    },
+    "scientificCaption": "Interferência construtiva"
   }
 ]

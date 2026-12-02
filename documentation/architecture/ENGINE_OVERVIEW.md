@@ -16,7 +16,9 @@
 - Efeitos quânticos temporizados e cascata de neutrinos limitada por geração, projéteis e duração.
 - Pedras móveis por grupo sincronizado; novas pedras surgem no topo em intervalo configurado, até o limite da fase.
 - Portões de difração declaram segmentos, aberturas, linha atual e se acompanham o passo das pedras.
-- Mensagens didáticas e efeitos de letra são eventos do motor, ativos apenas no tutorial dedicado.
+- Mensagens didáticas são eventos deduplicados por chave e por tentativa no tutorial; letras da cafeína e de moléculas também geram efeitos flutuantes.
+- Prismas usam contato círculo-triângulo alinhado à arte. Um contato gera duas metades vinculadas; o contato fica bloqueado até a partícula sair da área física do prisma.
+- Um histórico por partícula detecta pares de superfícies repetidos e aplica uma pequena correção angular determinística após ciclos persistentes.
 - Atualizações de snapshot do HUD limitadas; a cascata suspende a física convencional e temporizadores competitivos.
 
 ## Busca espacial e escala
@@ -29,11 +31,11 @@ As fases são grades declarativas. Para cada partícula, o motor consulta as cé
 
 ## Campanha e poderes
 
-`levels.json` declara 70 fases em sete níveis; `tutorial.json` mantém a aula da cafeína fora da campanha. Resistência inicial também é a pontuação creditada na destruição. `F` emite quatro fótons que param na primeira colisão; `N` mira alvos próximos distintos em uma cascata com probabilidades por geração. O neutrino atravessa barreiras e pode destruí-las. Essas entidades não entram na lista de elétrons ativos. A persistência usa a mesma chave, adiciona apenas `tutorialSeen` e mantém IDs, mapas históricos, recordes e desbloqueios.
+`levels.json` declara 70 fases em sete níveis; `tutorial.json` mantém a aula da cafeína fora da campanha. Resistência inicial também é a pontuação creditada na destruição. `F` emite quatro fótons que param na primeira colisão; `N` mira alvos próximos distintos em uma cascata com probabilidades por geração. O neutrino atravessa barreiras e pode destruí-las. Essas entidades não entram na lista de elétrons ativos. A persistência mantém a mesma chave, recordes e desbloqueios; `tutorialVersion` migra saves antigos sem os marcar como conclusão do tutorial atualizado.
 
 ## Responsividade
 
-O motor redimensiona coordenadas do mundo, plataforma, raio e grade conforme a área real do canvas. O canvas usa a área disponível, aplica resolução de tela limitada a 2× em alta qualidade e 1,25× em baixa qualidade, sem esticar uma captura fixa.
+O motor redimensiona coordenadas do mundo, plataforma, raio e grade conforme a área real do canvas. A plataforma fica a 80% da altura útil e a linha crítica e a captura de poderes usam sua posição. O canvas usa a área disponível, aplica resolução de tela limitada a 2× em alta qualidade e 1,25× em baixa qualidade, sem esticar uma captura fixa.
 
 ## Música e efeitos
 

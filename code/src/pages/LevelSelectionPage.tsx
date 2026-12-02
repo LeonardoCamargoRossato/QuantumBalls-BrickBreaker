@@ -23,8 +23,8 @@ export function LevelSelectionPage({ levels, progress, onSelect, onTutorial, onB
         {campaignLevel < 6 && <button type="button" aria-label="Próximo nível" onClick={() => setCampaignLevel(campaignLevel + 1)}>→</button>}
       </div>
       <p className="subpage-intro">Conclua uma fase para liberar a próxima. As fases bloqueadas mostram a progressão da campanha. Estrelas e recordes ficam salvos neste dispositivo.</p>
+      {campaignLevel === 0 && <button className="tutorial-level-button" type="button" onClick={onTutorial}>TUTORIAL</button>}
       <div className="level-grid">
-        {campaignLevel === 0 && <button className="level-card tutorial-level-card" type="button" onClick={onTutorial} aria-label="Jogar tutorial Café"><span className="level-number">✦</span><strong>Tutorial — Café</strong><small>Aprenda os controles com a molécula da cafeína.</small><span className="level-best">C₈H₁₀N₄O₂ · opcional</span></button>}
         {pageLevels.map((level, index) => {
           const globalIndex = levelStart + index;
           const unlocked = globalIndex <= progress.unlockedPhase;

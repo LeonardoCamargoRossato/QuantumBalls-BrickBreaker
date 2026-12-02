@@ -24,7 +24,7 @@ export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSe
             <button className="button button-primary button-large" type="button" onClick={onPlay}>Jogar agora <span aria-hidden="true">↗</span></button>
             <button className="button button-secondary button-large" type="button" onClick={onContinue}>Continuar · fase {String(progress.lastPhase + 1).padStart(2, '0')}</button>
           </div>
-          <div className="hero-facts"><span>70 fases · iniciante e intermediário</span><span>Até 512 partículas</span><span>Sem cadastro</span></div>
+          <div className="hero-facts"><span>70 fases · iniciante e intermediário</span><span>Trilha e efeitos sonoros</span><span>Sem cadastro</span></div>
         </div>
         <div className="hero-visual" aria-label="Ilustração de uma cascata de partículas sobre blocos coloridos">
           <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />

@@ -4,15 +4,12 @@ test('home offers a playable game and the canvas can be paused and resumed', asy
   await page.goto('./');
   await expect(page.getByRole('heading', { name: /Quebre blocos/i })).toBeVisible();
   await page.getByRole('button', { name: 'Jogar agora' }).click();
-  await expect(page.getByRole('heading', { name: 'Uma molécula em jogo' })).toBeVisible();
-  await page.getByRole('button', { name: 'Começar tutorial' }).click();
+  await expect(page.getByTestId('game-canvas')).toBeVisible();
   const canvas = page.getByTestId('game-canvas');
   await expect(canvas).toBeVisible();
   const bounds = await canvas.boundingBox();
   expect(bounds?.width).toBeGreaterThan(280);
   expect(bounds?.height).toBeGreaterThan(300);
-  const tutorialContinue = page.getByRole('button', { name: 'Continuar' });
-  if (await tutorialContinue.isVisible().catch(() => false)) await tutorialContinue.click();
   await page.getByRole('button', { name: 'Pausar' }).click();
   await expect(page.getByRole('heading', { name: 'Respire e continue' })).toBeVisible();
   await page.getByRole('button', { name: 'Continuar' }).click();
@@ -22,7 +19,7 @@ test('home offers a playable game and the canvas can be paused and resumed', asy
 test('tutorial can be skipped once and normal play opens the campaign afterward', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Jogar agora' }).click();
-  await expect(page.getByRole('heading', { name: 'Uma molécula em jogo' })).toBeVisible();
+  await expect(page.getByTestId('game-canvas')).toBeVisible();
   await page.getByRole('button', { name: 'Pular tutorial' }).click();
   await expect(page.getByText('01')).toBeVisible();
   await page.getByRole('button', { name: 'Voltar ao menu' }).click();
@@ -34,11 +31,31 @@ test('phase selection shows ten levels and only unlocked phases can start', asyn
   await page.goto('./');
   await page.getByRole('button', { name: 'Fases', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Selecione uma fase' })).toBeVisible();
-  await expect(page.locator('.level-card')).toHaveCount(11);
-  await expect(page.getByRole('button', { name: 'Jogar tutorial Café' })).toBeVisible();
+  await expect(page.locator('.level-card')).toHaveCount(10);
+  await expect(page.getByRole('button', { name: 'TUTORIAL' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Fase 2 bloqueada/i })).toBeDisabled();
   await page.getByRole('button', { name: /Jogar fase 1/i }).click();
   await expect(page.getByTestId('game-canvas')).toBeVisible();
+});
+
+test('phase 31 defeat shows retry and initializes repeated attempts with one life', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('quantum-balls-progress-v1', JSON.stringify({ unlockedPhase: 30, lastPhase: 30 })));
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Fases', exact: true }).click();
+  for (let level = 0; level < 3; level += 1) await page.getByRole('button', { name: 'Próximo nível' }).click();
+  await expect(page.getByRole('button', { name: 'TUTORIAL' })).toHaveCount(0);
+  await page.getByRole('button', { name: /Jogar fase 31/i }).click();
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    await page.getByRole('button', { name: 'Forçar derrota de teste' }).click();
+    await expect(page.getByRole('heading', { name: 'PERDEU!' })).toBeVisible();
+    await expect(page.getByText('Você perdeu sua última partícula.')).toBeVisible();
+    await expect(page.getByRole('button', { name: /Tentar de novo/i })).toBeVisible();
+    if (attempt === 0) await page.screenshot({ path: 'artifacts/v42-phase31-defeat.png' });
+    await page.getByRole('button', { name: /Tentar de novo/i }).click();
+    await expect(page.getByRole('heading', { name: 'PERDEU!' })).toBeHidden();
+    await expect(page.getByTestId('game-canvas')).toBeVisible();
+    await expect(page.getByLabel('1 vidas')).toBeVisible();
+  }
 });
 
 test('settings persist locally and the app uses only the complete Portuguese locale', async ({ page }) => {

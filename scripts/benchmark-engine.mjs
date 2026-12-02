@@ -10,7 +10,7 @@ engine.status = 'playing';
 for (let i = 0; i < engine.particles.length; i += 1) {
   const particle = engine.particles[i];
   particle.x = 25 + (i % 40) * 28;
-  particle.y = engine.height - 125;
+  particle.y = engine.paddle.y - 40;
   particle.vx = i % 2 === 0 ? 90 : -90;
   particle.vy = 0;
 }
