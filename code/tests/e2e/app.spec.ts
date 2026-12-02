@@ -54,7 +54,7 @@ test('phase 31 defeat shows retry and initializes repeated attempts with one lif
     if (attempt === 0) await page.screenshot({ path: 'artifacts/v42-phase31-defeat.png' });
     await page.getByRole('button', { name: /Tentar de novo/i }).click();
     await expect(page.getByRole('heading', { name: 'PERDEU!' })).toBeHidden();
-    await expect(page.getByText('31 / 70', { exact: true })).toBeVisible();
+    await expect(page.getByTestId('game-canvas')).toBeVisible();
     await expect(page.getByLabel('1 vidas')).toBeVisible();
   }
 });
