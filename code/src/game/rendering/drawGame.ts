@@ -57,6 +57,13 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
       ctx.fillStyle = '#ffffff';
       roundedRect(ctx, x + 3, y + 2, block.width - 6, Math.max(2, block.height * 0.18), 2);
       ctx.fill();
+      if (block.special) {
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = block.special === 'radiation' ? '#fff4be' : '#d8fbff';
+        ctx.font = `800 ${Math.max(12, Math.min(18, block.height * 0.62))}px system-ui`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(block.special === 'radiation' ? 'γ' : 'ν', block.x, block.y + 1);
+      }
     }
     ctx.restore();
   }
@@ -86,14 +93,18 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
 
   ctx.save();
   for (const particle of engine.particles) {
-    ctx.fillStyle = '#f6fbff';
+    ctx.fillStyle = '#9ce8ff';
     ctx.beginPath();
     ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(108, 221, 255, 0.8)';
-    ctx.lineWidth = Math.max(0.7, particle.radius * 0.16);
+    ctx.strokeStyle = 'rgba(59, 174, 255, 0.95)';
+    ctx.lineWidth = Math.max(1.2, particle.radius * 0.3);
     ctx.stroke();
+    ctx.beginPath(); ctx.arc(particle.x, particle.y, particle.radius + 3, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(64, 175, 255, 0.2)'; ctx.lineWidth = 2; ctx.stroke();
   }
+  for (const photon of engine.photons) drawSpecialParticle(ctx, photon.x, photon.y, photon.radius, '#ffd54f');
+  for (const neutrino of engine.neutrinos) drawSpecialParticle(ctx, neutrino.x, neutrino.y, 8, '#61efff');
   ctx.restore();
 
   for (const effect of engine.effects) {
@@ -102,16 +113,16 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     const rise = reducedMotion ? 0 : progress * 36;
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.strokeStyle = '#55e9ff';
+    ctx.strokeStyle = effect.kind?.startsWith('neutrino') ? '#66efff' : effect.kind === 'radiation' ? '#ffd65d' : '#55e9ff';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(effect.x, effect.y, 10 + progress * 35, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.fillStyle = '#c9fbff';
+    ctx.fillStyle = effect.kind === 'radiation' ? '#fff0ab' : '#c9fbff';
     ctx.font = `700 ${Math.max(12, Math.min(16, width * 0.04))}px system-ui`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
-    ctx.fillText('Tunelamento quântico!', effect.x, effect.y - 18 - rise);
+    ctx.fillText(effect.label ?? 'Tunelamento quântico!', effect.x, effect.y - 18 - rise);
     ctx.restore();
   }
 
@@ -124,6 +135,13 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     ctx.fillText('Toque ou pressione Espaço para lançar', width / 2, engine.paddle.y - 48);
     ctx.restore();
   }
+}
+
+function drawSpecialParticle(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string): void {
+  ctx.save(); ctx.shadowColor = color; ctx.shadowBlur = radius * 2.5; ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(x, y, radius + 3, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
 }
 
 function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number): void {
