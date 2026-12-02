@@ -4,6 +4,7 @@
 /** @typedef {{ random?: () => number, onEvent?: (event: EngineEvent) => void, onSnapshot?: (snapshot: EngineSnapshot) => void, onEnd?: (result: EngineResult) => void, maxParticles?: number, reducedMotion?: boolean }} EngineOptions */
 
 import { circleRectContact, circleTriangleContact, frameSeconds, paddleBounceVelocity, resolveBarrierImpact } from '../physics/frame.js';
+import { resistanceForSymbol } from '../levels/balance.js';
 
 export const MAX_PARTICLES = 512;
 export const MAX_LIVES = 3;
@@ -15,7 +16,6 @@ const POWERUPS = [
   { id: 'extra-life', label: '♥', color: '#ff6e9e' },
   { id: 'wide', label: '↔', color: '#78e28b' },
 ];
-const RESISTANCE_SYMBOLS = { A: 5, B: 10, C: 20, D: 50, E: 100, G: 1, H: 5, I: 10, J: 20, K: 50 };
 const CAFE_LETTERS = { c: 'C', a: 'A', f: 'F', e: 'É' };
 export const NEUTRINO_CASCADE_LIMITS = Object.freeze({ maxGeneration: 8, maxProjectiles: 64, branchesPerSuccess: 3, maxSeconds: 6, recoverySeconds: 3, recoveryStartSpeed: 0.25 });
 export const LEVEL_SPEEDS = Object.freeze([0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3]);
@@ -131,7 +131,7 @@ export class QuantumBreakoutEngine {
         const barrier = symbol === 'T' || symbol === '#' || symbol === 'M';
         const cafeLetter = CAFE_LETTERS[symbol] ?? null;
         const special = symbol === 'F' ? 'radiation' : symbol === 'N' ? 'neutrino' : prism ? 'prism' : cafeLetter ? 'cafe-letter' : null;
-        const resistance = Math.max(1, RESISTANCE_SYMBOLS[symbol] ?? (Number(symbol) || 1));
+        const resistance = resistanceForSymbol(symbol);
         const hp = barrier || prism ? Infinity : resistance;
         const scoreValue = barrier || prism ? 0 : resistance;
         const atomLabel = level.atomLabels?.[`${rowIndex},${column}`] ?? null;

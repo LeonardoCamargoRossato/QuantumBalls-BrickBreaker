@@ -28,13 +28,8 @@ export default function App() {
 
   const startGame = (index: number, resume = false, score = 0, lives = 1) => {
     const root = document.documentElement;
-    if (!document.fullscreenElement) {
-      if (root.requestFullscreen) void root.requestFullscreen().catch(() => {
-        root.classList.add('game-expanded');
-        window.dispatchEvent(new Event('game-expanded'));
-      });
-      else root.classList.add('game-expanded');
-    }
+    root.classList.add('game-expanded');
+    window.dispatchEvent(new Event('game-expanded'));
     const selected = Math.max(0, Math.min(levels.length - 1, index));
     setPhase(selected);
     setTutorialActive(false);
@@ -47,10 +42,8 @@ export default function App() {
   };
 
   const startTutorial = () => {
-    if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.().catch(() => {
-      document.documentElement.classList.add('game-expanded');
-      window.dispatchEvent(new Event('game-expanded'));
-    });
+    document.documentElement.classList.add('game-expanded');
+    window.dispatchEvent(new Event('game-expanded'));
     setTutorialActive(true);
     setAttemptId((attempt) => attempt + 1);
     setPhase(0); setStartingScore(0); setStartingLives(1); setOutcome(null); setView('game');
@@ -73,12 +66,12 @@ export default function App() {
 
   const changeSettings = (settings: PlayerProgress['settings']) => persist({ ...progress, settings });
   const toggleFullscreen = () => {
-    if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.();
-    else void document.exitFullscreen?.();
+    document.documentElement.classList.toggle('game-expanded');
+    window.dispatchEvent(new Event('game-expanded'));
   };
   const backHome = () => {
     setOutcome(null); setTutorialActive(false); setView('home'); document.documentElement.classList.remove('game-expanded');
-    if (document.fullscreenElement) void document.exitFullscreen?.();
+    window.dispatchEvent(new Event('game-expanded'));
   };
   const nextPhase = () => {
     if (!outcome || outcome.outcome !== 'cleared' || outcome.levelIndex >= levels.length - 1) return;

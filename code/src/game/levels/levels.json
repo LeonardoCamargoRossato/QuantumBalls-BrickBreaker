@@ -577,7 +577,8 @@
       "..T......T..",
       "...E.K.F....",
       "....N.......",
-      "............"
+      "..G.GGG.G..",
+      "G..G..G...."
     ],
     "globalNumber": 31,
     "campaignLevel": 3,
@@ -597,7 +598,8 @@
       "...C.D.E....",
       "..T..N...T..",
       "...K.G.H....",
-      "............"
+      "G..G..G..G.",
+      ".G..G..G..G."
     ],
     "globalNumber": 32,
     "campaignLevel": 3,
@@ -617,7 +619,7 @@
       "..T..TT..T...",
       "...K.N.G....",
       "..H.I.J.F....",
-      "............"
+      ".G..G..G..G."
     ],
     "globalNumber": 33,
     "campaignLevel": 3,
@@ -637,7 +639,9 @@
       "..TT...TT....",
       "...D.E.K....",
       "..G...N...F..",
-      "............"
+      "..GG..GG..GG",
+      "G.G..G.G..G.",
+      "...G........"
     ],
     "globalNumber": 34,
     "campaignLevel": 3,
@@ -657,7 +661,8 @@
       ".#T.T..T.T...",
       "...E.K.G....",
       "..H.I.N.J....",
-      "............"
+      "G.G..G.G..G.",
+      "...GGGGG...."
     ],
     "globalNumber": 35,
     "campaignLevel": 3,
@@ -677,7 +682,9 @@
       "..T.T..T.T...",
       "N..D.E.K....",
       "..G.H.I.F....",
-      "............"
+      "...GGGGG....",
+      "G..GG..GG..G",
+      ".G.........."
     ],
     "globalNumber": 36,
     "campaignLevel": 3,
@@ -697,7 +704,9 @@
       ".#C.D..E.K...",
       "...T.N..T....",
       "..G.H..I.F...",
-      "............"
+      "G..GG..GG..G",
+      ".GG....GG..G",
+      "..G.GG....."
     ],
     "globalNumber": 37,
     "campaignLevel": 3,
@@ -717,7 +726,10 @@
       ".#TT.TT.TT...",
       "...E.K.G....",
       "..H.N.I.J....",
-      "............"
+      ".GG....GG..G",
+      "..G.GGG.G..",
+      "G..G..G..G.",
+      ".G..G......."
     ],
     "globalNumber": 38,
     "campaignLevel": 3,
@@ -737,7 +749,11 @@
       ".#T....T.....",
       "...E.K.G....",
       "..H.I.J.F....",
-      "..N........."
+      "..N.........",
+      "..G.GGG.G..",
+      "G..G..G..G.",
+      ".G..G..G..G.",
+      "..GG..G....."
     ],
     "globalNumber": 39,
     "campaignLevel": 3,
@@ -757,7 +773,8 @@
       ".#.T....T....",
       "..E.K#N.G....",
       "..H.I.J.F....",
-      "............"
+      "G..G..G..G.",
+      ".G..G..G..G."
     ],
     "globalNumber": 40,
     "campaignLevel": 3,
@@ -772,12 +789,14 @@
     "name": "Primeira descida",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "............",
+      ".G..G..G..G.",
       "..M.........",
       "....A.B.....",
       "....C.D.....",
       "....F.N.....",
-      "............"
+      "..GG..GG..GG",
+      "G.G..G.G..G.",
+      "...GGG......"
     ],
     "globalNumber": 41,
     "campaignLevel": 4,
@@ -795,12 +814,14 @@
     "name": "Barreiras em marcha",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "............",
+      "..GG..GG..GG",
       "..M......M..",
       "...A.B.C....",
       "...D.E.K....",
       "....G.N.....",
-      "............"
+      "G.G..G.G..G.",
+      "...GGGGG....",
+      "G..G........"
     ],
     "globalNumber": 42,
     "campaignLevel": 4,
@@ -818,12 +839,14 @@
     "name": "Tempo de reação",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "............",
+      "G.G..G.G..G.",
       "..M......M..",
       "N...A.B.....",
       "...C.D.E....",
       "....K.F....M",
-      "............"
+      "...GGGGG....",
+      "G..GG..GG..G",
+      ".GG....GG..."
     ],
     "globalNumber": 43,
     "campaignLevel": 4,
@@ -841,12 +864,15 @@
     "name": "Pedras convergentes",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "............",
+      "...GGGGG....",
       "..M..M..M...",
       "....A.B.....",
       "....C.D.....",
       "....F.N....M",
-      "............"
+      "G..GG..GG..G",
+      ".GG....GG..G",
+      "..G.GGG.G..",
+      "G..G..G...."
     ],
     "globalNumber": 44,
     "campaignLevel": 4,
@@ -864,12 +890,15 @@
     "name": "Pressão crescente",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "............",
+      "G..GG..GG..G",
       "..M......M..",
       "N..A.B.C...M",
       "....D.E....M",
       "...K.G.H...M",
-      "............"
+      ".GG....GG..G",
+      "..G.GGG.G..",
+      "G..G..G..G.",
+      ".G..G..G...."
     ],
     "globalNumber": 45,
     "campaignLevel": 4,
@@ -887,12 +916,16 @@
     "name": "Queda sincronizada",
     "description": "Intermediário · Pedras que avançam em direção à plataforma.",
     "layout": [
-      "............",
+      ".GG....GG..G",
       "..M......M.M",
       "....A.B....M",
       "...C.D.E...M",
       "....F.N....M",
-      "............"
+      "..G.GGG.G..",
+      "G..G..G..G.",
+      ".G..G..G..G.",
+      "..GG..GG..GG",
+      "G.G..G......"
     ],
     "globalNumber": 46,
     "campaignLevel": 4,
@@ -915,7 +948,12 @@
       "N..A.B.C...M",
       "...D.E.K...M",
       "....G.F....M",
-      "............"
+      "..G.GGG.G..",
+      "G..G..G..G.",
+      ".G..G..G..G.",
+      "..GG..GG..GG",
+      "G.G..G.G..G.",
+      "...GGG......"
     ],
     "globalNumber": 47,
     "campaignLevel": 4,
@@ -938,7 +976,13 @@
       "....A.B....M",
       "....C.D....M",
       "...E.N.K..MM",
-      "............"
+      "G..G..G..G.",
+      ".G..G..G..G.",
+      "..GG..GG..GG",
+      "G.G..G.G..G.",
+      "...GGGGG....",
+      "G..GG..GG..G",
+      ".G.........."
     ],
     "globalNumber": 48,
     "campaignLevel": 4,
@@ -961,7 +1005,13 @@
       "N...A.B....M",
       "...C.D.E...M",
       "....K.F...MM",
-      "............"
+      ".G..G..G..G.",
+      "..GG..GG..GG",
+      "G.G..G.G..G.",
+      "...GGGGG....",
+      "G..GG..GG..G",
+      ".GG....GG..G",
+      "..G........"
     ],
     "globalNumber": 49,
     "campaignLevel": 4,
@@ -984,7 +1034,11 @@
       "...A.B.C..MM",
       "....D.E...MM",
       "....F.N...MM",
-      "............"
+      "..GG..GG..GG",
+      "G.G..G.G..G.",
+      "...GGGGG....",
+      "G..GG..GG..G",
+      ".GG....G...."
     ],
     "globalNumber": 50,
     "campaignLevel": 4,
@@ -1090,7 +1144,7 @@
       "G.GTT..TT.MMM",
       "...E.K.G.MMM",
       ".....N...MMM",
-      "............"
+      "...GG......."
     ],
     "globalNumber": 52,
     "campaignLevel": 5,
@@ -1170,7 +1224,7 @@
       "..T..T..T.MMM",
       "...D.E.K.MMM",
       ".....F.N.MMM",
-      "............"
+      "G..GG..G...."
     ],
     "globalNumber": 53,
     "campaignLevel": 5,
@@ -1217,7 +1271,8 @@
       "G.TT.G..TTMMM",
       "...E.K.F.MMM",
       ".....N...MMM",
-      "............"
+      ".GG....GG..G",
+      "..G........"
     ],
     "globalNumber": 54,
     "campaignLevel": 5,
@@ -1263,7 +1318,8 @@
       "G.GT.T.T..MMM",
       "...E.K.G.MMM",
       "....N....MMM",
-      "............"
+      "..G.GGG.G..",
+      "G..G..G...."
     ],
     "globalNumber": 55,
     "campaignLevel": 5,
@@ -1309,7 +1365,9 @@
       "G.TG.....TMM",
       "...E.K.G.MMM",
       ".....F.N.MMM",
-      "............"
+      "G..G..G..G.",
+      ".G..G..G..G.",
+      "..GG........"
     ],
     "globalNumber": 56,
     "campaignLevel": 5,
@@ -1375,7 +1433,9 @@
       "G.TT.TT.TTMGM",
       "...E.K.F.MMM",
       ".....N...MMM",
-      "............"
+      ".G..G..G..G.",
+      "..GG..GG..GG",
+      "G.G........."
     ],
     "globalNumber": 57,
     "campaignLevel": 5,
@@ -1422,7 +1482,9 @@
       "G.GT....T.MMM",
       "....E.K...MMM",
       "....G.N...MMM",
-      "............"
+      "..GG..GG..GG",
+      "G.G..G.G..G.",
+      "...GGG......"
     ],
     "globalNumber": 58,
     "campaignLevel": 5,
@@ -1469,7 +1531,9 @@
       "G.TG.T..T.MMM",
       "...E.K.F.MMM",
       ".....N...MMM",
-      "............"
+      "G.G..G.G..G.",
+      "...GGGGG....",
+      "G..GG..GG..G"
     ],
     "globalNumber": 59,
     "campaignLevel": 5,
@@ -1516,7 +1580,7 @@
       "G.TT.GG.TTMGG",
       ".G.E.K.F.MMM",
       "....N...MMMM",
-      "............"
+      "...GGGG....."
     ],
     "globalNumber": 60,
     "campaignLevel": 5,
@@ -1559,7 +1623,8 @@
       "GGGPGGGG..MM",
       "..A.B.F...MM",
       ".........MMM",
-      "....D.E..MMM"
+      "....D.E..MMM",
+      "G..GG..G...."
     ],
     "globalNumber": 61,
     "campaignLevel": 6,
@@ -1621,7 +1686,9 @@
       "GGPGG....PMM",
       "..A.B.C.D.MM",
       ".........MMM",
-      "....E.G..MMM"
+      "....E.G..MMM",
+      ".GG....GG..G",
+      "..G.GG....."
     ],
     "globalNumber": 62,
     "campaignLevel": 6,
@@ -1668,7 +1735,10 @@
       "GG.GP.G...MM",
       "..A..B..F.MM",
       ".........MMM",
-      "..D..E..GMMM"
+      "..D..E..GMMM",
+      "..G.GGG.G..",
+      "G..G..G..G.",
+      ".G.........."
     ],
     "globalNumber": 63,
     "campaignLevel": 6,
@@ -1715,7 +1785,10 @@
       "GG.PG.G...MM",
       "..A.B.C.F.MM",
       ".........MMM",
-      "....E.G..MMM"
+      "....E.G..MMM",
+      "G..G..G..G.",
+      ".G..G..G..G.",
+      "..GG..GG...."
     ],
     "globalNumber": 64,
     "campaignLevel": 6,
@@ -1762,7 +1835,10 @@
       "GGPGG....PMM",
       "A..B..C..DMM",
       ".........MMM",
-      "...E....GMMM"
+      "...E....GMMM",
+      ".G..G..G..G.",
+      "..GG..GG..GG",
+      "G.G..G.G...."
     ],
     "globalNumber": 65,
     "campaignLevel": 6,
@@ -1842,7 +1918,10 @@
       "GGPGG....PMM",
       "..A.B.C.F.MM",
       "....P....MMM",
-      "....E.G..MMM"
+      "....E.G..MMM",
+      "..GG..GG..GG",
+      "G.G..G.G..G.",
+      "...GGGGG...."
     ],
     "globalNumber": 66,
     "campaignLevel": 6,
@@ -1909,7 +1988,11 @@
       "GG.PG.G.P.MM",
       "..A..B..F.MM",
       ".........MMM",
-      "..D..E..GMMM"
+      "..D..E..GMMM",
+      "G.G..G.G..G.",
+      "...GGGGG....",
+      "G..GG..GG..G",
+      ".GG........."
     ],
     "globalNumber": 67,
     "campaignLevel": 6,
@@ -1956,7 +2039,11 @@
       "GGPGG#...PMM",
       "..A.B.C.D.MM",
       "...T..T..MMM",
-      "....E.G..MMM"
+      "....E.G..MMM",
+      "...GGGGG....",
+      "G..GG..GG..G",
+      ".GG....GG..G",
+      "..G.GGG...."
     ],
     "globalNumber": 68,
     "campaignLevel": 6,
@@ -2003,7 +2090,11 @@
       "PG.GP.GGPGMM",
       "A.B.C.D.EMFM",
       ".........MMM",
-      "..H..I..JMMM"
+      "..H..I..JMMM",
+      "G..GG..GG..G",
+      ".GG....GG..G",
+      "..G.GGG.G..",
+      "G..G......."
     ],
     "globalNumber": 69,
     "campaignLevel": 6,
@@ -2050,7 +2141,9 @@
       "GGPGG.G..PMM",
       "A.B.C.D.EMFM",
       "....P....MMM",
-      "..H..I..JMMM"
+      "..H..I..JMMM",
+      ".GG....GG..G",
+      "..G.GGG.G.."
     ],
     "globalNumber": 70,
     "campaignLevel": 6,
