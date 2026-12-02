@@ -24,7 +24,7 @@ export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSe
             <button className="button button-primary button-large" type="button" onClick={onPlay}>Jogar agora <span aria-hidden="true">↗</span></button>
             <button className="button button-secondary button-large" type="button" onClick={onContinue}>Continuar · fase {String(progress.lastPhase + 1).padStart(2, '0')}</button>
           </div>
-          <div className="hero-facts"><span>30 fases iniciantes</span><span>Até 512 partículas</span><span>Sem cadastro</span></div>
+          <div className="hero-facts"><span>60 fases · iniciante e intermediário</span><span>Até 512 partículas</span><span>Sem cadastro</span></div>
         </div>
         <div className="hero-visual" aria-label="Ilustração de uma cascata de partículas sobre blocos coloridos">
           <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
@@ -42,8 +42,8 @@ export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSe
         </div>
         <div className="progress-panel">
           <div className="panel-heading"><div><p className="eyebrow">SEU PROGRESSO</p><h2>Uma fase de cada vez</h2></div><button className="text-button" type="button" onClick={onLevels}>Ver fases <span aria-hidden="true">→</span></button></div>
-          <div className="progress-stats"><div><strong>{String(progress.unlockedPhase + 1).padStart(2, '0')}<small> / 30</small></strong><span>fase liberada</span></div><div><strong>{totalStars}<small> / 90</small></strong><span>estrelas conquistadas</span></div></div>
-          <div className="progress-track" aria-label={`${progress.unlockedPhase + 1} de 30 fases liberadas`}><span style={{ width: `${((progress.unlockedPhase + 1) / 30) * 100}%` }} /></div>
+          <div className="progress-stats"><div><strong>{String(progress.unlockedPhase + 1).padStart(2, '0')}<small> / 60</small></strong><span>fase liberada</span></div><div><strong>{totalStars}<small> / 180</small></strong><span>estrelas conquistadas</span></div></div>
+          <div className="progress-track" aria-label={`${progress.unlockedPhase + 1} de 60 fases liberadas`}><span style={{ width: `${((progress.unlockedPhase + 1) / 60) * 100}%` }} /></div>
         </div>
       </section>
 

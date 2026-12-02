@@ -13,7 +13,8 @@
     "globalNumber": 1,
     "campaignLevel": 0,
     "difficulty": "Iniciante",
-    "specialPowers": []
+    "specialPowers": [],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-02",
@@ -29,7 +30,8 @@
     "globalNumber": 2,
     "campaignLevel": 0,
     "difficulty": "Iniciante",
-    "specialPowers": []
+    "specialPowers": [],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-03",
@@ -47,7 +49,8 @@
     "globalNumber": 3,
     "campaignLevel": 0,
     "difficulty": "Iniciante",
-    "specialPowers": []
+    "specialPowers": [],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-04",
@@ -63,7 +66,8 @@
     "globalNumber": 4,
     "campaignLevel": 0,
     "difficulty": "Iniciante",
-    "specialPowers": []
+    "specialPowers": [],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-05",
@@ -80,7 +84,8 @@
     "globalNumber": 5,
     "campaignLevel": 0,
     "difficulty": "Iniciante",
-    "specialPowers": []
+    "specialPowers": [],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-06",
@@ -97,7 +102,8 @@
     "globalNumber": 6,
     "campaignLevel": 0,
     "difficulty": "Iniciante",
-    "specialPowers": []
+    "specialPowers": [],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-07",
@@ -114,7 +120,8 @@
     "globalNumber": 7,
     "campaignLevel": 0,
     "difficulty": "Iniciante",
-    "specialPowers": []
+    "specialPowers": [],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-08",
@@ -130,7 +137,8 @@
     "globalNumber": 8,
     "campaignLevel": 0,
     "difficulty": "Iniciante",
-    "specialPowers": []
+    "specialPowers": [],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-09",
@@ -147,7 +155,8 @@
     "globalNumber": 9,
     "campaignLevel": 0,
     "difficulty": "Iniciante",
-    "specialPowers": []
+    "specialPowers": [],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-10",
@@ -165,7 +174,8 @@
     "globalNumber": 10,
     "campaignLevel": 0,
     "difficulty": "Iniciante",
-    "specialPowers": []
+    "specialPowers": [],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-11",
@@ -183,7 +193,8 @@
     "difficulty": "Iniciante",
     "specialPowers": [
       "radiation-bomb"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-12",
@@ -201,7 +212,8 @@
     "difficulty": "Iniciante",
     "specialPowers": [
       "radiation-bomb"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-13",
@@ -219,7 +231,8 @@
     "difficulty": "Iniciante",
     "specialPowers": [
       "radiation-bomb"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-14",
@@ -237,7 +250,8 @@
     "difficulty": "Iniciante",
     "specialPowers": [
       "radiation-bomb"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-15",
@@ -255,7 +269,8 @@
     "difficulty": "Iniciante",
     "specialPowers": [
       "radiation-bomb"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-16",
@@ -273,7 +288,8 @@
     "difficulty": "Iniciante",
     "specialPowers": [
       "radiation-bomb"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-17",
@@ -291,7 +307,8 @@
     "difficulty": "Iniciante",
     "specialPowers": [
       "radiation-bomb"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-18",
@@ -309,7 +326,8 @@
     "difficulty": "Iniciante",
     "specialPowers": [
       "radiation-bomb"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-19",
@@ -327,7 +345,8 @@
     "difficulty": "Iniciante",
     "specialPowers": [
       "radiation-bomb"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-20",
@@ -345,7 +364,8 @@
     "difficulty": "Iniciante",
     "specialPowers": [
       "radiation-bomb"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-21",
@@ -364,7 +384,8 @@
     "specialPowers": [
       "radiation-bomb",
       "lethal-neutrino"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-22",
@@ -383,7 +404,8 @@
     "specialPowers": [
       "radiation-bomb",
       "lethal-neutrino"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-23",
@@ -402,7 +424,8 @@
     "specialPowers": [
       "radiation-bomb",
       "lethal-neutrino"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-24",
@@ -421,7 +444,8 @@
     "specialPowers": [
       "radiation-bomb",
       "lethal-neutrino"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-25",
@@ -440,7 +464,8 @@
     "specialPowers": [
       "radiation-bomb",
       "lethal-neutrino"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-26",
@@ -459,7 +484,8 @@
     "specialPowers": [
       "radiation-bomb",
       "lethal-neutrino"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-27",
@@ -478,7 +504,8 @@
     "specialPowers": [
       "radiation-bomb",
       "lethal-neutrino"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-28",
@@ -497,7 +524,8 @@
     "specialPowers": [
       "radiation-bomb",
       "lethal-neutrino"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-29",
@@ -516,7 +544,8 @@
     "specialPowers": [
       "radiation-bomb",
       "lethal-neutrino"
-    ]
+    ],
+    "lastBlockChallenge": false
   },
   {
     "id": "phase-30",
@@ -535,6 +564,637 @@
     "specialPowers": [
       "radiation-bomb",
       "lethal-neutrino"
-    ]
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-31",
+    "name": "Pontuação de campo",
+    "description": "Blocos comuns rendem de 10 a 100 pontos.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "..T......T..",
+      "...E.K.G....",
+      "....N.......",
+      "............"
+    ],
+    "globalNumber": 31,
+    "campaignLevel": 3,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-32",
+    "name": "Pedras próximas",
+    "description": "Blocos comuns rendem de 10 a 100 pontos.",
+    "layout": [
+      "............",
+      "..A.T..T.B..",
+      "...C.D.E....",
+      "..T..N...T..",
+      "...K.G.H....",
+      "............"
+    ],
+    "globalNumber": 32,
+    "campaignLevel": 3,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-33",
+    "name": "Valor em cascata",
+    "description": "Blocos comuns rendem de 10 a 100 pontos.",
+    "layout": [
+      "............",
+      "..A.BCDE....",
+      "..T..TT..T...",
+      "...K.N.G....",
+      "..H.I.J.K....",
+      "............"
+    ],
+    "globalNumber": 33,
+    "campaignLevel": 3,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-34",
+    "name": "Precisão mineral",
+    "description": "Blocos comuns rendem de 10 a 100 pontos.",
+    "layout": [
+      "............",
+      "..A..B..C...",
+      "..TT...TT....",
+      "...D.E.K....",
+      "..G...N...H..",
+      "............"
+    ],
+    "globalNumber": 34,
+    "campaignLevel": 3,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-35",
+    "name": "Alvos de alto valor",
+    "description": "Blocos comuns rendem de 10 a 100 pontos.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "..T.T..T.T...",
+      "...E.K.G....",
+      "..H.I.N.J....",
+      "............"
+    ],
+    "globalNumber": 35,
+    "campaignLevel": 3,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-36",
+    "name": "Campo estreito",
+    "description": "Blocos comuns rendem de 10 a 100 pontos.",
+    "layout": [
+      "............",
+      "..A...B...C..",
+      "..T.T..T.T...",
+      "N..D.E.K....",
+      "..G.H.I.J....",
+      "............"
+    ],
+    "globalNumber": 36,
+    "campaignLevel": 3,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-37",
+    "name": "Rota de ricochete",
+    "description": "Blocos comuns rendem de 10 a 100 pontos.",
+    "layout": [
+      "............",
+      "..A.T..T.B..",
+      "..C.D..E.K...",
+      "...T.N..T....",
+      "..G.H..I.J...",
+      "............"
+    ],
+    "globalNumber": 37,
+    "campaignLevel": 3,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-38",
+    "name": "Pontuação máxima",
+    "description": "Blocos comuns rendem de 10 a 100 pontos.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "..TT.TT.TT...",
+      "...E.K.G....",
+      "..H.N.I.J....",
+      "............"
+    ],
+    "globalNumber": 38,
+    "campaignLevel": 3,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-39",
+    "name": "Matriz intermediária",
+    "description": "Blocos comuns rendem de 10 a 100 pontos.",
+    "layout": [
+      "............",
+      "..A.B..C.D..",
+      "..T....T.....",
+      "...E.K.G....",
+      "..H.I.J.K....",
+      "..N........."
+    ],
+    "globalNumber": 39,
+    "campaignLevel": 3,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-40",
+    "name": "Domínio dos pontos",
+    "description": "Blocos comuns rendem de 10 a 100 pontos.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "...T....T....",
+      "..E.K.N.G....",
+      "..H.I.J.K....",
+      "............"
+    ],
+    "globalNumber": 40,
+    "campaignLevel": 3,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false
+  },
+  {
+    "id": "phase-41",
+    "name": "Primeira descida",
+    "description": "Intermediário · Pedras que avançam em direção à plataforma.",
+    "layout": [
+      "............",
+      "..M......M..",
+      "....A.B.....",
+      "....C.D.....",
+      "....E.N.....",
+      "............"
+    ],
+    "globalNumber": 41,
+    "campaignLevel": 4,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 120
+    }
+  },
+  {
+    "id": "phase-42",
+    "name": "Barreiras em marcha",
+    "description": "Intermediário · Pedras que avançam em direção à plataforma.",
+    "layout": [
+      "............",
+      "..M......M..",
+      "...A.B.C....",
+      "...D.E.K....",
+      "....G.N.....",
+      "............"
+    ],
+    "globalNumber": 42,
+    "campaignLevel": 4,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 120
+    }
+  },
+  {
+    "id": "phase-43",
+    "name": "Tempo de reação",
+    "description": "Intermediário · Pedras que avançam em direção à plataforma.",
+    "layout": [
+      "............",
+      "..M......M..",
+      "N...A.B.....",
+      "...C.D.E....",
+      "....K.G.....",
+      "............"
+    ],
+    "globalNumber": 43,
+    "campaignLevel": 4,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 120
+    }
+  },
+  {
+    "id": "phase-44",
+    "name": "Pedras convergentes",
+    "description": "Intermediário · Pedras que avançam em direção à plataforma.",
+    "layout": [
+      "............",
+      "..M..M..M...",
+      "....A.B.....",
+      "....C.D.....",
+      "....E.N.....",
+      "............"
+    ],
+    "globalNumber": 44,
+    "campaignLevel": 4,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 105
+    }
+  },
+  {
+    "id": "phase-45",
+    "name": "Pressão crescente",
+    "description": "Intermediário · Pedras que avançam em direção à plataforma.",
+    "layout": [
+      "............",
+      "..M......M..",
+      "N..A.B.C....",
+      "....D.E.....",
+      "...K.G.H....",
+      "............"
+    ],
+    "globalNumber": 45,
+    "campaignLevel": 4,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 105
+    }
+  },
+  {
+    "id": "phase-46",
+    "name": "Queda sincronizada",
+    "description": "Intermediário · Pedras que avançam em direção à plataforma.",
+    "layout": [
+      "............",
+      "..M......M..",
+      "....A.B.....",
+      "...C.D.E....",
+      "....K.N.....",
+      "............"
+    ],
+    "globalNumber": 46,
+    "campaignLevel": 4,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 105
+    }
+  },
+  {
+    "id": "phase-47",
+    "name": "Corredor móvel",
+    "description": "Intermediário · Pedras que avançam em direção à plataforma.",
+    "layout": [
+      "............",
+      "..M......M..",
+      "N..A.B.C....",
+      "...D.E.K....",
+      "....G.H.....",
+      "............"
+    ],
+    "globalNumber": 47,
+    "campaignLevel": 4,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90
+    }
+  },
+  {
+    "id": "phase-48",
+    "name": "Zona de impacto",
+    "description": "Intermediário · Pedras que avançam em direção à plataforma.",
+    "layout": [
+      "............",
+      "..M......M..",
+      "....A.B.....",
+      "....C.D.....",
+      "...E.N.K....",
+      "............"
+    ],
+    "globalNumber": 48,
+    "campaignLevel": 4,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 90
+    }
+  },
+  {
+    "id": "phase-49",
+    "name": "Ritmo de defesa",
+    "description": "Intermediário · Pedras que avançam em direção à plataforma.",
+    "layout": [
+      "............",
+      "..M..M..M...",
+      "N...A.B.....",
+      "...C.D.E....",
+      "....K.G.....",
+      "............"
+    ],
+    "globalNumber": 49,
+    "campaignLevel": 4,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 75
+    }
+  },
+  {
+    "id": "phase-50",
+    "name": "Última linha",
+    "description": "Intermediário · Pedras que avançam em direção à plataforma.",
+    "layout": [
+      "............",
+      "..M......M..",
+      "...A.B.C....",
+      "....D.E.....",
+      "....K.N.....",
+      "............"
+    ],
+    "globalNumber": 50,
+    "campaignLevel": 4,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": false,
+    "movingStones": {
+      "timeToCriticalSeconds": 75
+    }
+  },
+  {
+    "id": "phase-51",
+    "name": "Último alvo",
+    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "..T......T..",
+      "...E.K.G....",
+      ".....N......",
+      "............"
+    ],
+    "globalNumber": 51,
+    "campaignLevel": 5,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": true
+  },
+  {
+    "id": "phase-52",
+    "name": "Contagem regressiva",
+    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "...TT..TT....",
+      "...E.K.G....",
+      ".....N......",
+      "............"
+    ],
+    "globalNumber": 52,
+    "campaignLevel": 5,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": true
+  },
+  {
+    "id": "phase-53",
+    "name": "Um minuto",
+    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "layout": [
+      "............",
+      "..A..B..C...",
+      "..T..T..T....",
+      "...D.E.K....",
+      ".....G.N....",
+      "............"
+    ],
+    "globalNumber": 53,
+    "campaignLevel": 5,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": true
+  },
+  {
+    "id": "phase-54",
+    "name": "Pressão final",
+    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "..TT....TT...",
+      "...E.K.G....",
+      ".....N......",
+      "............"
+    ],
+    "globalNumber": 54,
+    "campaignLevel": 5,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": true
+  },
+  {
+    "id": "phase-55",
+    "name": "Foco no alvo",
+    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "...T.T.T.....",
+      "...E.K.G....",
+      "....N.......",
+      "............"
+    ],
+    "globalNumber": 55,
+    "campaignLevel": 5,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": true
+  },
+  {
+    "id": "phase-56",
+    "name": "Reta decisiva",
+    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "layout": [
+      "............",
+      "..A.B..C.D..",
+      "..T......T..",
+      "...E.K.G....",
+      ".....H.N....",
+      "............"
+    ],
+    "globalNumber": 56,
+    "campaignLevel": 5,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": true
+  },
+  {
+    "id": "phase-57",
+    "name": "Campo contra o tempo",
+    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "..TT.TT.TT...",
+      "...E.K.G....",
+      ".....N......",
+      "............"
+    ],
+    "globalNumber": 57,
+    "campaignLevel": 5,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": true
+  },
+  {
+    "id": "phase-58",
+    "name": "Última oportunidade",
+    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "...T....T....",
+      "....E.K......",
+      "....G.N......",
+      "............"
+    ],
+    "globalNumber": 58,
+    "campaignLevel": 5,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": true
+  },
+  {
+    "id": "phase-59",
+    "name": "Desafio de 60 segundos",
+    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "..T..T..T....",
+      "...E.K.G....",
+      ".....N......",
+      "............"
+    ],
+    "globalNumber": 59,
+    "campaignLevel": 5,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": true
+  },
+  {
+    "id": "phase-60",
+    "name": "Fechamento",
+    "description": "Intermediário · Destrua o último bloco antes de o minuto acabar.",
+    "layout": [
+      "............",
+      "..A.B.C.D...",
+      "..TT....TT...",
+      "...E.K.G....",
+      "....N.......",
+      "............"
+    ],
+    "globalNumber": 60,
+    "campaignLevel": 5,
+    "difficulty": "Intermediário",
+    "specialPowers": [
+      "lethal-neutrino"
+    ],
+    "lastBlockChallenge": true
   }
 ]

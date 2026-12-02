@@ -8,11 +8,13 @@
 
 - Elétrons azuis com raio, velocidade e estado de lançamento; fótons amarelos de uso único e neutrinos cianos com alvo explícito são coleções próprias.
 - Plataforma com posição-alvo e largura temporária.
-- Blocos destrutíveis com pontos de resistência.
+- Blocos destrutíveis separam resistência (`hp`), pontuação (`scoreValue`) e tipo (`blockType`).
+- Pedras móveis ocupam linhas de grade descendentes; a animação interpola sua posição física e a grade mantém a célula ocupada.
 - Barreiras indestrutíveis com `indestructible`, `tunnelable`, `barrierId` e `thickness`.
 - Power-ups que caem e são coletados pela plataforma.
 - Efeitos temporários de sucesso de tunelamento, separados das entidades físicas.
-- Efeitos quânticos temporizados e câmera lenta limitada, cancelados ao reiniciar a fase.
+- Efeitos quânticos temporizados e cascata de neutrinos limitada por geração, projéteis e duração.
+- Atualizações de snapshot do HUD limitadas; a cascata suspende a física convencional e temporizadores competitivos.
 
 ## Busca espacial e escala
 
@@ -24,7 +26,7 @@ As fases são grades declarativas. Para cada partícula, o motor consulta as cé
 
 ## Campanha e poderes
 
-`levels.json` declara 30 fases, agrupadas pelos campos `globalNumber`, `campaignLevel`, `difficulty` e `specialPowers`. `F` emite oito fótons que param na primeira colisão; `N` mira no bloco mais próximo e atravessa barreiras. O neutrino faz um sorteio uniforme por ativação e pode destruir integralmente qualquer alvo, inclusive uma pedra. Essas entidades não entram na lista de elétrons ativos. A persistência continua usando a mesma chave e os identificadores das dez fases originais.
+`levels.json` declara 60 fases em seis níveis, agrupadas por `globalNumber`, `campaignLevel`, `difficulty` e `specialPowers`. `F` emite quatro fótons que param na primeira colisão; `N` mira alvos próximos distintos em uma cascata com probabilidades por geração. O neutrino atravessa barreiras e pode destruí-las. Essas entidades não entram na lista de elétrons ativos. A persistência usa a mesma chave e mantém IDs, mapas e progresso das fases existentes.
 
 ## Responsividade
 

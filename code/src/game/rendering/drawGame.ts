@@ -63,6 +63,12 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
         ctx.font = `800 ${Math.max(12, Math.min(18, block.height * 0.62))}px system-ui`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(block.special === 'radiation' ? 'γ' : 'ν', block.x, block.y + 1);
+      } else if (!block.indestructible && engine.levelIndex >= 30) {
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgba(5,12,27,.9)';
+        ctx.font = `800 ${Math.max(9, Math.min(12, block.height * 0.5))}px ui-monospace`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(block.scoreValue), block.x, block.y + 1);
       }
     }
     ctx.restore();
@@ -77,6 +83,12 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   roundedRect(ctx, paddle.x - paddle.width * 0.22, paddle.y - paddle.height / 2 + 2, paddle.width * 0.44, 2, 1);
   ctx.fill();
   ctx.restore();
+
+  const criticalY = engine.paddle.y - engine.paddle.height / 2 - 14;
+  if (engine.levels[engine.levelIndex]?.movingStones) {
+    ctx.save(); ctx.strokeStyle = 'rgba(255,106,128,.28)'; ctx.setLineDash([5, 7]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(12, criticalY); ctx.lineTo(width - 12, criticalY); ctx.stroke(); ctx.restore();
+  }
 
   for (const powerup of engine.powerups) {
     ctx.save();
@@ -105,6 +117,22 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   }
   for (const photon of engine.photons) drawSpecialParticle(ctx, photon.x, photon.y, photon.radius, '#ffd54f');
   for (const neutrino of engine.neutrinos) drawSpecialParticle(ctx, neutrino.x, neutrino.y, 8, '#61efff');
+
+  if (engine.cascade) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(2, 7, 18, 0.17)'; ctx.fillRect(0, 0, width, height);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const neutrino of engine.neutrinos) {
+      const radius = Math.min(width * 0.44, 76 + neutrino.generation * 28 + engine.neutrinos.length * 5);
+      const focus = ctx.createRadialGradient(neutrino.x, neutrino.y, 4, neutrino.x, neutrino.y, radius);
+      focus.addColorStop(0, 'rgba(88,230,255,.25)'); focus.addColorStop(0.35, 'rgba(70,200,255,.10)'); focus.addColorStop(1, 'rgba(40,130,220,0)');
+      ctx.fillStyle = focus; ctx.beginPath(); ctx.arc(neutrino.x, neutrino.y, radius, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(120,244,255,.52)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(neutrino.x, neutrino.y); ctx.lineTo(neutrino.target.x, neutrino.target.y); ctx.stroke();
+    }
+    ctx.restore();
+    for (const neutrino of engine.neutrinos) drawSpecialParticle(ctx, neutrino.x, neutrino.y, 8, '#61efff');
+  }
   ctx.restore();
 
   for (const effect of engine.effects) {

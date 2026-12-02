@@ -1,6 +1,6 @@
 # Product Structure Mapping — Quantum Balls Brick Breaker
 
-**Versão:** 2.0 · **Estado:** campanha iniciante · **Data:** 2026-12-02
+**Versão:** 3.0 · **Estado:** campanha expandida · **Data:** 2026-12-02
 
 | PSM ID | Área do produto | Interface / módulo | Dados ou recursos | Estado |
 |---|---|---|---|---|
@@ -14,8 +14,9 @@
 | PSM-RENDER | Renderização | `game/rendering/drawGame.ts` | Canvas programático | Implementado |
 | PSM-AUDIO | Áudio | `game/audio/sound.ts` | Web Audio programático | Implementado |
 | PSM-ASSETS | Assets compartilhados | `code/public/assets/branding/` | `asset-inventory.json` | Inventariado |
-| PSM-CAMPAIGN | Campanha iniciante | `levels.json`, `LevelSelectionPage.tsx` | 30 fases, níveis 0–2 | Implementado |
-| PSM-QUANTUM-POWERS | Poderes quânticos | `QuantumBreakoutEngine.js`, `drawGame.ts` | fótons, neutrinos e efeitos | Implementado |
+| PSM-CAMPAIGN | Campanha | `levels.json`, `LevelSelectionPage.tsx` | 60 fases, níveis 0–5 | Implementado |
+| PSM-QUANTUM-POWERS | Poderes quânticos | `QuantumBreakoutEngine.js`, `drawGame.ts` | fótons e cascatas com limites determinísticos | Implementado |
+| PSM-CHALLENGES | Desafios intermediários | `QuantumBreakoutEngine.js`, `GameCanvas.tsx` | pedras móveis e contagem regressiva | Implementado |
 
 ## Rotas e estado
 
@@ -23,7 +24,7 @@ A V1 é uma aplicação de página única sem dependência de roteador. As telas
 
 ## Decisões de estabilidade
 
-- `phase-01` a `phase-30` são IDs estáveis; os primeiros dez foram mantidos sem alteração.
+- `phase-01` a `phase-60` são IDs estáveis; IDs, mapas e progresso das fases existentes são preservados.
 - ID de bloco: `<phase-id>-r<row>-c<column>`.
 - ID de barreira: `<phase-id>-barrier-r<row>-c<column>`.
 - `localStorage` usa a chave versionada `quantum-balls-progress-v1`.
