@@ -135,6 +135,8 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
     };
     const onFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement) || document.documentElement.classList.contains('game-expanded'));
     document.addEventListener('fullscreenchange', onFullscreenChange);
+    window.addEventListener('game-expanded', onFullscreenChange);
+    onFullscreenChange();
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
@@ -148,6 +150,7 @@ export function GameCanvas({ phase, initialScore, initialLives, settings, onSett
       window.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       document.removeEventListener('fullscreenchange', onFullscreenChange);
+      window.removeEventListener('game-expanded', onFullscreenChange);
       sound.dispose();
       engineRef.current = null;
       soundRef.current = null;
