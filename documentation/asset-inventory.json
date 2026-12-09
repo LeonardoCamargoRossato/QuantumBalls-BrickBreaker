@@ -12,8 +12,109 @@
       "origin": "Original, criado para este projeto",
       "approval": "Aprovado como implementação inicial do prompt de desenvolvimento",
       "rights": "Nenhum recurso de terceiros incorporado; licença geral do projeto não declarada",
-      "used_in": ["PSM-HOME", "shell global"],
+      "used_in": [
+        "PSM-HOME",
+        "shell global"
+      ],
       "access": "Público no repositório"
+    },
+    {
+      "asset_id": "app-icon-0",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Icon32-v1.png",
+      "source_file": "design/branding/app-icon/Original.png",
+      "sha256": "89898e51f38fe8ae184d5c51f2056f843413e99b4f65b33dde602580c7a72d3e",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "used_in": [
+        "code/index.html",
+        "code/public/manifest.webmanifest"
+      ]
+    },
+    {
+      "asset_id": "app-icon-1",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Icon48-v1.png",
+      "source_file": "design/branding/app-icon/Original.png",
+      "sha256": "a17b234d5e0cadb274a38ede296e07d9f3d1c0cf88e3b2344a0ccaa46201992f",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "used_in": [
+        "code/index.html",
+        "code/public/manifest.webmanifest"
+      ]
+    },
+    {
+      "asset_id": "app-icon-2",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Icon180-v1.png",
+      "source_file": "design/branding/app-icon/Original.png",
+      "sha256": "d10855ecd1e8f3aab872322bc284f4aea2fdf3d24ab184eba8c92b148c369e85",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "used_in": [
+        "code/index.html",
+        "code/public/manifest.webmanifest"
+      ]
+    },
+    {
+      "asset_id": "app-icon-3",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Icon192-v1.png",
+      "source_file": "design/branding/app-icon/Original.png",
+      "sha256": "859a55caa07841a9ec8445594667bb494a57520881cf38c19b998087b9b13e67",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "used_in": [
+        "code/index.html",
+        "code/public/manifest.webmanifest"
+      ]
+    },
+    {
+      "asset_id": "app-icon-4",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Icon512-v1.png",
+      "source_file": "design/branding/app-icon/Original.png",
+      "sha256": "f2eca493e1d4bc870308b3f5fbc7443cfe74a39efc95d66b2b6131d9a68dae22",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "used_in": [
+        "code/index.html",
+        "code/public/manifest.webmanifest"
+      ]
+    },
+    {
+      "asset_id": "app-icon-5",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/IconMaskable512-v1.png",
+      "source_file": "design/branding/app-icon/Original.png",
+      "sha256": "ea39df7db05ade3a03fbc2ccd78ec0717a2bbd7b9b2a7cf569d005715e328d5d",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "used_in": [
+        "code/index.html",
+        "code/public/manifest.webmanifest"
+      ]
+    },
+    {
+      "asset_id": "app-icon-6",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Favicon-v1.ico",
+      "source_file": "design/branding/app-icon/Original.png",
+      "sha256": "9cbd8fcd156a4ce8d7a53e05a78103cf73fa3bebb92405ee378fbaf4a66e9345",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "used_in": [
+        "code/index.html",
+        "code/public/manifest.webmanifest"
+      ]
     }
   ]
 }
