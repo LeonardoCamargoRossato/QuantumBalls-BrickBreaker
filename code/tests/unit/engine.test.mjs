@@ -46,10 +46,12 @@ test('tutorial, density, stone counts and diffraction boss configuration stay in
 });
 
 test('extra-life hearts are capped at two and only drop from the top third', () => {
-  const engine = new QuantumBreakoutEngine(levels, { random: () => 0.5 });
+  let roll = 0.8;
+  const engine = new QuantumBreakoutEngine(levels, { random: () => roll });
   engine.startLevel(30);
   engine.spawnPowerup(50, 50, null, false);
   assert.notEqual(engine.powerups.at(-1)?.id, 'extra-life', 'lower blocks cannot generate heart drops');
+  roll = 0.65;
 
   const first = engine.spawnPowerup(50, 50, null, true);
   assert.equal(first.id, 'extra-life');
