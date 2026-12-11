@@ -67,6 +67,8 @@ export class QuantumBreakoutEngine {
     this.stoneSpawnElapsed = 0;
     this.spawnColumnCursor = 0;
     this.powerupCounts = { multipliers: 0, reservedMultipliers: 0 };
+    this.heartDropsSpawned = 0;
+    this.extraLivesGranted = 0;
     this.slitGates = [];
     this.slitGateRows = [];
     this.destroyedTargets = 0;
@@ -229,6 +231,8 @@ export class QuantumBreakoutEngine {
       multipliers: 0,
       reservedMultipliers: guaranteed.filter((kind) => kind === 'add-three' || kind === 'triple').length,
     };
+    this.heartDropsSpawned = 0;
+    this.extraLivesGranted = 0;
     this.endReason = null;
     this.score = score;
     this.levelScore = 0;
@@ -674,14 +678,17 @@ export class QuantumBreakoutEngine {
     for (const [milestone, fraction] of [[40, 0.4], [75, 0.75]]) {
       if (!this.lifeMilestones.has(milestone) && this.initialTargetCount > 0 && this.destroyedTargets / this.initialTargetCount >= fraction) {
         this.lifeMilestones.add(milestone);
-        if (this.lives < MAX_LIVES) { this.lives += 1; this.effects.push({ x: block.x, y: block.y, elapsed: 0, duration: 1.2, kind: 'life', label: '+1 Vida' }); this.onEvent({ type: 'sound', tone: 'life' }); this.emitTutorialEvent('life', 'VIDA EXTRA', 'Você ganhou outra chance.'); }
+        if (this.lives < MAX_LIVES && this.extraLivesGranted < GAMEPLAY_LIMITS.extraLivesGrantedPerAttempt) { this.lives += 1; this.extraLivesGranted += 1; this.effects.push({ x: block.x, y: block.y, elapsed: 0, duration: 1.2, kind: 'life', label: '+1 Vida' }); this.onEvent({ type: 'sound', tone: 'life' }); this.emitTutorialEvent('life', 'VIDA EXTRA', 'Você ganhou outra chance.'); }
       }
     }
     this.onEvent({ type: 'sound', tone: 'break' });
     if (block.special === 'radiation') this.emitRadiation(block.x, block.y);
     if (block.special === 'neutrino' && !this.cascade) this.fireLethalNeutrino(block.x, block.y, block);
-    if (block.powerupDrop) this.spawnPowerup(block.x, block.y, block.powerupDrop);
-    else if (this.random() < 0.14) this.spawnPowerup(block.x, block.y);
+    const levelRows = this.levels[this.levelIndex]?.layout?.length ?? 1;
+    const heartEligible = block.row >= 0 && block.row < Math.max(1, Math.ceil(levelRows * GAMEPLAY_LIMITS.heartEligibleRowsFraction));
+    if (block.powerupDrop) {
+      if (block.powerupDrop !== 'extra-life' || heartEligible) this.spawnPowerup(block.x, block.y, block.powerupDrop, heartEligible);
+    } else if (this.random() < 0.14) this.spawnPowerup(block.x, block.y, null, heartEligible);
     const remaining = this.blocks.filter((item) => !item.indestructible).length;
     if (remaining === 1) this.maybeStartLastBlockTimer();
     if (remaining === 0) {
@@ -902,23 +909,34 @@ export class QuantumBreakoutEngine {
     this.emitSnapshot();
   }
 
-  spawnPowerup(x, y, kind = null) {
+  spawnPowerup(x, y, kind = null, heartEligible = false) {
     const isMultiplier = (id) => id === 'add-three' || id === 'triple';
     let type = kind;
+    const heartAvailable = heartEligible
+      && this.lives < MAX_LIVES
+      && this.heartDropsSpawned < GAMEPLAY_LIMITS.extraLifeDropsPerAttempt
+      && this.extraLivesGranted < GAMEPLAY_LIMITS.extraLivesGrantedPerAttempt;
+    if (type === 'extra-life') {
+      if (!heartAvailable) return null;
+      this.heartDropsSpawned += 1;
+    }
     if (type && isMultiplier(type)) {
       if (this.powerupCounts.reservedMultipliers > 0) this.powerupCounts.reservedMultipliers -= 1;
       else if (this.powerupCounts.multipliers + this.powerupCounts.reservedMultipliers >= GAMEPLAY_LIMITS.multiplierDropsPerAttempt) return null;
       this.powerupCounts.multipliers += 1;
     } else if (!type) {
       const multiplierBudgetUsed = this.powerupCounts.multipliers + this.powerupCounts.reservedMultipliers;
-      const choices = multiplierBudgetUsed >= GAMEPLAY_LIMITS.multiplierDropsPerAttempt ? POWERUPS.filter((item) => !isMultiplier(item.id)) : POWERUPS;
+      let choices = multiplierBudgetUsed >= GAMEPLAY_LIMITS.multiplierDropsPerAttempt ? POWERUPS.filter((item) => !isMultiplier(item.id)) : POWERUPS;
+      if (!heartAvailable) choices = choices.filter((item) => item.id !== 'extra-life');
       type = choices[Math.floor(this.random() * choices.length)].id;
+      if (type === 'extra-life') this.heartDropsSpawned += 1;
       if (isMultiplier(type)) this.powerupCounts.multipliers += 1;
     }
     const definition = POWERUPS.find((item) => item.id === type) ?? POWERUPS[0];
     const powerup = this.powerupPool.pop() ?? {};
     Object.assign(powerup, { x, y, vy: 115, ...definition, active: true });
     this.powerups.push(powerup);
+    return powerup;
   }
 
   updatePowerups(dt) {
@@ -938,7 +956,7 @@ export class QuantumBreakoutEngine {
   applyPowerup(powerup) {
     if (powerup.id === 'add-three') this.addParticles(3);
     if (powerup.id === 'triple') this.addParticles(Math.max(0, this.particles.length * 2));
-    if (powerup.id === 'extra-life' && this.lives < MAX_LIVES) { this.lives += 1; this.effects.push({ x: this.paddle.x, y: this.paddle.y, elapsed: 0, duration: 1.2, kind: 'life', label: '+1 Vida' }); this.onEvent({ type: 'sound', tone: 'life' }); }
+    if (powerup.id === 'extra-life' && this.lives < MAX_LIVES && this.extraLivesGranted < GAMEPLAY_LIMITS.extraLivesGrantedPerAttempt) { this.lives += 1; this.extraLivesGranted += 1; this.effects.push({ x: this.paddle.x, y: this.paddle.y, elapsed: 0, duration: 1.2, kind: 'life', label: '+1 Vida' }); this.onEvent({ type: 'sound', tone: 'life' }); }
     if (powerup.id === 'wide') {
       this.wideRemaining = 12;
       this.paddle.width = Math.min(this.width * 0.34, this.basePaddleWidth * 1.45);

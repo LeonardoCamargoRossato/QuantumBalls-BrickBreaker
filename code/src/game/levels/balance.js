@@ -12,6 +12,9 @@ export const GAMEPLAY_LIMITS = Object.freeze({
   originalNeutrinosPerPhase: 2,
   diffractionRegionsPerPhase: 3,
   movingStonesPerColumn: 1,
+  extraLifeDropsPerAttempt: 2,
+  extraLivesGrantedPerAttempt: 2,
+  heartEligibleRowsFraction: 1 / 3,
 });
 
 // Layout symbols are stable; their current resistance values are deliberately
