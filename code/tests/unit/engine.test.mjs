@@ -45,6 +45,30 @@ test('tutorial, density, stone counts and diffraction boss configuration stay in
   for (const level of [levels[51], levels[55], levels[64], levels[65]]) assert.ok(Object.keys(level.wordLabels ?? {}).length > 0, `${level.id} should show molecule letters`);
 });
 
+test('extra-life hearts are capped at two and only drop from the top third', () => {
+  let roll = 0.8;
+  const engine = new QuantumBreakoutEngine(levels, { random: () => roll });
+  engine.startLevel(30);
+  engine.spawnPowerup(50, 50, null, false);
+  assert.notEqual(engine.powerups.at(-1)?.id, 'extra-life', 'lower blocks cannot generate heart drops');
+  roll = 0.65;
+
+  const first = engine.spawnPowerup(50, 50, null, true);
+  assert.equal(first.id, 'extra-life');
+  engine.applyPowerup(first);
+  assert.equal(engine.lives, 2);
+
+  const second = engine.spawnPowerup(60, 50, null, true);
+  assert.equal(second.id, 'extra-life');
+  engine.applyPowerup(second);
+  assert.equal(engine.lives, 3);
+  assert.equal(engine.heartDropsSpawned, 2);
+  assert.equal(engine.extraLivesGranted, 2);
+
+  engine.spawnPowerup(70, 50, null, true);
+  assert.notEqual(engine.powerups.at(-1)?.id, 'extra-life', 'a third heart cannot appear during the attempt');
+});
+
 test('new attempt starts with one life and milestone rewards stop at three', () => {
   const engine = new QuantumBreakoutEngine(levels, { random: () => 0.99 });
   engine.startLevel(30);
