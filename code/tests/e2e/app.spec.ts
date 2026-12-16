@@ -74,6 +74,15 @@ test('settings persist locally and the app uses only the complete Portuguese loc
   await expect(page.getByRole('button', { name: /Idioma ativo: português do Brasil/ })).toBeDisabled();
 });
 
+test('battle strategies reveal discovered mechanics and hide future details', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Estratégias de Batalha' }).click();
+  await expect(page.getByRole('heading', { name: 'Estratégias de Batalha' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Controles' })).toBeVisible();
+  await expect(page.getByText('Avance pela campanha para revelar este fenômeno.').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lançador e emaranhamento' })).toHaveCount(0);
+});
+
 test('mobile canvas uses the available area without horizontal page overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');

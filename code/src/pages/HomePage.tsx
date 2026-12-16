@@ -8,9 +8,10 @@ interface HomePageProps {
   onHowTo: () => void;
   onSettings: () => void;
   onAbout: () => void;
+  onStrategies: () => void;
 }
 
-export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSettings, onAbout }: HomePageProps) {
+export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSettings, onAbout, onStrategies }: HomePageProps) {
   const totalStars = Object.values(progress.stars).reduce((total, stars) => total + stars, 0);
 
   return (
@@ -50,6 +51,7 @@ export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSe
       <nav className="home-links" aria-label="Informações do jogo">
         <button type="button" onClick={onLevels}>Selecionar fase <span>↗</span></button>
         <button type="button" onClick={onHowTo}>Como jogar <span>↗</span></button>
+        <button type="button" onClick={onStrategies}>Estratégias de Batalha <span>↗</span></button>
         <button type="button" onClick={onSettings}>Configurações <span>↗</span></button>
         <button type="button" onClick={onAbout}>Sobre o jogo <span>↗</span></button>
       </nav>
