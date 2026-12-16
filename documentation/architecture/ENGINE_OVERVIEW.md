@@ -2,7 +2,7 @@
 
 ## Ciclo e estado
 
-`QuantumBreakoutEngine` mantém o estado físico fora do React. O canvas avança com `requestAnimationFrame`, limita o delta de quadro a 50 ms e integra a física em passos fixos de 1/120 s. O React recebe snapshots limitados a aproximadamente dez atualizações por segundo para atualizar o HUD.
+`QuantumBreakoutEngine` mantém o estado físico fora do React. O canvas avança com `requestAnimationFrame`, limita o delta de quadro a 50 ms e integra a física em passos fixos de 1/120 s. O `GameClock` acumula o tempo desses passos e emite ciclos globais de três segundos para descida e geração de pedras, sem temporizadores por pedra. O React recebe snapshots limitados a aproximadamente dez atualizações por segundo para atualizar o HUD. A cadência global é provisória e está documentada em [GAME_CLOCK.md](GAME_CLOCK.md).
 
 ## Entidades
 

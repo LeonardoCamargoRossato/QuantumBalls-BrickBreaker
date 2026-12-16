@@ -5,6 +5,7 @@
 
 import { circleRectContact, circleTriangleContact, frameSeconds, paddleBounceVelocity, resolveBarrierImpact } from '../physics/frame.js';
 import { GAMEPLAY_LIMITS, resistanceForSymbol } from '../levels/balance.js';
+import { GAME_CLOCK_INTERVAL_SECONDS, GameClock } from './GameClock.js';
 
 export const MAX_PARTICLES = 512;
 export const MAX_LIVES = 3;
@@ -65,6 +66,11 @@ export class QuantumBreakoutEngine {
     this.nextPairId = 1;
     this.stoneMovementElapsed = 0;
     this.stoneSpawnElapsed = 0;
+    this.clock = new GameClock();
+    this.stoneMovementCycleCount = 0;
+    this.stoneSpawnCycleCount = 0;
+    this.stoneCyclesPerMove = 1;
+    this.stoneSpawnEveryCycles = 0;
     this.spawnColumnCursor = 0;
     this.powerupCounts = { multipliers: 0, reservedMultipliers: 0 };
     this.heartDropsSpawned = 0;
@@ -224,6 +230,9 @@ export class QuantumBreakoutEngine {
     this.simulationTime = 0;
     this.stoneMovementElapsed = 0;
     this.stoneSpawnElapsed = 0;
+    this.clock.reset();
+    this.stoneMovementCycleCount = 0;
+    this.stoneSpawnCycleCount = 0;
     const selectedLevel = this.levels[Math.max(0, Math.min(this.levels.length - 1, index))];
     this.spawnColumnCursor = ((selectedLevel?.globalNumber ?? index + 1) * 5) % 12;
     const guaranteed = Object.values(selectedLevel?.guaranteedPowerups ?? {});
@@ -360,7 +369,8 @@ export class QuantumBreakoutEngine {
     this.updatePowerups(dt);
     if (this.status !== 'playing') return;
     this.updateEffects(dt);
-    this.updateMovingStones(dt);
+    const clockCycles = this.clock.advance(dt);
+    this.updateMovingStones(dt, clockCycles);
     if (this.recoveryRemaining <= 0) this.updateLastBlockTimer(dt);
     if (this.particles.length === 0 && this.status === 'playing' && !this.photons.length && !this.neutrinos.length && !this.cascade) this.loseParticleSet();
   }
@@ -833,29 +843,33 @@ export class QuantumBreakoutEngine {
     if (!config || !this.cell) return;
     const criticalY = this.paddle.y - this.paddle.height / 2 - 14;
     const steps = Math.max(1, Math.ceil((criticalY - (this.cell.top + this.cell.height / 2)) / this.cell.height));
-    const interval = config.timeToCriticalSeconds / steps;
-    if (this.movingStoneTemplate) this.movingStoneTemplate.moveInterval = interval;
-    for (const stone of this.blocks.filter((block) => block.moving)) { stone.moveInterval = interval; stone.moveElapsed = 0; }
+    const descentSeconds = config.stepSeconds ?? config.timeToCriticalSeconds / steps;
+    const interval = Math.max(1, Math.round(descentSeconds / GAME_CLOCK_INTERVAL_SECONDS));
+    this.stoneCyclesPerMove = interval;
+    this.stoneSpawnEveryCycles = config.spawnIntervalSeconds
+      ? Math.max(1, Math.ceil(config.spawnIntervalSeconds / GAME_CLOCK_INTERVAL_SECONDS))
+      : 0;
+    if (this.movingStoneTemplate) this.movingStoneTemplate.moveInterval = interval * GAME_CLOCK_INTERVAL_SECONDS;
+    for (const stone of this.blocks.filter((block) => block.moving)) { stone.moveInterval = interval * GAME_CLOCK_INTERVAL_SECONDS; stone.moveElapsed = 0; }
   }
 
-  updateMovingStones(dt) {
+  updateMovingStones(dt, clockCycles = 0) {
     if (this.cascade || this.recoveryRemaining > 0) return;
     const criticalY = this.paddle.y - this.paddle.height / 2 - 14;
-    const interval = this.levels[this.levelIndex]?.movingStones?.stepSeconds ?? this.movingStoneTemplate?.moveInterval ?? Infinity;
-    if (!Number.isFinite(interval)) return;
-    this.stoneMovementElapsed += dt;
     for (const stone of this.blocks.filter((block) => block.moving && block.animationElapsed < block.animationDuration)) {
       stone.animationElapsed = Math.min(stone.animationDuration, stone.animationElapsed + dt);
       const progress = stone.animationDuration ? stone.animationElapsed / stone.animationDuration : 1;
       stone.y = stone.animationFromY + (stone.targetY - stone.animationFromY) * progress;
     }
     const spawn = this.levels[this.levelIndex]?.movingStones;
+    if (!spawn || clockCycles <= 0) return;
     const activeStones = this.blocks.filter((block) => block.moving);
     const maxActiveStones = Math.min(spawn?.maxActive ?? 12, this.cell.columns);
-    if (spawn?.spawnIntervalSeconds && activeStones.length < maxActiveStones) {
-      this.stoneSpawnElapsed += dt;
-      if (this.stoneSpawnElapsed >= spawn.spawnIntervalSeconds) {
-        this.stoneSpawnElapsed = 0;
+    for (let cycle = 0; cycle < clockCycles; cycle += 1) {
+      if (this.stoneSpawnEveryCycles && activeStones.length < maxActiveStones) {
+        this.stoneSpawnCycleCount += 1;
+        if (this.stoneSpawnCycleCount >= this.stoneSpawnEveryCycles) {
+          this.stoneSpawnCycleCount = 0;
         const occupiedColumns = new Set(activeStones.map((block) => block.column));
         const freeColumns = Array.from({ length: this.cell.columns }, (_, column) => column)
           .filter((column) => !occupiedColumns.has(column) && !this.grid[0]?.[column]);
@@ -873,11 +887,13 @@ export class QuantumBreakoutEngine {
           this.spawnColumnCursor = (column + 1) % this.cell.columns;
           const stone = { ...this.movingStoneTemplate, id: `falling-stone-${this.nextParticleId++}`, row: -1, column, x: this.cell.left + (column + 0.5) * this.cell.width, y: this.cell.top - this.cell.height, targetY: this.cell.top + this.cell.height / 2, animationFromY: this.cell.top - this.cell.height, animationElapsed: 0, animationDuration: 0.24, moveElapsed: 0, moving: true };
           this.blocks.push(stone);
+          activeStones.push(stone);
         }
       }
-    }
-    if (this.stoneMovementElapsed < interval) return;
-    this.stoneMovementElapsed = 0;
+      }
+      this.stoneMovementCycleCount += 1;
+      if (this.stoneMovementCycleCount < this.stoneCyclesPerMove) continue;
+      this.stoneMovementCycleCount = 0;
     for (const stone of this.blocks.filter((block) => block.moving)) {
       stone.moveElapsed = 0;
       const nextRow = stone.row + 1;
@@ -898,6 +914,7 @@ export class QuantumBreakoutEngine {
       if (!this.slitGates[index].movesWithStones) continue;
       this.slitGateRows[index] += 1;
       if (this.cell.top + this.slitGateRows[index] * this.cell.height >= criticalY) { this.loseToMovingStone(); return; }
+    }
     }
   }
 
@@ -1133,6 +1150,7 @@ export class QuantumBreakoutEngine {
       lastBlockRemaining: this.lastBlockRemaining,
       cascade: this.cascade ? { active: true, generation: Math.max(0, ...this.neutrinos.map((item) => item.generation)), activeNeutrinos: this.neutrinos.length } : { active: false, generation: 0, activeNeutrinos: 0 },
       recoveryRemaining: this.recoveryRemaining,
+      clockCycles: this.clock.cycles,
       stats: { ...this.stats },
     });
   }
