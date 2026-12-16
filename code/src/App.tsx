@@ -6,9 +6,10 @@ import { LevelSelectionPage } from './pages/LevelSelectionPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { HowToPage } from './pages/HowToPage';
 import { AboutPage } from './pages/AboutPage';
+import { BattleStrategiesPage } from './pages/BattleStrategiesPage';
 import { CURRENT_TUTORIAL_VERSION, loadProgress, saveProgress, type PlayerProgress } from './storage/progress';
 
-type View = 'home' | 'levels' | 'settings' | 'how-to' | 'about' | 'game';
+type View = 'home' | 'levels' | 'settings' | 'how-to' | 'about' | 'strategies' | 'game';
 
 export default function App() {
   const [progress, setProgress] = useState<PlayerProgress>(() => loadProgress());
@@ -115,11 +116,12 @@ export default function App() {
         <button className="header-locale" type="button" disabled aria-label="Idioma ativo: português do Brasil">🇧🇷 <span>PT-BR</span></button>
       </header>
 
-      {view === 'home' && <HomePage progress={progress} onPlay={() => progress.tutorialVersion >= CURRENT_TUTORIAL_VERSION ? startGame(0) : startTutorial()} onContinue={() => startGame(progress.lastPhase, true)} onLevels={() => setView('levels')} onHowTo={() => setView('how-to')} onSettings={() => setView('settings')} onAbout={() => setView('about')} />}
+      {view === 'home' && <HomePage progress={progress} onPlay={() => progress.tutorialVersion >= CURRENT_TUTORIAL_VERSION ? startGame(0) : startTutorial()} onContinue={() => startGame(progress.lastPhase, true)} onLevels={() => setView('levels')} onHowTo={() => setView('how-to')} onSettings={() => setView('settings')} onAbout={() => setView('about')} onStrategies={() => setView('strategies')} />}
       {view === 'levels' && <LevelSelectionPage levels={levels} progress={progress} onSelect={(index) => startGame(index)} onTutorial={startTutorial} onBack={backHome} />}
       {view === 'settings' && <SettingsPage settings={progress.settings} onChange={changeSettings} onFullscreen={toggleFullscreen} onBack={backHome} />}
       {view === 'how-to' && <HowToPage onBack={backHome} onTutorial={startTutorial} />}
       {view === 'about' && <AboutPage onBack={backHome} />}
+      {view === 'strategies' && <BattleStrategiesPage unlockedPhase={progress.unlockedPhase} onBack={backHome} />}
       {view !== 'home' && <footer className="site-footer"><button type="button" onClick={() => setView('settings')}>Configurações</button><button type="button" onClick={() => setView('about')}>Sobre o jogo</button><span>Quantum Games · Uma abstração lúdica de fenômenos físicos</span></footer>}
     </div>
   );

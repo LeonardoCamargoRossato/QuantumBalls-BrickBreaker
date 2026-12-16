@@ -39,11 +39,11 @@ export function loadProgress(): PlayerProgress {
       ...DEFAULT_PROGRESS,
       ...parsed,
       tutorialSeen: typeof parsed.tutorialSeen === 'boolean' ? parsed.tutorialSeen
-        : clampInteger(parsed.lastPhase, 0, 69) > 0 || clampInteger(parsed.unlockedPhase, 0, 69) > 0
+        : clampInteger(parsed.lastPhase, 0, 99) > 0 || clampInteger(parsed.unlockedPhase, 0, 99) > 0
           || Object.keys(normalizeRecord(parsed.bestScores, 1_000_000_000)).length > 0,
       tutorialVersion: clampInteger(parsed.tutorialVersion, 0, CURRENT_TUTORIAL_VERSION),
-      unlockedPhase: Math.max(clampInteger(parsed.unlockedPhase, 0, 69), typeof parsed.stars?.['phase-60'] === 'number' && parsed.stars?.['phase-60'] > 0 ? 60 : 0),
-      lastPhase: clampInteger(parsed.lastPhase, 0, 69),
+      unlockedPhase: Math.max(clampInteger(parsed.unlockedPhase, 0, 99), typeof parsed.stars?.['phase-60'] === 'number' && parsed.stars?.['phase-60'] > 0 ? 60 : 0, typeof parsed.stars?.['phase-70'] === 'number' && parsed.stars?.['phase-70'] > 0 ? 70 : 0),
+      lastPhase: clampInteger(parsed.lastPhase, 0, 99),
       bestScores: normalizeRecord(parsed.bestScores, 1_000_000_000),
       stars: normalizeRecord(parsed.stars, 3),
       settings: {
@@ -80,6 +80,6 @@ function clampNumber(value: unknown, min: number, max: number, fallback: number)
 function normalizeRecord(value: unknown, max: number): Record<string, number> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value)
-    .filter(([key, item]) => /^phase-(0[1-9]|[1-6][0-9]|70)$/.test(key) && typeof item === 'number' && Number.isFinite(item))
+    .filter(([key, item]) => /^phase-(0[1-9]|[1-9][0-9]|100)$/.test(key) && typeof item === 'number' && Number.isFinite(item))
     .map(([key, item]) => [key, clampInteger(item, 0, max)]));
 }
