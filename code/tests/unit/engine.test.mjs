@@ -4,15 +4,25 @@ import levels from '../../src/game/levels/levels.json' with { type: 'json' };
 import { MAX_PARTICLES, QuantumBreakoutEngine } from '../../src/game/engine/QuantumBreakoutEngine.js';
 import { GAME_CLOCK_INTERVAL_SECONDS } from '../../src/game/engine/GameClock.js';
 
-test('seventy declarative phases preserve identifiers, grouping and unique layouts', () => {
-  assert.equal(levels.length, 70);
-  assert.equal(new Set(levels.map((level) => level.id)).size, 70);
-  assert.equal(new Set(levels.map((level) => level.layout.join('|'))).size, 70);
+test('one hundred declarative phases preserve identifiers, grouping and unique layouts', () => {
+  assert.equal(levels.length, 100);
+  assert.equal(new Set(levels.map((level) => level.id)).size, 100);
+  assert.equal(new Set(levels.map((level) => level.layout.join('|'))).size, 100);
   for (const level of levels) assert.ok(level.layout.some((row) => /[1-3A-J]/.test(row)), `${level.id} has no destructible target`);
-  for (let group = 0; group < 7; group += 1) assert.deepEqual(levels.slice(group * 10, group * 10 + 10).map((level) => level.campaignLevel), Array(10).fill(group));
+  for (let group = 0; group < 10; group += 1) assert.deepEqual(levels.slice(group * 10, group * 10 + 10).map((level) => level.campaignLevel), Array(10).fill(group));
   for (const level of levels.slice(20)) assert.ok((level.layout.join('').match(/N/g) ?? []).length <= 2, `${level.id} has too many original neutrinos`);
   assert.ok(levels.slice(50, 60).every((level) => level.lastBlockChallenge));
-  assert.ok(levels.slice(60).every((level) => level.layout.join('').includes('P')));
+  assert.ok(levels.slice(60, 70).every((level) => level.layout.join('').includes('P')));
+  assert.ok(levels.slice(70).every((level) => level.descendingNumberedBlocks && level.layout.join('').includes('M')));
+  assert.equal(levels[99].name, 'COLAPSO QUÂNTICO');
+  assert.equal(levels[99].boss, true);
+  for (const [index, group] of [[70, 'launcher-entanglement'], [80, 'wormholes-chambers'], [90, 'atomic-bomb']]) assert.ok(levels.slice(index, index + 10).every((level) => level.hardMechanic === group));
+  for (const level of levels.slice(70)) {
+    const symbols = new Set(level.layout.join('').replace(/[. ]/g, ''));
+    assert.ok([...symbols].every((symbol) => /[0-9M]/.test(symbol)), `${level.id} contains a non-descending common block`);
+    assert.ok((level.layout.join('').match(/[0-9]/g) ?? []).length >= 20, `${level.id} has too few numbered blocks`);
+  }
+  assert.ok(levels.slice(80, 90).every((level) => level.chamberFormation === 'falling-corridor'));
   assert.ok(levels.every((level) => Object.keys(level.guaranteedPowerups ?? {}).length <= 3));
 });
 
@@ -22,7 +32,7 @@ test('tutorial, density, stone counts and diffraction boss configuration stay in
   assert.ok(levels.slice(20, 30).reduce((sum, level) => sum + targets(level), 0) >= Math.ceil(173 * 1.5));
   assert.ok(levels.slice(30, 40).reduce((sum, level) => sum + targets(level), 0) >= Math.ceil(106 * 2));
   for (let phase = 41; phase <= 50; phase += 1) assert.equal((levels[phase - 1].layout.join('').match(/M/g) ?? []).length, phase - 40);
-  assert.ok(levels.slice(49).every((level) => (level.layout.join('').match(/M/g) ?? []).length >= 10));
+  assert.ok(levels.slice(49, 70).every((level) => (level.layout.join('').match(/M/g) ?? []).length >= 10));
   const gates = (level) => level.slitGates ?? (level.slitGate ? [level.slitGate] : []);
   assert.ok(levels.every((level) => gates(level).length <= 3));
   assert.ok(levels.every((level) => gates(level).every((gate) => gate.segments.every(([first, last]) => last - first + 1 <= 6))));
@@ -33,12 +43,12 @@ test('tutorial, density, stone counts and diffraction boss configuration stay in
   assert.equal(levels[59].boss, true);
   assert.equal(levels[59].slitGates.length, 3);
   assert.ok(levels[59].slitGates.every((gate) => gate.segments[0][1] - gate.segments[0][0] + 1 <= 6));
-  assert.ok(levels.slice(60).every((level) => level.layout.join('').includes('P')));
-  assert.ok(levels.slice(50).filter((level) => gates(level).length).length < 10);
-  assert.ok(levels.slice(50).every((level) => (level.guaranteedPowerups && Object.values(level.guaranteedPowerups).filter((kind) => ['add-three', 'triple'].includes(kind)).length <= 3)));
+  assert.ok(levels.slice(60, 70).every((level) => level.layout.join('').includes('P')));
+  assert.ok(levels.slice(50, 70).filter((level) => gates(level).length).length < 10);
+  assert.ok(levels.slice(50, 70).every((level) => (level.guaranteedPowerups && Object.values(level.guaranteedPowerups).filter((kind) => ['add-three', 'triple'].includes(kind)).length <= 3)));
   assert.ok(levels.slice(10).every((level) => (level.layout.join('').match(/F/g) ?? []).length <= 3));
   assert.ok(levels.slice(20).every((level) => (level.layout.join('').match(/N/g) ?? []).length <= 2));
-  assert.ok(levels.slice(60).every((level) => (level.layout.join('').match(/P/g) ?? []).length === 2));
+  assert.ok(levels.slice(60, 70).every((level) => (level.layout.join('').match(/P/g) ?? []).length === 2));
   assert.equal(levels[57].staticStoneFormation, 'ricochet-chamber');
   assert.equal(levels[57].staticFormationPolicy.entrance, 'bottom-center');
   for (const level of levels.slice(20, 30)) assert.ok(level.layout.join('').includes('F'), `${level.id} should retain radiation access`);
@@ -124,6 +134,109 @@ test('phase 60 moves its diffraction barrier with stones and spawns the next sto
   engine.updateMovingStones(0.02, engine.clock.advance(3.01));
   const spawned = engine.blocks.find((block) => block.moving && block.row === -1);
   assert.ok(spawned);
+});
+
+test('Hard numbered blocks descend on their resistance cadence', () => {
+  const hard = {
+    ...levels[70],
+    layout: ['3...........', '............'],
+    movingStones: { timeToCriticalSeconds: 120, spawnIntervalSeconds: 30, maxActive: 1 },
+  };
+  const engine = new QuantumBreakoutEngine([hard], { random: () => 0.99 });
+  engine.resize(400, 800);
+  engine.startLevel(0);
+  const numbered = engine.blocks.find((block) => block.symbol === '3');
+  assert.equal(numbered.moving, true);
+  assert.equal(numbered.descentCyclesRequired, 3);
+  const originalRow = numbered.row;
+  engine.updateMovingStones(0, 1);
+  engine.updateMovingStones(0, 1);
+  assert.equal(numbered.row, originalRow);
+  engine.updateMovingStones(0, 1);
+  assert.equal(numbered.row, originalRow + 1);
+});
+
+test('Hard launch planning pauses the simulation and confirms a directed launch', () => {
+  const engine = new QuantumBreakoutEngine([levels[70]], { random: () => 0.99 });
+  engine.resize(400, 800);
+  engine.startLevel(0);
+  engine.launch();
+  assert.equal(engine.status, 'planning');
+  engine.update(50);
+  assert.equal(engine.clock.cycles, 0);
+  engine.setLaunchAngle(0.4);
+  engine.confirmPlan();
+  assert.equal(engine.status, 'playing');
+  assert.ok(engine.particles[0].vx > 0);
+  assert.equal(engine.clock.cycles, 0);
+});
+
+test('Hard emanglement splits damage once per phase', () => {
+  const engine = new QuantumBreakoutEngine([levels[70]], { random: () => 0.99 });
+  engine.startLevel(0);
+  engine.status = 'playing';
+  const source = engine.particles[0];
+  source.attached = false; source.vx = 0; source.vy = -engine.ballSpeed();
+  assert.equal(engine.activateEntanglement(), true);
+  assert.equal(engine.particles.length, 2);
+  assert.ok(engine.particles.every((particle) => particle.entangled && particle.damage === 0.5));
+  assert.equal(engine.activateEntanglement(), false);
+});
+
+test('atomic bomb applies regional damage, limited uses and clock cooldown', () => {
+  const level = { ...levels[90], layout: ['145.......', '.4........', '..........'], movingStones: undefined };
+  const engine = new QuantumBreakoutEngine([level], { random: () => 0.99 });
+  engine.resize(400, 800);
+  engine.startLevel(0);
+  engine.status = 'playing';
+  const center = engine.blocks.find((block) => block.row === 0 && block.column === 0);
+  const orthogonal = engine.blocks.find((block) => block.row === 0 && block.column === 1);
+  const far = engine.blocks.find((block) => block.row === 0 && block.column === 2);
+  const diagonal = engine.blocks.find((block) => block.row === 1 && block.column === 1);
+  assert.equal(engine.activateAtomicBomb(center.x, center.y), true);
+  assert.ok(!engine.blocks.includes(center));
+  assert.equal(orthogonal.hp, orthogonal.maxHp * 0.5);
+  assert.equal(far.hp, far.maxHp * 0.9);
+  assert.equal(diagonal.hp, diagonal.maxHp * 0.75);
+  assert.equal(engine.hardPowerState.atomicCooldownCycles, 10);
+  assert.equal(engine.activateAtomicBomb(center.x, center.y), false);
+});
+
+test('wormholes transport particles and recharge after thirty gameplay cycles', () => {
+  const engine = new QuantumBreakoutEngine([levels[80]], { random: () => 0.99 });
+  engine.resize(400, 800);
+  engine.startLevel(0);
+  engine.status = 'playing';
+  const first = { row: 0, column: 0 };
+  const second = { row: 2, column: 2 };
+  const point = ({ row, column }) => ({ x: engine.cell.left + (column + 0.5) * engine.cell.width, y: engine.cell.top + (row + 0.5) * engine.cell.height });
+  assert.equal(engine.placeWormhole(...Object.values(point(first))), false);
+  assert.equal(engine.placeWormhole(...Object.values(point(second))), true);
+  const particle = engine.particles[0];
+  Object.assign(particle, point(first), { attached: false, vx: 0, vy: -engine.ballSpeed() });
+  engine.resolveWormhole(particle);
+  assert.deepEqual({ x: particle.x, y: particle.y }, point(second));
+  assert.equal(engine.hardPowerState.wormholeCooldownCycles, 30);
+});
+
+test('Hardcore generates endless descending waves and keeps attempt score and elapsed time', () => {
+  const hard = { ...levels[0], id: 'hardcore-test', campaignLevel: 1, hardcore: true, layout: ['1...........', '............'], movingStones: { timeToCriticalSeconds: 90, spawnIntervalSeconds: 18, maxActive: 12 } };
+  const engine = new QuantumBreakoutEngine([hard], { random: () => 0.99 });
+  engine.resize(400, 800);
+  engine.startLevel(0);
+  engine.launch();
+  engine.update(5000);
+  engine.status = 'paused';
+  engine.update(2000);
+  assert.equal(engine.hardcoreElapsedSeconds, 7);
+  const target = engine.blocks.find((block) => !block.indestructible);
+  engine.status = 'playing';
+  engine.destroyBlock(target);
+  assert.equal(engine.hardcoreWave, 2);
+  assert.equal(engine.levelIndex, 1);
+  assert.equal(engine.score, target.scoreValue);
+  assert.equal(engine.hardcoreElapsedSeconds, 7);
+  assert.ok(engine.blocks.some((block) => block.moving));
 });
 
 test('slit diffraction splits into five reduced-force mini-particles once', () => {

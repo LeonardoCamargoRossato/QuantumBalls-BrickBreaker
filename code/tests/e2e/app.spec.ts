@@ -96,7 +96,7 @@ test('mobile canvas uses the available area without horizontal page overflow', a
   expect(bounds?.height).toBeGreaterThan(500);
 });
 
-test('V4 campaign exposes level 6, migrates a cleared legacy phase 60, and keeps a vertical canvas', async ({ page }) => {
+test('campaign exposes level 6, migrates a cleared legacy phase 60, and keeps a vertical canvas', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => localStorage.setItem('quantum-balls-progress-v1', JSON.stringify({
     unlockedPhase: 59,
@@ -117,4 +117,38 @@ test('V4 campaign exposes level 6, migrates a cleared legacy phase 60, and keeps
   const bounds = await canvas.boundingBox();
   expect(bounds?.height).toBeGreaterThan(bounds?.width ?? 0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('Hard phase 71 requires a 30 second launch plan and exposes its one-use entanglement power', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('quantum-balls-progress-v1', JSON.stringify({ unlockedPhase: 70, lastPhase: 70, tutorialSeen: true, tutorialVersion: 2 })));
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Fases', exact: true }).click();
+  for (let level = 0; level < 7; level += 1) await page.getByRole('button', { name: 'Próximo nível' }).click();
+  await page.getByRole('button', { name: /Jogar fase 71/i }).click();
+  const canvas = page.getByTestId('game-canvas');
+  await canvas.click();
+  await expect(page.getByRole('heading', { name: 'Defina a trajetória' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Confirmar lançamento' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Emaranhamento · 1 uso' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Confirmar lançamento' }).click();
+  const entanglement = page.getByRole('button', { name: 'Emaranhamento · 1 uso' });
+  await expect(entanglement).toBeEnabled();
+  await entanglement.click();
+  await expect(page.getByRole('button', { name: 'Emaranhamento · usado' })).toBeDisabled();
+});
+
+test('Hardcore saves a local ranking entry and the final field capture', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('quantum-balls-progress-v1', JSON.stringify({ unlockedPhase: 99, lastPhase: 99, tutorialSeen: true, tutorialVersion: 2 })));
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Modo Hardcore' }).click();
+  await page.getByRole('button', { name: 'Iniciar Hardcore' }).click();
+  await expect(page.getByRole('button', { name: 'Forçar derrota de teste' })).toBeVisible();
+  await page.getByRole('button', { name: 'Forçar derrota de teste' }).click();
+  await expect(page.getByRole('heading', { name: 'Hardcore encerrado' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Captura final do campo Hardcore' })).toBeVisible();
+  await page.getByRole('button', { name: 'Voltar ao menu' }).click();
+  await page.getByRole('button', { name: 'Modo Hardcore' }).click();
+  await expect(page.getByText(/1 ondas/)).toBeVisible();
+  await expect(page.getByText(/colisões/)).toBeVisible();
+  await expect(page.getByText('Ver captura do recorde')).toBeVisible();
 });

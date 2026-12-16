@@ -7,7 +7,7 @@ import levels from '../../src/game/levels/levels.json' with { type: 'json' };
 const destructibleBlocks = (level) => level.layout.join('').split('').filter(isDestructibleSymbol);
 
 test('all campaign phases meet the density and resistance limits', () => {
-  assert.equal(levels.length, 70);
+  assert.equal(levels.length, 100);
   for (const level of levels) {
     const blocks = destructibleBlocks(level);
     const max = Math.max(...blocks.map(resistanceForSymbol));
@@ -18,7 +18,7 @@ test('all campaign phases meet the density and resistance limits', () => {
     assert.ok(max <= cap, `${level.id}: resistance ${max} exceeds ${cap}`);
   }
   const beginner = levels.filter((level) => level.campaignLevel <= 2);
-  const intermediate = levels.filter((level) => level.campaignLevel >= 3);
+  const intermediate = levels.filter((level) => level.campaignLevel >= 3 && level.campaignLevel <= 6);
   const average = (items) => items.reduce((sum, level) => sum + destructibleBlocks(level).length, 0) / items.length;
   assert.ok(average(beginner) >= 28, `beginner average ${average(beginner)}`);
   assert.ok(average(intermediate) >= 30, `intermediate average ${average(intermediate)}`);

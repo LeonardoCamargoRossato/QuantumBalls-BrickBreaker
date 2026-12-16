@@ -1,18 +1,19 @@
 # Relógio global de ciclos
 
-## Estado do checkpoint
+## Estado na V5
 
-Checkpoint A da V5 — fundação parcial implementada. O relógio global já avança junto com o tempo fixo da simulação e governa geração e descida das pedras existentes. O catálogo progressivo de estratégias e a compatibilidade dos saves com registros até a fase 100 também foram iniciados. Planejamento, interface e recargas dos poderes permanecem pendentes; esta entrega não declara o checkpoint A concluído.
+O relógio global é compartilhado pela campanha, pelos poderes com recarga e pelo modo Hardcore. O intervalo padrão é **3 segundos simulados**, configurável por fase via `clockIntervalSeconds`. A configuração atual mantém o padrão de três segundos em todas as fases.
 
-## Regra vigente
+## Regras
 
-- Um ciclo global dura **3 segundos de simulação** (`GAME_CLOCK_INTERVAL_SECONDS` em `code/src/game/engine/GameClock.js`).
-- O relógio recebe deltas do passo fixo do motor, acumula a fração restante e pode emitir mais de um ciclo se receber um delta longo.
-- O contador reinicia ao iniciar outra tentativa ou fase.
-- O relógio não avança quando o motor está pausado, durante a cascata isolada do neutrino ou enquanto uma cinemática suspende a física.
-- A V4 já declarava tempo aproximado até a linha crítica por fase. Essa configuração é convertida em ciclos por descida (`round(tempo por linha / 3 s)`) para aproximar o ritmo existente; a geração converte seu intervalo em ciclos inteiros (`ceil(intervalo / 3 s)`). A mesma fonte de ciclo passa a comandar ambos.
-- Os contadores de movimento e geração contam ciclos globais; não existem temporizadores independentes por pedra.
+- O relógio acumula o tempo do passo fixo e emite um ou mais ciclos conforme necessário.
+- O contador reinicia ao iniciar outra tentativa ou fase; a pontuação de campanha permanece independente.
+- Pausa, planejamento de lançamento, cascata isolada do neutrino e cinemática suspendem os ciclos do jogo.
+- No planejamento, há um prazo separado de 30 segundos; a confirmação antecipa o lançamento e o fim do prazo o confirma automaticamente.
+- O período de dez ciclos da bomba atômica e de 30 ciclos dos portais começa após seu uso.
+- A duração total da tentativa Hardcore é medida em separado e inclui planejamento e pausa depois do primeiro lançamento, mas não inclui a tela de preparação anterior ao lançamento.
+- Descidas, surgimento de pedras e recargas usam a mesma contagem de ciclos, evitando cronômetros independentes.
 
-## Limites atuais
+## Validação
 
-A cadência de três segundos é um parâmetro provisório de V5. Ainda não existem ciclos de Hardcore, recarga de poderes, pausas estratégicas com prazo próprio ou deslocamento coletivo. Antes de liberar essas funções, o quality gate deve validar o relógio compartilhado em todos os novos estados e preservar o tempo total de tentativa separadamente do tempo de simulação.
+Os testes unitários verificam o intervalo configurável, reinício por tentativa e avanço apenas durante os estados ativos do relógio. A suíte de campanha também verifica a movimentação e as recargas. As regras de interface e cenário estão em `documentation/game-design/LEVELS_AND_RULES.md`.
