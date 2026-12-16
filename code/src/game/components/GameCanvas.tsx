@@ -17,6 +17,7 @@ interface GameCanvasProps {
   onSettingsChange: (settings: GameSettings) => void;
   onFinish: (result: { outcome: 'cleared' | 'lost'; levelIndex: number; score: number; lives: number; stars?: number; reason?: string; hardcoreWave?: number; hardcoreElapsedSeconds?: number; hardcoreStats?: { collisions: number; tunnelAttempts: number; tunnelSuccesses: number }; finalCapture?: string }) => void;
   onLeave: () => void;
+  onOpenStrategies: () => void;
   onTutorialSkip: () => void;
 }
 
@@ -33,7 +34,10 @@ interface Snapshot {
   cascade: { active: boolean; generation: number; activeNeutrinos: number };
   recoveryRemaining: number;
   planningRemaining: number;
+  planningKind: string | null;
   launchAngle: number;
+  entanglementPreviewResistance: number | null;
+  entanglementOptions: number[];
   hardPowerState: { entanglementUsed: boolean; atomicUses: number; atomicCooldownCycles: number; wormholeCooldownCycles: number; wormholes: Array<{ row: number; column: number }> };
   hardcore: boolean;
   hardcoreWave: number;
@@ -51,7 +55,7 @@ type EngineLevel = {
 
 const hardcoreData: EngineLevel[] = [{ id: 'hardcore-wave-1', name: 'Hardcore · onda 1', layout: ['............','............','..1.2.3.4...','..2.3.4.5...','............','...MMMM.....','............'], campaignLevel: 10, difficulty: 'Hardcore', hardcore: true, descendingNumberedBlocks: true, movingStones: { timeToCriticalSeconds: 120, spawnIntervalSeconds: 24, maxActive: 12 } }];
 
-export function GameCanvas({ phase, initialScore, initialLives, tutorial = false, hardcore = false, settings, onSettingsChange, onFinish, onLeave, onTutorialSkip }: GameCanvasProps) {
+export function GameCanvas({ phase, initialScore, initialLives, tutorial = false, hardcore = false, settings, onSettingsChange, onFinish, onLeave, onOpenStrategies, onTutorialSkip }: GameCanvasProps) {
   const activeLevels: EngineLevel[] = tutorial ? tutorialData as unknown as EngineLevel[] : hardcore ? hardcoreData : levelsData as unknown as EngineLevel[];
   const scientificCaption = tutorial ? undefined : activeLevels[phase]?.scientificCaption;
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -60,7 +64,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   const settingsRef = useRef(settings);
   const callbacksRef = useRef({ onFinish, onLeave });
   const keysRef = useRef(new Set<string>());
-  const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 1, particles: 1, blocks: 0, phase: tutorial || hardcore ? 0 : phase + 1, phases: activeLevels.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0, planningRemaining: 0, launchAngle: 0, hardPowerState: { entanglementUsed: false, atomicUses: 0, atomicCooldownCycles: 0, wormholeCooldownCycles: 0, wormholes: [] }, hardcore: false, hardcoreWave: 0, hardcoreElapsedSeconds: 0 });
+  const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 1, particles: 1, blocks: 0, phase: tutorial || hardcore ? 0 : phase + 1, phases: activeLevels.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0, planningRemaining: 0, planningKind: null, launchAngle: 0, entanglementPreviewResistance: null, entanglementOptions: [], hardPowerState: { entanglementUsed: false, atomicUses: 0, atomicCooldownCycles: 0, wormholeCooldownCycles: 0, wormholes: [] }, hardcore: false, hardcoreWave: 0, hardcoreElapsedSeconds: 0 });
   const [tutorialNotice, setTutorialNotice] = useState<{ label: string; text: string } | null>(() => tutorial ? { label: 'CONTROLES', text: 'Deslize para mover a plataforma.' } : null);
   const tutorialNoticeRef = useRef(tutorialNotice);
   const tutorialNoticeQueue = useRef<Array<{ label: string; text: string }>>([]);
@@ -68,6 +72,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   const closeTutorialNoticeRef = useRef<() => void>(() => {});
   const [pauseSettingsOpen, setPauseSettingsOpen] = useState(false);
   const [selectedHardPower, setSelectedHardPower] = useState<'wormholes' | 'atomic-bomb' | null>(null);
+  const [showEntanglementDetails, setShowEntanglementDetails] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(document.documentElement.classList.contains('game-expanded'));
   const [showMoveHint, setShowMoveHint] = useState(tutorial || phase < 10);
 
@@ -231,9 +236,20 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
     engine.resize(rect.width, rect.height);
   }, [settings.quality]);
 
+  const updateLauncherAim = (engine: QuantumBreakoutEngine, x: number, y: number) => {
+    if (engine.levels[engine.levelIndex]?.campaignLevel !== 7 || !['ready', 'planning'].includes(engine.status)) return false;
+    const attached = engine.particles.some((particle) => particle.attached);
+    if (!attached && engine.planningKind !== 'launcher') return false;
+    const pivotY = engine.paddle.y - engine.paddle.height / 2;
+    engine.setLaunchAngle(Math.atan2(x - engine.paddle.x, Math.max(2, pivotY - y)));
+    return true;
+  };
+
   const onPointerMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
-    engineRef.current?.setTarget(event.clientX - rect.left);
+    const engine = engineRef.current;
+    const x = event.clientX - rect.left, y = event.clientY - rect.top;
+    if (!engine || !updateLauncherAim(engine, x, y)) engine?.setTarget(x);
     setShowMoveHint(false);
   };
 
@@ -241,7 +257,9 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* pointer capture is optional */ }
     soundRef.current?.unlock();
     const rect = event.currentTarget.getBoundingClientRect();
-    engineRef.current?.setTarget(event.clientX - rect.left);
+    const engine = engineRef.current;
+    const x = event.clientX - rect.left, y = event.clientY - rect.top;
+    if (!engine || !updateLauncherAim(engine, x, y)) engine?.setTarget(x);
     if (selectedHardPower === 'atomic-bomb') {
       if (engineRef.current?.activateAtomicBomb(event.clientX - rect.left, event.clientY - rect.top)) setSelectedHardPower(null);
       return;
@@ -285,8 +303,8 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
         <button className="icon-button" type="button" onClick={togglePause} aria-label={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'} title={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'}>{snapshot.status === 'paused' ? '▶' : 'Ⅱ'}</button>
       </header>
       {!tutorial && !hardcore && phase >= 70 && <div className="hard-power-toolbar" aria-label="Poderes avançados">
-        {phase < 80 && <button className="hard-power-button" type="button" disabled={snapshot.hardPowerState.entanglementUsed || snapshot.status !== 'playing'} onClick={() => engineRef.current?.activateEntanglement()}>
-          {snapshot.hardPowerState.entanglementUsed ? 'Emaranhamento · usado' : 'Emaranhamento · 1 uso'}
+        {phase < 80 && <button className="hard-power-button" type="button" disabled={snapshot.hardPowerState.entanglementUsed || !['ready', 'playing'].includes(snapshot.status)} onClick={() => { setShowEntanglementDetails(false); engineRef.current?.beginEntanglementSelection(); }}>
+          {snapshot.hardPowerState.entanglementUsed ? 'Emaranhamento · usado' : 'Emaranhamento · escolher número'}
         </button>}
         {phase >= 80 && phase < 90 && <button className={`hard-power-button${selectedHardPower === 'wormholes' ? ' is-selected' : ''}`} type="button" disabled={snapshot.hardPowerState.wormholeCooldownCycles > 0 || snapshot.status !== 'playing'} onClick={() => setSelectedHardPower('wormholes')}>
           {snapshot.hardPowerState.wormholeCooldownCycles > 0 ? `Portais · ${snapshot.hardPowerState.wormholeCooldownCycles} ciclos` : snapshot.hardPowerState.wormholes.length < 2 ? 'Posicionar portais' : 'Reposicionar portais'}
@@ -298,11 +316,11 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       </div>}
       {tutorial && <div className="tutorial-action-bar"><button className="tutorial-skip" type="button" onClick={onTutorialSkip}>Pular tutorial</button></div>}
       <div className="canvas-wrap">
-        <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label="Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas" role="application" tabIndex={0} />
+        <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label={phase >= 70 && phase < 80 ? 'Campo do jogo com canhão lançador; arraste para mirar' : 'Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas'} data-launch-angle={phase >= 70 && phase < 80 ? snapshot.launchAngle.toFixed(2) : undefined} role="application" tabIndex={0} />
         {showMoveHint && <div className="game-move-hint" aria-live="polite">{tutorial && <span className="tutorial-finger" aria-hidden="true">☝</span>}{tutorial ? 'Deslize para mover · mouse ou setas no computador' : '← Deslize para mover →'}</div>}
-        {snapshot.status === 'planning' && <div className="game-overlay planning-overlay" role="dialog" aria-modal="true" aria-labelledby="planning-title">
+        {snapshot.status === 'planning' && snapshot.planningKind === 'launcher' && <div className="game-overlay planning-overlay" role="dialog" aria-modal="true" aria-labelledby="planning-title">
           <div className="overlay-card">
-            <p className="eyebrow">LANÇADOR · PLANEJAMENTO</p><h2 id="planning-title">Defina a trajetória</h2>
+            <p className="eyebrow">LANÇADOR · PLANEJAMENTO</p><h2 id="planning-title">Mire o canhão</h2>
             <p>O campo fica pausado durante o planejamento. O lançamento será confirmado automaticamente ao fim do tempo.</p>
             <strong className="planning-clock" role="timer">{Math.ceil(snapshot.planningRemaining)} s</strong>
             <div className="planning-aim-controls" aria-label="Direção de lançamento">
@@ -310,6 +328,20 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
               <button className="button button-secondary" type="button" aria-label="Mirar para cima" onClick={() => engineRef.current?.setLaunchAngle(0)}>↑</button>
               <button className="button button-secondary" type="button" aria-label="Mirar à direita" onClick={() => engineRef.current?.setLaunchAngle((engineRef.current?.launchAngle ?? 0) + 0.18)}>↗</button>
             </div>
+          </div>
+        </div>}
+        {snapshot.status === 'planning' && snapshot.planningKind === 'entanglement' && <div className="game-overlay planning-overlay entanglement-overlay" role="dialog" aria-modal="true" aria-labelledby="entanglement-title">
+          <div className="overlay-card">
+            <p className="eyebrow">EMARANHAMENTO · 30 SEGUNDOS</p><h2 id="entanglement-title">Escolha os blocos numéricos</h2>
+            <p>O jogo fica pausado. Escolha uma resistência para destacar todos os blocos iguais e emaranhá-los.</p>
+            <strong className="planning-clock" role="timer">{Math.ceil(snapshot.planningRemaining)} s</strong>
+            <div className="entanglement-symbol-legend" aria-label="Símbolos dos blocos emaranhados">∞ <span>·</span> Ψ <span>·</span> ↔</div>
+            <div className="entanglement-options" aria-label="Resistências disponíveis">
+              {snapshot.entanglementOptions.map((resistance) => <button key={resistance} className={`entanglement-option${snapshot.entanglementPreviewResistance === resistance ? ' is-selected' : ''}`} type="button" aria-pressed={snapshot.entanglementPreviewResistance === resistance} onClick={() => engineRef.current?.selectEntanglementResistance(resistance)}>Número {resistance}<small>{engineRef.current?.blocks.filter((block) => !block.indestructible && !block.special && block.blockType === 'common' && block.resistanceOriginal === resistance).length} blocos</small></button>)}
+            </div>
+            <button className="text-button" type="button" aria-expanded={showEntanglementDetails} onClick={() => setShowEntanglementDetails((shown) => !shown)}>{showEntanglementDetails ? 'Ocultar explicação' : 'Entender mais'}</button>
+            {showEntanglementDetails && <p className="entanglement-explanation">Ao atingir um bloco marcado, a força do elétron é dividida pelo número de blocos do grupo e o dano é aplicado a todos eles ao mesmo tempo. Dano fracionário se acumula. Cada integrante destruído concede seus próprios pontos.</p>}
+            <button className="button button-secondary" type="button" onClick={onOpenStrategies}>Ver estratégias</button>
           </div>
         </div>}
         {snapshot.lastBlockRemaining !== null && <div className={`last-block-timer${snapshot.lastBlockRemaining <= 10 ? ' is-critical' : snapshot.lastBlockRemaining <= 20 ? ' is-warning' : ''}`} role="timer" aria-live="off">{String(Math.floor(snapshot.lastBlockRemaining / 60)).padStart(2,'0')}:{String(Math.ceil(snapshot.lastBlockRemaining % 60)).padStart(2,'0')}</div>}
@@ -348,7 +380,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
         {(import.meta.env.DEV || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && <button className="diagnostics-test-trigger" type="button" onClick={() => { const engine = engineRef.current; if (!engine) return; engine.lives = 1; engine.releaseAllParticles(); engine.photons.length = 0; engine.neutrinos.length = 0; engine.cascade = null; engine.status = 'playing'; engine.loseParticleSet(); }}>Forçar derrota de teste</button>}
       </div>
       <footer className={`game-controls-hint${scientificCaption ? ' has-caption' : ''}`}>
-        {snapshot.status === 'planning' && <button className="button button-primary planning-confirm-button" type="button" onClick={() => engineRef.current?.confirmPlan()}>Confirmar lançamento</button>}
+        {snapshot.status === 'planning' && <button className="button button-primary planning-confirm-button" type="button" onClick={() => engineRef.current?.confirmPlan()}>{snapshot.planningKind === 'entanglement' ? 'Confirmar emaranhamento' : 'Confirmar lançamento'}</button>}
         <div className="game-controls-row"><span>Mouse ou toque: mover plataforma</span><span>← → / A D: mover</span><span>Espaço: lançar</span><span>Esc / P: pausar</span></div>
         {scientificCaption && <span className="science-caption">{scientificCaption}</span>}
       </footer>

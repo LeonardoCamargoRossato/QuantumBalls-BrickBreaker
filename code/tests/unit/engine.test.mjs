@@ -160,8 +160,10 @@ test('Hard launch planning pauses the simulation and confirms a directed launch'
   const engine = new QuantumBreakoutEngine([levels[70]], { random: () => 0.99 });
   engine.resize(400, 800);
   engine.startLevel(0);
+  engine.setLaunchAngle(0.4);
   engine.launch();
   assert.equal(engine.status, 'planning');
+  assert.equal(engine.launchAngle, 0.4);
   engine.update(50);
   assert.equal(engine.clock.cycles, 0);
   engine.setLaunchAngle(0.4);
@@ -171,16 +173,30 @@ test('Hard launch planning pauses the simulation and confirms a directed launch'
   assert.equal(engine.clock.cycles, 0);
 });
 
-test('Hard emanglement splits damage once per phase', () => {
-  const engine = new QuantumBreakoutEngine([levels[70]], { random: () => 0.99 });
+test('Hard emanglement selects same-resistance blocks, distributes damage, and commits once', () => {
+  const hard = { ...levels[70], layout: ['1112........', '............'], movingStones: { timeToCriticalSeconds: 120, spawnIntervalSeconds: 30, maxActive: 1 } };
+  const engine = new QuantumBreakoutEngine([hard], { random: () => 0.99 });
+  engine.resize(400, 800);
   engine.startLevel(0);
-  engine.status = 'playing';
-  const source = engine.particles[0];
-  source.attached = false; source.vx = 0; source.vy = -engine.ballSpeed();
-  assert.equal(engine.activateEntanglement(), true);
-  assert.equal(engine.particles.length, 2);
-  assert.ok(engine.particles.every((particle) => particle.entangled && particle.damage === 0.5));
-  assert.equal(engine.activateEntanglement(), false);
+  assert.deepEqual(engine.getAvailableEntanglementResistances(), [1]);
+  assert.equal(engine.beginEntanglementSelection(), true);
+  assert.equal(engine.status, 'planning');
+  assert.equal(engine.planningRemaining, 30);
+  assert.equal(engine.selectEntanglementResistance(2), false);
+  assert.equal(engine.selectEntanglementResistance(1), true);
+  engine.setLaunchAngle(0.25);
+  engine.confirmPlan();
+  assert.equal(engine.status, 'playing');
+  assert.equal(engine.hardPowerState.entanglementUsed, true);
+  assert.equal(engine.particles.length, 1);
+  const group = engine.blocks.filter((block) => block.entanglementGroupId);
+  assert.equal(group.length, 3);
+  assert.deepEqual(new Set(group.map((block) => block.entanglementSymbol)), new Set(['∞', 'Ψ', '↔']));
+  const particle = engine.particles[0], target = group[0];
+  Object.assign(particle, { attached: false, x: target.x, y: target.y - target.height / 2 - particle.radius - 0.2, vx: 0, vy: engine.ballSpeed() });
+  engine.resolveNearbyBlocks(particle);
+  for (const block of group) assert.ok(Math.abs(block.hp - 2 / 3) < 1e-8);
+  assert.equal(engine.beginEntanglementSelection(), false);
 });
 
 test('atomic bomb applies regional damage, limited uses and clock cooldown', () => {
