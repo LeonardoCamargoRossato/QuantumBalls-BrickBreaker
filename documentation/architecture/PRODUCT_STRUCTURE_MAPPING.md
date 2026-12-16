@@ -14,7 +14,7 @@
 | PSM-RENDER | Renderização | `game/rendering/drawGame.ts` | Canvas programático | Implementado |
 | PSM-AUDIO | Áudio | `game/audio/sound.ts` | Web Audio programático | Implementado |
 | PSM-ASSETS | Assets compartilhados | `code/public/assets/branding/` | `asset-inventory.json` | Inventariado |
-| PSM-CAMPAIGN | Campanha | `levels.json`, `LevelSelectionPage.tsx` | 70 fases, níveis 0–6 | Implementado |
+| PSM-CAMPAIGN | Campanha | `levels.json`, `LevelSelectionPage.tsx` | 100 fases, níveis 0–9; Hardcore em fluxo separado | Implementado |
 | PSM-QUANTUM-POWERS | Poderes quânticos | `QuantumBreakoutEngine.js`, `drawGame.ts` | fótons e cascatas com limites determinísticos | Implementado |
 | PSM-CHALLENGES | Desafios intermediários | `QuantumBreakoutEngine.js`, `GameCanvas.tsx` | pedras móveis e contagem regressiva | Implementado |
 | PSM-DIFFRACTION | Fendas e difração | `levels.json`, `QuantumBreakoutEngine.js`, `drawGame.ts` | Nível 5, fases 51–60 | Implementado |

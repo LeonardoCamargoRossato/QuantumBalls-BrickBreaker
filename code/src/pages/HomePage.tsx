@@ -9,9 +9,10 @@ interface HomePageProps {
   onSettings: () => void;
   onAbout: () => void;
   onStrategies: () => void;
+  onHardcore: () => void;
 }
 
-export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSettings, onAbout, onStrategies }: HomePageProps) {
+export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSettings, onAbout, onStrategies, onHardcore }: HomePageProps) {
   const totalStars = Object.values(progress.stars).reduce((total, stars) => total + stars, 0);
 
   return (
@@ -25,7 +26,7 @@ export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSe
             <button className="button button-primary button-large" type="button" onClick={onPlay}>Jogar agora <span aria-hidden="true">↗</span></button>
             <button className="button button-secondary button-large" type="button" onClick={onContinue}>Continuar · fase {String(progress.lastPhase + 1).padStart(2, '0')}</button>
           </div>
-          <div className="hero-facts"><span>70 fases · iniciante e intermediário</span><span>Trilha e efeitos sonoros</span><span>Sem cadastro</span></div>
+          <div className="hero-facts"><span>100 fases · iniciante, intermediário e avançado</span><span>Trilha e efeitos sonoros</span><span>Sem cadastro</span></div>
         </div>
         <div className="hero-visual" aria-label="Ilustração de uma cascata de partículas sobre blocos coloridos">
           <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
@@ -43,8 +44,8 @@ export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSe
         </div>
         <div className="progress-panel">
           <div className="panel-heading"><div><p className="eyebrow">SEU PROGRESSO</p><h2>Uma fase de cada vez</h2></div><button className="text-button" type="button" onClick={onLevels}>Ver fases <span aria-hidden="true">→</span></button></div>
-          <div className="progress-stats"><div><strong>{String(progress.unlockedPhase + 1).padStart(2, '0')}<small> / 70</small></strong><span>fase liberada</span></div><div><strong>{totalStars}<small> / 210</small></strong><span>estrelas conquistadas</span></div></div>
-          <div className="progress-track" aria-label={`${progress.unlockedPhase + 1} de 70 fases liberadas`}><span style={{ width: `${((progress.unlockedPhase + 1) / 70) * 100}%` }} /></div>
+          <div className="progress-stats"><div><strong>{String(progress.unlockedPhase + 1).padStart(2, '0')}<small> / 100</small></strong><span>fase liberada</span></div><div><strong>{totalStars}<small> / 300</small></strong><span>estrelas conquistadas</span></div></div>
+          <div className="progress-track" aria-label={`${progress.unlockedPhase + 1} de 100 fases liberadas`}><span style={{ width: `${((progress.unlockedPhase + 1) / 100) * 100}%` }} /></div>
         </div>
       </section>
 
@@ -52,6 +53,7 @@ export function HomePage({ progress, onPlay, onContinue, onLevels, onHowTo, onSe
         <button type="button" onClick={onLevels}>Selecionar fase <span>↗</span></button>
         <button type="button" onClick={onHowTo}>Como jogar <span>↗</span></button>
         <button type="button" onClick={onStrategies}>Estratégias de Batalha <span>↗</span></button>
+        <button type="button" onClick={onHardcore}>Modo Hardcore <span>↗</span></button>
         <button type="button" onClick={onSettings}>Configurações <span>↗</span></button>
         <button type="button" onClick={onAbout}>Sobre o jogo <span>↗</span></button>
       </nav>

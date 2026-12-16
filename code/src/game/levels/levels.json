@@ -3137,5 +3137,1028 @@
       "radiationBlocks": 2,
       "originalNeutrinos": 1
     }
+  },
+  {
+    "id": "phase-71",
+    "name": "Lançamento e emaranhamento 01",
+    "description": "Avançado · Lançamento e emaranhamento; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      ".2.5...2.5.1",
+      "5..2.2....1.",
+      "3.3..23.....",
+      ".31M3.52....",
+      "22...35....5",
+      "............",
+      "............"
+    ],
+    "globalNumber": 71,
+    "campaignLevel": 7,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "launcher",
+      "entangled-pair"
+    ],
+    "hardMechanic": "launcher-entanglement",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 118,
+      "spawnIntervalSeconds": 29,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-72",
+    "name": "Lançamento e emaranhamento 02",
+    "description": "Avançado · Lançamento e emaranhamento; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      ".4...4.33...",
+      ".433.15.1..5",
+      ".3.34M..21.2",
+      ".1.2251.5..4",
+      "5.1M..24..23",
+      "............",
+      "............"
+    ],
+    "globalNumber": 72,
+    "campaignLevel": 7,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "launcher",
+      "entangled-pair"
+    ],
+    "hardMechanic": "launcher-entanglement",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 116,
+      "spawnIntervalSeconds": 28,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-73",
+    "name": "Lançamento e emaranhamento 03",
+    "description": "Avançado · Lançamento e emaranhamento; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "1.3.231.43..",
+      ".3.2.41.2...",
+      "M.53.M......",
+      "55....3..53.",
+      "5.M..21...33",
+      "............",
+      "............"
+    ],
+    "globalNumber": 73,
+    "campaignLevel": 7,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "launcher",
+      "entangled-pair"
+    ],
+    "hardMechanic": "launcher-entanglement",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 114,
+      "spawnIntervalSeconds": 27,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-74",
+    "name": "Lançamento e emaranhamento 04",
+    "description": "Avançado · Lançamento e emaranhamento; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "1.2..445.4M5",
+      "42...4..1..M",
+      ".2M2531.4.4.",
+      "233....4..33",
+      "..3M223.3.41",
+      "............",
+      "............"
+    ],
+    "globalNumber": 74,
+    "campaignLevel": 7,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "launcher",
+      "entangled-pair"
+    ],
+    "hardMechanic": "launcher-entanglement",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 112,
+      "spawnIntervalSeconds": 26,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-75",
+    "name": "Lançamento e emaranhamento 05",
+    "description": "Avançado · Lançamento e emaranhamento; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "..3.5522..M.",
+      "4.........32",
+      "3.12..3..4.1",
+      ".2M55M.11.M.",
+      "...1445.11M.",
+      "............",
+      "............"
+    ],
+    "globalNumber": 75,
+    "campaignLevel": 7,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "launcher",
+      "entangled-pair"
+    ],
+    "hardMechanic": "launcher-entanglement",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 110,
+      "spawnIntervalSeconds": 25,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-76",
+    "name": "Lançamento e emaranhamento 06",
+    "description": "Avançado · Lançamento e emaranhamento; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "..5.21.3.4.1",
+      "2M51.433.MM3",
+      "MM..1.1...23",
+      "2.4.3.2M31.3",
+      "541133..42..",
+      "............",
+      "............"
+    ],
+    "globalNumber": 76,
+    "campaignLevel": 7,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "launcher",
+      "entangled-pair"
+    ],
+    "hardMechanic": "launcher-entanglement",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 108,
+      "spawnIntervalSeconds": 24,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-77",
+    "name": "Lançamento e emaranhamento 07",
+    "description": "Avançado · Lançamento e emaranhamento; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      ".3.M.1...M3.",
+      "22..533....M",
+      "2..3434.3155",
+      "5..M3..M.2..",
+      "1M.1.5.M.151",
+      "............",
+      "............"
+    ],
+    "globalNumber": 77,
+    "campaignLevel": 7,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "launcher",
+      "entangled-pair"
+    ],
+    "hardMechanic": "launcher-entanglement",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 106,
+      "spawnIntervalSeconds": 23,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-78",
+    "name": "Lançamento e emaranhamento 08",
+    "description": "Avançado · Lançamento e emaranhamento; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "...M44..322.",
+      "M.5....M5...",
+      ".M5.M1..12.3",
+      "M..5..1.1.M4",
+      ".1....M2..31",
+      "............",
+      "............"
+    ],
+    "globalNumber": 78,
+    "campaignLevel": 7,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "launcher",
+      "entangled-pair"
+    ],
+    "hardMechanic": "launcher-entanglement",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 104,
+      "spawnIntervalSeconds": 22,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-79",
+    "name": "Lançamento e emaranhamento 09",
+    "description": "Avançado · Lançamento e emaranhamento; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "3..M.M.2.4.2",
+      ".212.M.3M42.",
+      "M.3..4.3.153",
+      "1M.M.4..33M2",
+      ".M32355...5.",
+      "............",
+      "............"
+    ],
+    "globalNumber": 79,
+    "campaignLevel": 7,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "launcher",
+      "entangled-pair"
+    ],
+    "hardMechanic": "launcher-entanglement",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 102,
+      "spawnIntervalSeconds": 21,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-80",
+    "name": "Lançamento e emaranhamento 10",
+    "description": "Avançado · Lançamento e emaranhamento; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "..1....2..55",
+      "1.5.MMM...3.",
+      "...5..2.3MM.",
+      "4.M1..31M.24",
+      ".M134MM..5.2",
+      "............",
+      "............"
+    ],
+    "globalNumber": 80,
+    "campaignLevel": 7,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "launcher",
+      "entangled-pair"
+    ],
+    "hardMechanic": "launcher-entanglement",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 100,
+      "spawnIntervalSeconds": 20,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-81",
+    "name": "Buracos de minhoca e câmaras 11",
+    "description": "Avançado · portais bidirecionais e câmaras de pedras móveis.",
+    "layout": [
+      "..M3413.4M..",
+      "..M.43421M..",
+      "..M211145M..",
+      "..M1.1.52M..",
+      "..M43.3.4M..",
+      "..MMMMMMMM..",
+      "............"
+    ],
+    "globalNumber": 81,
+    "campaignLevel": 8,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "wormholes",
+      "chambers"
+    ],
+    "hardMechanic": "wormholes-chambers",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 98,
+      "spawnIntervalSeconds": 19,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "chamberFormation": "falling-corridor"
+  },
+  {
+    "id": "phase-82",
+    "name": "Buracos de minhoca e câmaras 12",
+    "description": "Avançado · portais bidirecionais e câmaras de pedras móveis.",
+    "layout": [
+      "..M435243M..",
+      "..M1.3.24M..",
+      "..M42..53M..",
+      "..M.325.5M..",
+      "..M252355M..",
+      "..MMMMMMMM..",
+      "............"
+    ],
+    "globalNumber": 82,
+    "campaignLevel": 8,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "wormholes",
+      "chambers"
+    ],
+    "hardMechanic": "wormholes-chambers",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 96,
+      "spawnIntervalSeconds": 18,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "chamberFormation": "falling-corridor"
+  },
+  {
+    "id": "phase-83",
+    "name": "Buracos de minhoca e câmaras 13",
+    "description": "Avançado · portais bidirecionais e câmaras de pedras móveis.",
+    "layout": [
+      "..M243.55M..",
+      "..M3.2231M..",
+      "..M..4.21M..",
+      "..M151131M..",
+      "..M.45334M..",
+      "..MMMMMMMM..",
+      "............"
+    ],
+    "globalNumber": 83,
+    "campaignLevel": 8,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "wormholes",
+      "chambers"
+    ],
+    "hardMechanic": "wormholes-chambers",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 94,
+      "spawnIntervalSeconds": 17,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "chamberFormation": "falling-corridor"
+  },
+  {
+    "id": "phase-84",
+    "name": "Buracos de minhoca e câmaras 14",
+    "description": "Avançado · portais bidirecionais e câmaras de pedras móveis.",
+    "layout": [
+      "..M.21225M..",
+      "..M525144M..",
+      "..M53.3..M..",
+      "..M21233.M..",
+      "..M2.1431M..",
+      "..MMMMMMMM..",
+      "............"
+    ],
+    "globalNumber": 84,
+    "campaignLevel": 8,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "wormholes",
+      "chambers"
+    ],
+    "hardMechanic": "wormholes-chambers",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 92,
+      "spawnIntervalSeconds": 16,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "chamberFormation": "falling-corridor"
+  },
+  {
+    "id": "phase-85",
+    "name": "Buracos de minhoca e câmaras 15",
+    "description": "Avançado · portais bidirecionais e câmaras de pedras móveis.",
+    "layout": [
+      "..M151124M..",
+      "..M523453M..",
+      "..M1354.4M..",
+      "..M5..54.M..",
+      "..M341..1M..",
+      "..MMMMMMMM..",
+      "............"
+    ],
+    "globalNumber": 85,
+    "campaignLevel": 8,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "wormholes",
+      "chambers"
+    ],
+    "hardMechanic": "wormholes-chambers",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 90,
+      "spawnIntervalSeconds": 15,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "chamberFormation": "falling-corridor"
+  },
+  {
+    "id": "phase-86",
+    "name": "Buracos de minhoca e câmaras 16",
+    "description": "Avançado · portais bidirecionais e câmaras de pedras móveis.",
+    "layout": [
+      "..M4.4512M..",
+      "..M145122M..",
+      "..M2.31.3M..",
+      "..M.4141.M..",
+      "..M.54245M..",
+      "..MMMMMMMM..",
+      "............"
+    ],
+    "globalNumber": 86,
+    "campaignLevel": 8,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "wormholes",
+      "chambers"
+    ],
+    "hardMechanic": "wormholes-chambers",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 88,
+      "spawnIntervalSeconds": 14,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "chamberFormation": "falling-corridor"
+  },
+  {
+    "id": "phase-87",
+    "name": "Buracos de minhoca e câmaras 17",
+    "description": "Avançado · portais bidirecionais e câmaras de pedras móveis.",
+    "layout": [
+      "..M44.2.5M..",
+      "..M31.335M..",
+      "..M255414M..",
+      "..M3532.5M..",
+      "..M.3.553M..",
+      "..MMMMMMMM..",
+      "............"
+    ],
+    "globalNumber": 87,
+    "campaignLevel": 8,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "wormholes",
+      "chambers"
+    ],
+    "hardMechanic": "wormholes-chambers",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 86,
+      "spawnIntervalSeconds": 13,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "chamberFormation": "falling-corridor"
+  },
+  {
+    "id": "phase-88",
+    "name": "Buracos de minhoca e câmaras 18",
+    "description": "Avançado · portais bidirecionais e câmaras de pedras móveis.",
+    "layout": [
+      "..M.4542.M..",
+      "..M515..2M..",
+      "..M1.4441M..",
+      "..M4125.1M..",
+      "..M153455M..",
+      "..MMMMMMMM..",
+      "............"
+    ],
+    "globalNumber": 88,
+    "campaignLevel": 8,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "wormholes",
+      "chambers"
+    ],
+    "hardMechanic": "wormholes-chambers",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 84,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "chamberFormation": "falling-corridor"
+  },
+  {
+    "id": "phase-89",
+    "name": "Buracos de minhoca e câmaras 19",
+    "description": "Avançado · portais bidirecionais e câmaras de pedras móveis.",
+    "layout": [
+      "..M315125M..",
+      "..M.43233M..",
+      "..M24.11.M..",
+      "..M..32.2M..",
+      "..M213534M..",
+      "..MMMMMMMM..",
+      "............"
+    ],
+    "globalNumber": 89,
+    "campaignLevel": 8,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "wormholes",
+      "chambers"
+    ],
+    "hardMechanic": "wormholes-chambers",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 82,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "chamberFormation": "falling-corridor"
+  },
+  {
+    "id": "phase-90",
+    "name": "Buracos de minhoca e câmaras 20",
+    "description": "Avançado · portais bidirecionais e câmaras de pedras móveis.",
+    "layout": [
+      "..M154.54M..",
+      "..M.4121.M..",
+      "..M225311M..",
+      "..M2.55.4M..",
+      "..M134.51M..",
+      "..MMMMMMMM..",
+      "............"
+    ],
+    "globalNumber": 90,
+    "campaignLevel": 8,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "wormholes",
+      "chambers"
+    ],
+    "hardMechanic": "wormholes-chambers",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 80,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "chamberFormation": "falling-corridor"
+  },
+  {
+    "id": "phase-91",
+    "name": "Bomba atômica 21",
+    "description": "Avançado · Bomba atômica; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      ".....M.MM.41",
+      "..3.M..312M.",
+      "1M1MM5.12M.2",
+      "35..4.M25.25",
+      ".M..M......2",
+      "............",
+      "............"
+    ],
+    "globalNumber": 91,
+    "campaignLevel": 9,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "atomic-bomb"
+    ],
+    "hardMechanic": "atomic-bomb",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 78,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-92",
+    "name": "Bomba atômica 22",
+    "description": "Avançado · Bomba atômica; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "MM.M5....3.M",
+      "535.MM..2M2.",
+      "4M33..M2.M51",
+      "13.1.23.5.M4",
+      "13453.M.42..",
+      "............",
+      "............"
+    ],
+    "globalNumber": 92,
+    "campaignLevel": 9,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "atomic-bomb"
+    ],
+    "hardMechanic": "atomic-bomb",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 76,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-93",
+    "name": "Bomba atômica 23",
+    "description": "Avançado · Bomba atômica; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      ".M..3.M.5.4M",
+      "1.M35..2...2",
+      "2...51..2.55",
+      ".M311.M.14.M",
+      "4...M5MMM.M.",
+      "............",
+      "............"
+    ],
+    "globalNumber": 93,
+    "campaignLevel": 9,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "atomic-bomb"
+    ],
+    "hardMechanic": "atomic-bomb",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 74,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-94",
+    "name": "Bomba atômica 24",
+    "description": "Avançado · Bomba atômica; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "..132..4M1.M",
+      "2.M..2M452.3",
+      "1.11..5M3MM.",
+      "4M...5524533",
+      "1M..3M..M12M",
+      "............",
+      "............"
+    ],
+    "globalNumber": 94,
+    "campaignLevel": 9,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "atomic-bomb"
+    ],
+    "hardMechanic": "atomic-bomb",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 72,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-95",
+    "name": "Bomba atômica 25",
+    "description": "Avançado · Bomba atômica; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "..M.5..2...M",
+      ".M.113.M5.33",
+      "M.M....335.M",
+      "M1...M25.M2M",
+      ".2M2.5231.1.",
+      "............",
+      "............"
+    ],
+    "globalNumber": 95,
+    "campaignLevel": 9,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "atomic-bomb"
+    ],
+    "hardMechanic": "atomic-bomb",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 72,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-96",
+    "name": "Bomba atômica 26",
+    "description": "Avançado · Bomba atômica; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "..33M41.M2..",
+      "2.412M11M54.",
+      "M.M154..1...",
+      "..2.2MM..421",
+      "MM.4M534333M",
+      "............",
+      "............"
+    ],
+    "globalNumber": 96,
+    "campaignLevel": 9,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "atomic-bomb"
+    ],
+    "hardMechanic": "atomic-bomb",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 72,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-97",
+    "name": "Bomba atômica 27",
+    "description": "Avançado · Bomba atômica; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      ".4...4.153.M",
+      "M.1M....M34M",
+      ".112M24M45..",
+      "...MM.1.5M34",
+      "M....M.31.22",
+      "............",
+      "............"
+    ],
+    "globalNumber": 97,
+    "campaignLevel": 9,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "atomic-bomb"
+    ],
+    "hardMechanic": "atomic-bomb",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 72,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-98",
+    "name": "Bomba atômica 28",
+    "description": "Avançado · Bomba atômica; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "1.....M1.2M5",
+      "511.M3.3235M",
+      "333M2MM2334.",
+      ".M.4.3.3.MM.",
+      ".M2.315431.M",
+      "............",
+      "............"
+    ],
+    "globalNumber": 98,
+    "campaignLevel": 9,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "atomic-bomb"
+    ],
+    "hardMechanic": "atomic-bomb",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 72,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-99",
+    "name": "Bomba atômica 29",
+    "description": "Avançado · Bomba atômica; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "12M43.2....4",
+      "552...5.2M15",
+      "M.MMM.......",
+      "M2M315.M5143",
+      "..2.M4M...5M",
+      "............",
+      "............"
+    ],
+    "globalNumber": 99,
+    "campaignLevel": 9,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "atomic-bomb"
+    ],
+    "hardMechanic": "atomic-bomb",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 72,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    }
+  },
+  {
+    "id": "phase-100",
+    "name": "COLAPSO QUÂNTICO",
+    "description": "Avançado · Bomba atômica; todos os blocos numéricos e pedras descendem.",
+    "layout": [
+      "M352..1M5125",
+      "423..2M11M3M",
+      ".MMM13..1215",
+      "14.M.M5.43.2",
+      ".M42.3.M..2.",
+      "............",
+      "............"
+    ],
+    "globalNumber": 100,
+    "campaignLevel": 9,
+    "difficulty": "Avançado",
+    "specialPowers": [
+      "atomic-bomb"
+    ],
+    "hardMechanic": "atomic-bomb",
+    "descendingNumberedBlocks": true,
+    "movingStones": {
+      "timeToCriticalSeconds": 72,
+      "spawnIntervalSeconds": 12,
+      "maxActive": 18
+    },
+    "guaranteedPowerups": {},
+    "powerDistribution": {
+      "multiplierDrops": 1,
+      "radiationBlocks": 1,
+      "originalNeutrinos": 1
+    },
+    "boss": true,
+    "bossName": "COLAPSO QUÂNTICO",
+    "scientificCaption": "Nível 9 · Bomba atômica · Fase final da campanha"
   }
 ]

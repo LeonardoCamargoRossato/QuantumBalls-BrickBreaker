@@ -31,7 +31,7 @@ As fases são grades declarativas. Para cada partícula, o motor consulta as cé
 
 ## Campanha e poderes
 
-`levels.json` declara 70 fases em sete níveis; `tutorial.json` mantém a aula da cafeína fora da campanha. Resistência inicial também é a pontuação creditada na destruição. `F` emite quatro fótons que param na primeira colisão; `N` mira alvos próximos distintos em uma cascata com probabilidades por geração. O neutrino atravessa barreiras e pode destruí-las. Essas entidades não entram na lista de elétrons ativos. A persistência mantém a mesma chave, recordes e desbloqueios; `tutorialVersion` migra saves antigos sem os marcar como conclusão do tutorial atualizado.
+`levels.json` declara 100 fases em dez níveis; `tutorial.json` mantém a aula da cafeína fora da campanha. Resistência inicial também é a pontuação creditada na destruição. `F` emite quatro fótons que param na primeira colisão; `N` mira alvos próximos distintos em uma cascata com probabilidades por geração. O neutrino atravessa barreiras e pode destruí-las. Essas entidades não entram na lista de elétrons ativos. As fases 71–100 acrescentam planejamento, poderes de fase e blocos numerados descendentes; o modo Hardcore gera ondas sem limite. Saves da campanha mantêm a chave, recordes e desbloqueios anteriores; o ranking Hardcore usa uma chave local separada.
 
 ## Responsividade
 

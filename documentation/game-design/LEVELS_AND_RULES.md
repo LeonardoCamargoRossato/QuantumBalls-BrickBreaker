@@ -1,6 +1,6 @@
 # Fases e regras de jogo
 
-O jogo mantém 70 fases em sete níveis, além do tutorial separado `tutorial.json`. IDs de campanha e saves legados permanecem estáveis. `.` é espaço vazio, `1`–`3` e `A`–`K` definem resistência, `T` é concreto elegível a tunelamento, `#` concreto comum, `M` pedra móvel, `F` bomba de radiação e `N` neutrino letal. A pontuação é igual à resistência inicial e só é creditada quando o bloco é destruído. `hp` guarda resistência restante; dano fracionário não é arredondado. Ícones especiais e concreto não exibem números.
+O jogo tem 100 fases em dez níveis, além do tutorial separado `tutorial.json`. IDs das fases anteriores e saves legados permanecem estáveis. `.` é espaço vazio, números e `A`–`K` definem resistência, `T` é concreto elegível a tunelamento, `#` concreto comum, `M` pedra móvel, `F` bomba de radiação e `N` neutrino letal. A pontuação é igual à resistência inicial e só é creditada quando o bloco é destruído. `hp` guarda resistência restante; dano fracionário não é arredondado. Ícones especiais e concreto não exibem números.
 
 | Nível | Fases | Dificuldade | Velocidade | Mecanismo |
 |---:|---|---|---:|---|
@@ -11,8 +11,11 @@ O jogo mantém 70 fases em sete níveis, além do tutorial separado `tutorial.js
 | 4 | 41–50 | Intermediário | 1,10x | pedras descendentes (1 a 10) |
 | 5 | 51–60 | Intermediário | 1,20x | difração, dupla fenda e Boss |
 | 6 | 61–70 | Intermediário | 1,30x | prisma e interferência construtiva |
+| 7 | 71–80 | Avançado | 1,40x | lançador, planejamento de 30 s e emaranhamento |
+| 8 | 81–90 | Avançado | 1,50x | portais de minhoca e câmaras descendentes |
+| 9 | 91–100 | Avançado | 1,60x | bomba atômica; fase 100: COLAPSO QUÂNTICO |
 
-O progresso continua no armazenamento local existente; a migração adiciona `tutorialVersion` sem alterar recordes, estrelas ou desbloqueios. Saves anteriores não contam como conclusão do tutorial atualizado. A tela de seleção pagina os sete grupos de dez. O tutorial não entra na numeração da campanha.
+O progresso continua no armazenamento local existente; a migração adiciona `tutorialVersion` sem alterar recordes, estrelas ou desbloqueios. Saves anteriores não contam como conclusão do tutorial atualizado. A tela de seleção pagina os dez grupos de dez. O modo Hardcore infinito libera após concluir a fase 100 e guarda até dez resultados locais com pontuação, ondas, duração, estatísticas e captura final.
 
 ## Tutorial, vida e densidade
 
@@ -44,3 +47,7 @@ Probabilidades fixas, níveis de velocidade e metáforas de partículas são esc
 As fases 51–59 usam barreiras parciais; passagens fora dos segmentos permanecem abertas. Barreiras convencionais têm pelo menos três aberturas e a dupla fenda nas fases 54–56 tem exatamente duas aberturas experimentais. A fase 60 é o único Boss de barreira completa nesta rodada, com três fendas alcançáveis, blocos detectores, radiação, neutrino, dez pedras móveis e cronômetro de 60 segundos para o último bloco. Nas fases 51–60, barreiras móveis e aberturas descem no mesmo passo das pedras. A abertura física considera o raio da partícula e mantém colidíveis as partes sólidas após a difração.
 
 As fases 61–70 combinam dez pedras móveis, surgimento gradual pelo topo, prismas triangulares e portões parciais de difração. Colisões nas três pontas e nas arestas do prisma criam um par de metade da força; halos que se sobrepõem recombinam somente o par correspondente e restauram a força. O contato é rearmado ao sair da forma triangular e ciclos persistentes entre superfícies recebem correção angular pequena e determinística. Um par perdido deixa a parceira independente com dano reduzido. As formações incluem benzeno, água, metano, dióxido de carbono, redes cristalinas, orbitais, padrões de ondas, dupla fenda e interferência, formados por blocos com fórmulas e rótulos moleculares. São metáforas didáticas, não uma simulação de química ou física molecular.
+
+Nas fases 71–80, o jogador define a mira e confirma o lançamento em até 30 segundos; a simulação e as recargas ficam suspensas enquanto escolhe. O emaranhamento é usado uma vez por fase e divide o dano entre duas partículas. Nas fases 81–90, dois portais transportam partículas e pedras numeradas; o par recarrega após 30 ciclos do relógio e as câmaras alteram os corredores disponíveis. Nas fases 91–100, a bomba atômica tem dois usos por fase e recarga de dez ciclos: o centro é destruído, vizinhos ortogonais recebem 50% de dano, diagonais recebem 25% e o restante do campo 10%. Diagonais e o restante só afetam blocos, sem destruir pedras. A fase 100 identifica o confronto como “COLAPSO QUÂNTICO”.
+
+No modo Hardcore, ondas novas são geradas indefinidamente sem zerar pontuação ou duração. Blocos numerados e pedras descem conforme o relógio global. O histórico e o ranking são locais ao navegador/dispositivo; a captura da tela final fica vinculada à tentativa salva.

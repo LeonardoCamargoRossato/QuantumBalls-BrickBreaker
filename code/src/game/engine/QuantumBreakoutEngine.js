@@ -1,5 +1,5 @@
-/** @typedef {{ status: string, score: number, lives: number, particles: number, blocks: number, phase: number, phases: number, lastBlockRemaining: number|null, cascade: {active: boolean, generation: number, activeNeutrinos: number}, recoveryRemaining: number, clockCycles: number, stats: { collisions: number, tunnelAttempts: number, tunnelSuccesses: number } }} EngineSnapshot */
-/** @typedef {{ outcome: 'cleared'|'lost', levelIndex: number, score: number, lives: number, levelScore?: number, stars?: number, reason?: string }} EngineResult */
+/** @typedef {{ status: string, score: number, lives: number, particles: number, blocks: number, phase: number, phases: number, lastBlockRemaining: number|null, cascade: {active: boolean, generation: number, activeNeutrinos: number}, recoveryRemaining: number, clockCycles: number, planningRemaining: number, launchAngle: number, hardPowerState: {entanglementUsed:boolean, atomicUses:number, atomicCooldownCycles:number, wormholeCooldownCycles:number, wormholes:Array<{row:number,column:number}>}, hardcore:boolean, hardcoreWave:number, hardcoreElapsedSeconds:number, stats: { collisions: number, tunnelAttempts: number, tunnelSuccesses: number } }} EngineSnapshot */
+/** @typedef {{ outcome: 'cleared'|'lost', levelIndex: number, score: number, lives: number, levelScore?: number, stars?: number, reason?: string, hardcoreWave?: number, hardcoreElapsedSeconds?: number, hardcoreStats?: {collisions:number,tunnelAttempts:number,tunnelSuccesses:number} }} EngineResult */
 /** @typedef {{ type: 'sound', tone: string } | { type: 'quantum-tunneling', x: number, y: number, barrierId: string } | { type: 'powerup', powerupId: string, label: string, x: number, y: number } | { type: 'quantum-power', power: string, x: number, y: number, label: string } | { type: 'quantum-result', result: 'success'|'failure', x: number, y: number, label: string } | { type: 'tutorial-event', key: string, label: string, text: string } | { type: 'tutorial-letter', letter: string, x: number, y: number } | { type: 'cinematic', active: boolean } | { type: 'challenge', label: string}} EngineEvent */
 /** @typedef {{ random?: () => number, onEvent?: (event: EngineEvent) => void, onSnapshot?: (snapshot: EngineSnapshot) => void, onEnd?: (result: EngineResult) => void, maxParticles?: number, reducedMotion?: boolean }} EngineOptions */
 
@@ -19,7 +19,7 @@ const POWERUPS = [
 ];
 const CAFE_LETTERS = { c: 'C', a: 'A', f: 'F', e: 'É' };
 export const NEUTRINO_CASCADE_LIMITS = Object.freeze({ maxGeneration: 8, maxProjectiles: 64, branchesPerSuccess: 3, maxSeconds: 6, recoverySeconds: 3, recoveryStartSpeed: 0.25 });
-export const LEVEL_SPEEDS = Object.freeze([0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3]);
+export const LEVEL_SPEEDS = Object.freeze([0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6]);
 
 export class QuantumBreakoutEngine {
   /** @param {Array<{id: string, name?: string, layout: string[], campaignLevel?: number, tutorial?: boolean, boss?: boolean, atomLabels?: Record<string,string>, wordLabels?: Record<string,string>, moleculeBonds?: string[][], scientificCaption?: string, lastBlockChallenge?: boolean, guaranteedPowerups?: Record<string,string>, movingStones?: {timeToCriticalSeconds: number, stepSeconds?: number, spawnIntervalSeconds?: number, maxActive?: number}, slitGates?: Array<{row:number,mode:string,openings:number[],segments?:number[][],splitCount?:number,movesWithStones?:boolean}>, slitGate?: {row: number, mode: string, openings: number[], segments?:number[][],movesWithStones?:boolean, splitCount?: number}}>} levels @param {EngineOptions} [options] */
@@ -71,6 +71,10 @@ export class QuantumBreakoutEngine {
     this.stoneSpawnEveryCycles = 0;
     this.spawnColumnCursor = 0;
     this.powerupCounts = { multipliers: 0, reservedMultipliers: 0 };
+    this.hardPowerState = { entanglementUsed: false, atomicUses: 0, atomicCooldownCycles: 0, wormholeCooldownCycles: 0, wormholes: [] };
+    this.hardcoreWave = 0;
+    this.hardcoreStarted = false;
+    this.hardcoreElapsedSeconds = 0;
     this.heartDropsSpawned = 0;
     this.extraLivesGranted = 0;
     this.slitGates = [];
@@ -154,6 +158,7 @@ export class QuantumBreakoutEngine {
           height: 0,
           hp,
           maxHp: hp,
+          atomicIntegrity: barrier ? 2 : null,
           resistanceOriginal: hp,
           indestructible: barrier || prism,
           tunnelable: symbol === 'T' || symbol === 'M',
@@ -164,7 +169,10 @@ export class QuantumBreakoutEngine {
           powerupDrop: level.guaranteedPowerups?.[`${rowIndex},${column}`] ?? null,
           blockType: prism ? 'prism' : barrier ? 'stone' : special ?? 'common',
           scoreValue,
-          moving: symbol === 'M',
+          symbol,
+          moving: symbol === 'M' || (level.descendingNumberedBlocks === true && /^\d$/.test(symbol)),
+          descentCyclesRequired: level.descendingNumberedBlocks === true && /^\d$/.test(symbol) ? Math.max(1, Number(symbol)) : 1,
+          descentCycleProgress: 0,
           animationFromY: null,
           animationElapsed: 0,
           animationDuration: 0.24,
@@ -179,7 +187,7 @@ export class QuantumBreakoutEngine {
     this.slitGates = level.slitGates ?? (level.slitGate ? [level.slitGate] : []);
     this.slitGateRows = this.slitGates.map((gate) => gate.row);
     this.initialTargetCount = this.blocks.filter((block) => !block.indestructible).length;
-    const movingStone = this.blocks.find((block) => block.moving);
+    const movingStone = this.blocks.find((block) => block.symbol === 'M') ?? this.blocks.find((block) => block.moving);
     this.movingStoneTemplate = movingStone ? { ...movingStone } : null;
     this.positionBlocks();
   }
@@ -228,12 +236,17 @@ export class QuantumBreakoutEngine {
     this.stoneMovementCycleCount = 0;
     this.stoneSpawnCycleCount = 0;
     const selectedLevel = this.levels[Math.max(0, Math.min(this.levels.length - 1, index))];
+    this.clock.configure(selectedLevel?.clockIntervalSeconds ?? GAME_CLOCK_INTERVAL_SECONDS);
     this.spawnColumnCursor = ((selectedLevel?.globalNumber ?? index + 1) * 5) % 12;
     const guaranteed = Object.values(selectedLevel?.guaranteedPowerups ?? {});
     this.powerupCounts = {
       multipliers: 0,
       reservedMultipliers: guaranteed.filter((kind) => kind === 'add-three' || kind === 'triple').length,
     };
+    this.hardPowerState = { entanglementUsed: false, atomicUses: 0, atomicCooldownCycles: 0, wormholeCooldownCycles: 0, wormholes: [] };
+    this.hardcoreWave = selectedLevel?.hardcore ? 1 : 0;
+    this.hardcoreStarted = false;
+    this.hardcoreElapsedSeconds = 0;
     this.heartDropsSpawned = 0;
     this.extraLivesGranted = 0;
     this.endReason = null;
@@ -248,7 +261,10 @@ export class QuantumBreakoutEngine {
     this.pausedFromStatus = null;
     this.spawnParticle(true);
     this.configureMovingStones();
-    if (this.levels[this.levelIndex]?.boss) this.effects.push({ x: this.width / 2, y: 82, elapsed: 0, duration: 2.5, kind: 'boss', label: 'BOSS FINAL — INTERFERÊNCIA' });
+    if (this.levels[this.levelIndex]?.boss) {
+      const bossLabel = this.levels[this.levelIndex]?.bossName ?? 'INTERFERÊNCIA';
+      this.effects.push({ x: this.width / 2, y: 82, elapsed: 0, duration: 2.5, kind: 'boss', label: `BOSS FINAL — ${bossLabel}` });
+    }
     this.emitSnapshot();
   }
 
@@ -258,12 +274,126 @@ export class QuantumBreakoutEngine {
 
   launch() {
     if (this.status !== 'ready') return;
+    if (this.hardcoreWave > 0) this.hardcoreStarted = true;
+    if ((this.levels[this.levelIndex]?.campaignLevel ?? 0) >= 7) {
+      this.status = 'planning';
+      this.planningRemaining = 30;
+      this.launchAngle = 0;
+      this.emitSnapshot();
+      return;
+    }
+    this.launchWithAngle((this.random() - 0.5) * 0.72);
+  }
+
+  setLaunchAngle(angle) {
+    if (this.status !== 'planning' || !Number.isFinite(angle)) return;
+    this.launchAngle = Math.max(-1.05, Math.min(1.05, angle));
+    this.emitSnapshot();
+  }
+
+  confirmPlan() {
+    if (this.status !== 'planning') return;
+    this.launchWithAngle(this.launchAngle ?? 0);
+  }
+
+  activateEntanglement() {
+    if (this.levels[this.levelIndex]?.hardMechanic !== 'launcher-entanglement' || this.hardPowerState.entanglementUsed) return false;
+    const source = this.particles.find((particle) => !particle.attached && !particle.entangled);
+    if (!source || this.particles.length >= this.maxParticles) return false;
+    const speed = Math.hypot(source.vx, source.vy) || this.ballSpeed();
+    const angle = Math.atan2(source.vy, source.vx);
+    const pairId = this.nextPairId++;
+    source.damage = (source.damage ?? 1) * 0.5;
+    source.pairId = pairId;
+    source.entangled = true;
+    source.entangledAge = 0;
+    const partner = this.acquireParticle();
+    Object.assign(partner, {
+      id: this.nextParticleId++, x: source.x, y: source.y,
+      vx: Math.cos(angle + 0.48) * speed, vy: Math.sin(angle + 0.48) * speed,
+      radius: source.radius, attached: false, damage: source.damage, pairId, entangled: true,
+      entangledAge: 0, diffractionUsed: source.diffractionUsed ?? false,
+      lifeRemaining: source.lifeRemaining ?? null, visitedPrisms: new Set(source.visitedPrisms ?? []),
+      prismContacts: new Map(source.prismContacts ?? []), barrierContacts: new Set(), trajectoryState: null,
+    });
+    this.particles.push(partner);
+    this.hardPowerState.entanglementUsed = true;
+    this.effects.push({ x: source.x, y: source.y, elapsed: 0, duration: 0.8, kind: 'prism', label: 'Par emaranhado' });
+    this.onEvent({ type: 'quantum-power', power: 'entanglement', x: source.x, y: source.y, label: 'Par emaranhado' });
+    this.emitSnapshot();
+    return true;
+  }
+
+  placeWormhole(x, y) {
+    if (this.levels[this.levelIndex]?.hardMechanic !== 'wormholes-chambers' || this.hardPowerState.wormholeCooldownCycles > 0 || !this.cell) return false;
+    const column = Math.max(0, Math.min(this.cell.columns - 1, Math.floor((x - this.cell.left) / this.cell.width)));
+    const row = Math.max(0, Math.min(this.grid.length - 1, Math.round((y - this.cell.top) / this.cell.height - 0.5)));
+    const portals = this.hardPowerState.wormholes;
+    if (portals.length >= 2) portals.length = 0;
+    portals.push({ row, column });
+    const complete = portals.length === 2;
+    if (complete) this.effects.push({ x, y, elapsed: 0, duration: 1, kind: 'interference', label: 'Buraco de minhoca ativo' });
+    this.emitSnapshot();
+    return complete;
+  }
+
+  activateAtomicBomb(x, y) {
+    if (this.levels[this.levelIndex]?.hardMechanic !== 'atomic-bomb' || this.hardPowerState.atomicUses >= 2 || this.hardPowerState.atomicCooldownCycles > 0 || !this.cell) return false;
+    const column = Math.max(0, Math.min(this.cell.columns - 1, Math.floor((x - this.cell.left) / this.cell.width)));
+    const row = Math.max(0, Math.min(this.grid.length - 1, Math.round((y - this.cell.top) / this.cell.height - 0.5)));
+    const center = this.blocks.find((block) => block.row === row && block.column === column);
+    if (!center) return false;
+    for (const block of [...this.blocks]) {
+      const dx = Math.abs(block.column - column);
+      const dy = Math.abs(block.row - row);
+      const distance = Math.max(dx, dy);
+      if (distance === 0) { this.destroyBlock(block, { allowBarrier: true }); continue; }
+      if (block.indestructible && (dx > 0 && dy > 0 || distance > 1)) continue;
+      const fraction = dx + dy === 1 ? 0.5 : distance === 1 ? 0.25 : 0.1;
+      if (block.indestructible) {
+        if (dx + dy === 1) {
+          block.atomicIntegrity = Math.max(0, (block.atomicIntegrity ?? 2) - 1);
+          if (block.atomicIntegrity === 0) this.destroyBlock(block, { allowBarrier: true });
+        }
+        continue;
+      }
+      block.hp = Math.max(0, block.hp - block.maxHp * fraction);
+      if (block.hp <= 0) this.destroyBlock(block);
+    }
+    this.hardPowerState.atomicUses += 1;
+    this.hardPowerState.atomicCooldownCycles = 10;
+    this.effects.push({ x: center.x, y: center.y, elapsed: 0, duration: 1.1, kind: 'radiation', label: 'BOMBA ATÔMICA' });
+    this.onEvent({ type: 'quantum-power', power: 'atomic-bomb', x: center.x, y: center.y, label: 'Bomba atômica' });
+    this.emitSnapshot();
+    return true;
+  }
+
+  resolveWormhole(particle) {
+    const portals = this.hardPowerState.wormholes;
+    if (portals.length !== 2 || this.hardPowerState.wormholeCooldownCycles > 0 || !this.cell) return;
+    for (let index = 0; index < 2; index += 1) {
+      const source = portals[index];
+      const target = portals[1 - index];
+      const x = this.cell.left + (source.column + 0.5) * this.cell.width;
+      const y = this.cell.top + (source.row + 0.5) * this.cell.height;
+      if (Math.hypot(particle.x - x, particle.y - y) > Math.min(this.cell.width, this.cell.height) * 0.38) continue;
+      particle.x = this.cell.left + (target.column + 0.5) * this.cell.width;
+      particle.y = this.cell.top + (target.row + 0.5) * this.cell.height;
+      particle.barrierContacts?.clear();
+      this.hardPowerState.wormholeCooldownCycles = 30;
+      this.effects.push({ x: particle.x, y: particle.y, elapsed: 0, duration: 0.65, kind: 'interference', label: 'Salto espacial' });
+      this.onEvent({ type: 'quantum-power', power: 'wormhole', x: particle.x, y: particle.y, label: 'Buraco de minhoca' });
+      return;
+    }
+  }
+
+  launchWithAngle(initialAngle) {
     this.status = 'playing';
+    this.planningRemaining = 0;
     const particle = this.particles.find((item) => item.attached);
     if (!particle) return;
     particle.attached = false;
     const speed = this.ballSpeed();
-    const initialAngle = (this.random() - 0.5) * 0.72;
     particle.vx = Math.sin(initialAngle) * speed;
     particle.vy = -Math.cos(initialAngle) * speed;
     this.onEvent({ type: 'sound', tone: 'launch' });
@@ -287,6 +417,17 @@ export class QuantumBreakoutEngine {
   }
 
   update(deltaMs) {
+    if (this.hardcoreStarted && this.hardcoreWave > 0 && ['ready', 'planning', 'playing', 'paused'].includes(this.status) && Number.isFinite(deltaMs) && deltaMs > 0) {
+      this.hardcoreElapsedSeconds += deltaMs / 1000;
+    }
+    if (this.status === 'planning') {
+      const elapsed = Number.isFinite(deltaMs) ? Math.max(0, deltaMs) : 0;
+      this.planningRemaining = Math.max(0, (this.planningRemaining ?? 30) - elapsed / 1000);
+      this.metricsTimer += elapsed;
+      if (this.planningRemaining <= 0) this.confirmPlan();
+      else if (this.metricsTimer >= 100) { this.metricsTimer = 0; this.emitSnapshot(); }
+      return;
+    }
     if (this.status !== 'playing') return;
     const elapsed = Math.min(deltaMs, 50);
     if (this.cascade) {
@@ -348,6 +489,7 @@ export class QuantumBreakoutEngine {
       if (this.resolveSlitGate(particle, previousY, i)) continue;
       this.resolveWalls(particle);
       if (this.status !== 'playing') return;
+      this.resolveWormhole(particle);
       this.resolvePaddle(particle);
       this.refreshPrismContacts(particle);
       this.refreshBarrierContacts(particle);
@@ -364,6 +506,10 @@ export class QuantumBreakoutEngine {
     if (this.status !== 'playing') return;
     this.updateEffects(dt);
     const clockCycles = this.clock.advance(dt);
+    if (clockCycles > 0) {
+      this.hardPowerState.atomicCooldownCycles = Math.max(0, this.hardPowerState.atomicCooldownCycles - clockCycles);
+      this.hardPowerState.wormholeCooldownCycles = Math.max(0, this.hardPowerState.wormholeCooldownCycles - clockCycles);
+    }
     this.updateMovingStones(dt, clockCycles);
     if (this.recoveryRemaining <= 0) this.updateLastBlockTimer(dt);
     if (this.particles.length === 0 && this.status === 'playing' && !this.photons.length && !this.neutrinos.length && !this.cascade) this.loseParticleSet();
@@ -838,10 +984,10 @@ export class QuantumBreakoutEngine {
     const criticalY = this.paddle.y - this.paddle.height / 2 - 14;
     const steps = Math.max(1, Math.ceil((criticalY - (this.cell.top + this.cell.height / 2)) / this.cell.height));
     const descentSeconds = config.stepSeconds ?? config.timeToCriticalSeconds / steps;
-    const interval = Math.max(1, Math.round(descentSeconds / GAME_CLOCK_INTERVAL_SECONDS));
+    const interval = Math.max(1, Math.round(descentSeconds / this.clock.intervalSeconds));
     this.stoneCyclesPerMove = interval;
     this.stoneSpawnEveryCycles = config.spawnIntervalSeconds
-      ? Math.max(1, Math.ceil(config.spawnIntervalSeconds / GAME_CLOCK_INTERVAL_SECONDS))
+      ? Math.max(1, Math.ceil(config.spawnIntervalSeconds / this.clock.intervalSeconds))
       : 0;
   }
 
@@ -883,6 +1029,15 @@ export class QuantumBreakoutEngine {
         }
       }
       }
+      if (this.levels[this.levelIndex]?.descendingNumberedBlocks === true) {
+        for (const stone of this.blocks.filter((block) => block.moving)) {
+          stone.descentCycleProgress = (stone.descentCycleProgress ?? 0) + 1;
+          if (stone.descentCycleProgress < (stone.descentCyclesRequired ?? 1)) continue;
+          if (this.moveDescendingBlock(stone, criticalY)) stone.descentCycleProgress = 0;
+          if (this.status !== 'playing') return;
+        }
+        continue;
+      }
       this.stoneMovementCycleCount += 1;
       if (this.stoneMovementCycleCount < this.stoneCyclesPerMove) continue;
       this.stoneMovementCycleCount = 0;
@@ -909,11 +1064,39 @@ export class QuantumBreakoutEngine {
     }
   }
 
+  moveDescendingBlock(stone, criticalY) {
+    let nextRow = stone.row + 1;
+    let nextColumn = stone.column;
+    const portals = this.hardPowerState.wormholes;
+    if (portals.length === 2 && this.levels[this.levelIndex]?.hardMechanic === 'wormholes-chambers') {
+      const portalIndex = portals.findIndex((portal) => portal.row === nextRow && portal.column === nextColumn);
+      if (portalIndex >= 0) {
+        nextRow = portals[1 - portalIndex].row;
+        nextColumn = portals[1 - portalIndex].column;
+      }
+    }
+    if (nextRow >= this.grid.length) { this.loseToMovingStone(); return false; }
+    const obstruction = this.grid[nextRow][nextColumn];
+    if (obstruction && obstruction !== stone) return false;
+    if (stone.row >= 0) this.grid[stone.row][stone.column] = null;
+    const fromY = stone.y;
+    stone.row = nextRow;
+    stone.column = nextColumn;
+    stone.x = this.cell.left + (nextColumn + 0.5) * this.cell.width;
+    this.grid[nextRow][nextColumn] = stone;
+    stone.animationFromY = fromY;
+    stone.animationElapsed = 0;
+    stone.targetY = this.cell.top + (nextRow + 0.5) * this.cell.height;
+    if (stone.targetY >= criticalY) { this.loseToMovingStone(); return false; }
+    this.effects.push({ x: stone.x, y: stone.targetY, elapsed: 0, duration: 0.35, kind: 'stone-warning', label: '↓' });
+    return true;
+  }
+
   loseToMovingStone() {
     this.endReason = 'stone-invasion';
     this.status = 'lost';
     this.onEvent({ type: 'sound', tone: 'lose' });
-    this.onEnd({ outcome: 'lost', levelIndex: this.levelIndex, score: this.score, lives: this.lives, reason: 'stone-invasion' });
+    this.onEnd({ outcome: 'lost', levelIndex: this.levelIndex, score: this.score, lives: this.lives, reason: 'stone-invasion', hardcoreWave: this.hardcoreWave || undefined, hardcoreElapsedSeconds: this.hardcoreWave ? this.hardcoreElapsedSeconds : undefined, hardcoreStats: this.hardcoreWave ? { ...this.stats } : undefined });
     this.emitSnapshot();
   }
 
@@ -1093,7 +1276,7 @@ export class QuantumBreakoutEngine {
       this.status = 'lost';
       this.endReason = 'last-life';
       this.onEvent({ type: 'sound', tone: 'lose' });
-      this.onEnd({ outcome: 'lost', levelIndex: this.levelIndex, score: this.score, lives: this.lives, reason: 'last-life' });
+      this.onEnd({ outcome: 'lost', levelIndex: this.levelIndex, score: this.score, lives: this.lives, reason: 'last-life', hardcoreWave: this.hardcoreWave || undefined, hardcoreElapsedSeconds: this.hardcoreWave ? this.hardcoreElapsedSeconds : undefined, hardcoreStats: this.hardcoreWave ? { ...this.stats } : undefined });
     } else {
       this.status = 'ready';
       this.spawnParticle(true);
@@ -1102,10 +1285,51 @@ export class QuantumBreakoutEngine {
   }
 
   finishLevel() {
+    if (this.levels[this.levelIndex]?.hardcore) { this.generateHardcoreWave(); return; }
     this.status = 'cleared';
     const stars = this.lives >= 3 ? 3 : this.lives === 2 ? 2 : 1;
     this.onEnd({ outcome: 'cleared', levelIndex: this.levelIndex, score: this.score, levelScore: this.levelScore, stars });
     this.onEvent({ type: 'sound', tone: 'victory' });
+    this.emitSnapshot();
+  }
+
+  generateHardcoreWave() {
+    this.hardcoreWave += 1;
+    const rows = Array.from({ length: 7 }, () => Array(12).fill('.'));
+    const targetCount = Math.min(44, 20 + this.hardcoreWave * 2);
+    for (let i = 0; i < targetCount; i += 1) {
+      let row = 0, column = 0, tries = 0;
+      do { row = Math.floor(this.random() * 5); column = Math.floor(this.random() * 12); tries += 1; }
+      while (rows[row][column] !== '.' && tries < 100);
+      if (rows[row][column] === '.') rows[row][column] = String(1 + Math.floor(this.random() * 5));
+    }
+    const descendingStones = Math.min(12, 2 + Math.floor(this.hardcoreWave / 2));
+    for (let i = 0; i < descendingStones; i += 1) {
+      let row = 0, column = 0, tries = 0;
+      do { row = Math.floor(this.random() * 5); column = Math.floor(this.random() * 12); tries += 1; }
+      while (rows[row][column] !== '.' && tries < 100);
+      if (rows[row][column] === '.') rows[row][column] = 'M';
+    }
+    const level = {
+      id: `hardcore-wave-${this.hardcoreWave}`,
+      name: `Hardcore · onda ${this.hardcoreWave}`,
+      description: 'Sobreviva às pedras descendentes e preserve a maior pontuação.',
+      layout: rows.map((row) => row.join('')),
+      globalNumber: this.hardcoreWave,
+      campaignLevel: 10,
+      difficulty: 'Hardcore',
+      hardcore: true,
+      descendingNumberedBlocks: true,
+      movingStones: { timeToCriticalSeconds: Math.max(48, 120 - this.hardcoreWave * 2), spawnIntervalSeconds: Math.max(6, 24 - this.hardcoreWave), maxActive: 12 },
+    };
+    this.levels.push(level);
+    this.layoutLevel(this.levels.length - 1);
+    this.destroyedTargets = 0;
+    this.initialTargetCount = this.blocks.filter((block) => !block.indestructible).length;
+    this.lifeMilestones = new Set();
+    this.status = 'playing';
+    this.configureMovingStones();
+    this.effects.push({ x: this.width / 2, y: 82, elapsed: 0, duration: 1.5, kind: 'boss', label: `HARDCORE · ONDA ${this.hardcoreWave}` });
     this.emitSnapshot();
   }
 
@@ -1141,6 +1365,12 @@ export class QuantumBreakoutEngine {
       lastBlockRemaining: this.lastBlockRemaining,
       cascade: this.cascade ? { active: true, generation: Math.max(0, ...this.neutrinos.map((item) => item.generation)), activeNeutrinos: this.neutrinos.length } : { active: false, generation: 0, activeNeutrinos: 0 },
       recoveryRemaining: this.recoveryRemaining,
+      planningRemaining: this.planningRemaining ?? 0,
+      launchAngle: this.launchAngle ?? 0,
+      hardPowerState: { ...this.hardPowerState, wormholes: this.hardPowerState.wormholes.map((portal) => ({ ...portal })) },
+      hardcore: this.hardcoreWave > 0,
+      hardcoreWave: this.hardcoreWave,
+      hardcoreElapsedSeconds: this.hardcoreElapsedSeconds,
       clockCycles: this.clock.cycles,
       stats: { ...this.stats },
     });

@@ -14,6 +14,12 @@ export class GameClock {
     this.cycles = 0;
   }
 
+  configure(intervalSeconds = GAME_CLOCK_INTERVAL_SECONDS) {
+    if (!Number.isFinite(intervalSeconds) || intervalSeconds <= 0) throw new RangeError('Clock interval must be a positive number.');
+    this.intervalSeconds = intervalSeconds;
+    this.reset();
+  }
+
   /** Advance from deterministic simulation delta; returns the number of cycles emitted. */
   advance(deltaSeconds) {
     if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0) return 0;

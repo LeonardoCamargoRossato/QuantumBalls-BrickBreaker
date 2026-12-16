@@ -30,3 +30,14 @@ test('engine clock advances only with live simulation and resets per attempt', (
   engine.startLevel(0);
   assert.equal(engine.clock.cycles, 0);
 });
+
+test('clock interval can be configured per phase without changing the shared default', () => {
+  const level = { ...levels[0], clockIntervalSeconds: 2 };
+  const engine = new QuantumBreakoutEngine([level]);
+  engine.startLevel(0);
+  assert.equal(engine.clock.intervalSeconds, 2);
+  engine.status = 'playing';
+  for (let frame = 0; frame < 2000 / 50; frame += 1) engine.update(50);
+  assert.equal(engine.clock.cycles, 1);
+  assert.equal(new GameClock().intervalSeconds, GAME_CLOCK_INTERVAL_SECONDS);
+});
