@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import levels from '../../src/game/levels/levels.json' with { type: 'json' };
 import { MAX_PARTICLES, QuantumBreakoutEngine } from '../../src/game/engine/QuantumBreakoutEngine.js';
+import { GAME_CLOCK_INTERVAL_SECONDS } from '../../src/game/engine/GameClock.js';
 
 test('seventy declarative phases preserve identifiers, grouping and unique layouts', () => {
   assert.equal(levels.length, 70);
@@ -115,7 +116,7 @@ test('phase 60 moves its diffraction barrier with stones and spawns the next sto
   engine.startLevel(59);
   const before = engine.blocks.filter((block) => block.moving).map((block) => block.row);
   const gateRow = engine.slitGateRows[0];
-  const interval = engine.blocks.find((block) => block.moving).moveInterval;
+  const interval = engine.stoneCyclesPerMove * GAME_CLOCK_INTERVAL_SECONDS;
   engine.updateMovingStones(interval + 0.01, engine.clock.advance(interval + 0.01));
   assert.equal(engine.slitGateRows[0], gateRow + 1);
   assert.ok(engine.blocks.some((block) => block.moving && before.includes(block.row - 1)));
@@ -473,9 +474,10 @@ test('moving stones and final-block timer respect configured gameplay time', () 
   const stones = new QuantumBreakoutEngine(levels, { random: () => 0.9 });
   stones.startLevel(40);
   const stone = stones.blocks.find((block) => block.moving);
-  assert.ok(stone && stone.moveInterval > 0);
+  assert.ok(stone && stones.stoneCyclesPerMove > 0);
   const previousRow = stone.row;
-  stones.updateMovingStones(stone.moveInterval + 0.01, stones.clock.advance(stone.moveInterval + 0.01));
+  const interval = stones.stoneCyclesPerMove * GAME_CLOCK_INTERVAL_SECONDS;
+  stones.updateMovingStones(interval + 0.01, stones.clock.advance(interval + 0.01));
   assert.equal(stone.row, previousRow + 1);
 
   const timed = new QuantumBreakoutEngine(levels, { random: () => 0.9 });
