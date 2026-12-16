@@ -2,7 +2,7 @@
 
 ## Estado do checkpoint
 
-Checkpoint A da V5 — fundação técnica iniciada. O relógio global já avança junto com o tempo fixo da simulação e governa geração e descida das pedras existentes. Planejamento, poderes, recargas e UI estratégica permanecem pendentes; esta entrega não declara o checkpoint A concluído.
+Checkpoint A da V5 — fundação parcial implementada. O relógio global já avança junto com o tempo fixo da simulação e governa geração e descida das pedras existentes. O catálogo progressivo de estratégias e a compatibilidade dos saves com registros até a fase 100 também foram iniciados. Planejamento, interface e recargas dos poderes permanecem pendentes; esta entrega não declara o checkpoint A concluído.
 
 ## Regra vigente
 
