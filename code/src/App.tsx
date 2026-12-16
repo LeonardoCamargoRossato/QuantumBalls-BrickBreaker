@@ -83,6 +83,10 @@ export default function App() {
     setOutcome(null); setTutorialActive(false); setHardcoreActive(false); setView('home'); document.documentElement.classList.remove('game-expanded');
     window.dispatchEvent(new Event('game-expanded'));
   };
+  const openStrategiesFromGame = () => {
+    setOutcome(null); setTutorialActive(false); setHardcoreActive(false); setView('strategies'); document.documentElement.classList.remove('game-expanded');
+    window.dispatchEvent(new Event('game-expanded'));
+  };
   const nextPhase = () => {
     if (!outcome || outcome.outcome !== 'cleared' || outcome.levelIndex >= levels.length - 1) return;
     startGame(outcome.levelIndex + 1, true, outcome.score, 1);
@@ -98,7 +102,7 @@ export default function App() {
   if (view === 'game') {
     return (
       <div className="app game-app">
-        <GameCanvas key={`${hardcoreActive ? 'hardcore' : tutorialActive ? 'tutorial' : phase}-${attemptId}`} phase={phase} initialScore={startingScore} initialLives={startingLives} tutorial={tutorialActive} hardcore={hardcoreActive} settings={progress.settings} onSettingsChange={changeSettings} onFinish={handleFinish} onLeave={backHome} onTutorialSkip={() => { persist({ ...progress, tutorialSeen: true, tutorialVersion: CURRENT_TUTORIAL_VERSION }); startGame(0, true); }} />
+        <GameCanvas key={`${hardcoreActive ? 'hardcore' : tutorialActive ? 'tutorial' : phase}-${attemptId}`} phase={phase} initialScore={startingScore} initialLives={startingLives} tutorial={tutorialActive} hardcore={hardcoreActive} settings={progress.settings} onSettingsChange={changeSettings} onFinish={handleFinish} onLeave={backHome} onOpenStrategies={openStrategiesFromGame} onTutorialSkip={() => { persist({ ...progress, tutorialSeen: true, tutorialVersion: CURRENT_TUTORIAL_VERSION }); startGame(0, true); }} />
         {outcome && (
           <div className="game-overlay result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
             <div className="overlay-card">

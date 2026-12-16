@@ -119,22 +119,49 @@ test('campaign exposes level 6, migrates a cleared legacy phase 60, and keeps a 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('Hard phase 71 requires a 30 second launch plan and exposes its one-use entanglement power', async ({ page }) => {
+test('Hard phase 71 shows an aimable cannon and lets the player preview and confirm entangled blocks', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('quantum-balls-progress-v1', JSON.stringify({ unlockedPhase: 70, lastPhase: 70, tutorialSeen: true, tutorialVersion: 2 })));
   await page.goto('./');
   await page.getByRole('button', { name: 'Fases', exact: true }).click();
   for (let level = 0; level < 7; level += 1) await page.getByRole('button', { name: 'Próximo nível' }).click();
   await page.getByRole('button', { name: /Jogar fase 71/i }).click();
   const canvas = page.getByTestId('game-canvas');
-  await canvas.click();
-  await expect(page.getByRole('heading', { name: 'Defina a trajetória' })).toBeVisible();
+  await expect(canvas).toHaveAttribute('aria-label', /canhão lançador/i);
+  const bounds = await canvas.boundingBox();
+  const aimPoint = { x: 0.82 * bounds!.width, y: 0.84 * bounds!.height };
+  await canvas.hover({ position: aimPoint });
+  await expect(canvas).not.toHaveAttribute('data-launch-angle', '0.00');
+  await canvas.click({ position: aimPoint });
+  await expect(page.getByRole('heading', { name: 'Mire o canhão' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Confirmar lançamento' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Emaranhamento · 1 uso' })).toBeDisabled();
   await page.getByRole('button', { name: 'Confirmar lançamento' }).click();
-  const entanglement = page.getByRole('button', { name: 'Emaranhamento · 1 uso' });
+  await expect(page.getByRole('heading', { name: 'Mire o canhão' })).toBeHidden();
+  const entanglement = page.getByRole('button', { name: 'Emaranhamento · escolher número' });
   await expect(entanglement).toBeEnabled();
   await entanglement.click();
+  await expect(page.getByRole('heading', { name: 'Escolha os blocos numéricos' })).toBeVisible();
+  await expect(page.getByRole('timer')).toBeVisible();
+  await expect(page.getByLabel('Símbolos dos blocos emaranhados')).toContainText('∞');
+  const numberOne = page.getByRole('button', { name: /Número 1/ });
+  await numberOne.click();
+  await expect(numberOne).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Entender mais' }).click();
+  await expect(page.getByText(/força do elétron é dividida/i)).toBeVisible();
+  await page.getByRole('button', { name: 'Confirmar emaranhamento' }).click();
+  await expect(page.getByRole('heading', { name: 'Escolha os blocos numéricos' })).toBeHidden();
   await expect(page.getByRole('button', { name: 'Emaranhamento · usado' })).toBeDisabled();
+});
+
+test('entanglement help opens the Battle Strategies area', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('quantum-balls-progress-v1', JSON.stringify({ unlockedPhase: 70, lastPhase: 70, tutorialSeen: true, tutorialVersion: 2 })));
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Fases', exact: true }).click();
+  for (let level = 0; level < 7; level += 1) await page.getByRole('button', { name: 'Próximo nível' }).click();
+  await page.getByRole('button', { name: /Jogar fase 71/i }).click();
+  await page.getByRole('button', { name: 'Emaranhamento · escolher número' }).click();
+  await page.getByRole('button', { name: 'Ver estratégias' }).click();
+  await expect(page.getByRole('heading', { name: 'Estratégias de Batalha' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lançador e emaranhamento' })).toBeVisible();
 });
 
 test('Hardcore saves a local ranking entry and the final field capture', async ({ page }) => {

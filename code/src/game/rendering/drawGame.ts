@@ -136,6 +136,19 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
         ctx.fillText(String(Number.isInteger(block.hp) ? block.hp : block.hp.toFixed(1)), block.x, block.y + 1);
       }
     }
+    const previewResistance = engine.entanglementPreviewResistance;
+    const preview = previewResistance != null && !block.indestructible && !block.special && block.blockType === 'common' && /^\d+$/.test(block.symbol) && block.resistanceOriginal === previewResistance;
+    if (preview || block.entanglementGroupId) {
+      ctx.globalAlpha = 1;
+      ctx.shadowColor = '#65f3ff'; ctx.shadowBlur = 9;
+      ctx.strokeStyle = 'rgba(108, 240, 255, .98)'; ctx.lineWidth = 2;
+      roundedRect(ctx, x - 1, y - 1, block.width + 2, block.height + 2, 6); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#e7fdff'; ctx.font = `900 ${Math.max(7, Math.min(9, block.height * 0.3))}px system-ui`;
+      ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+      const markers = ['∞', 'Ψ', '↔'];
+      ctx.fillText(block.entanglementSymbol ?? markers[(block.row * 7 + block.column) % markers.length], x + block.width - 3, y + 2);
+    }
     ctx.restore();
   }
 
@@ -149,7 +162,37 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   ctx.fill();
   ctx.restore();
 
-  if ((level?.campaignLevel ?? 0) >= 3) {
+  if ((level?.campaignLevel ?? 0) >= 7) {
+    if (['ready', 'planning'].includes(engine.status) && engine.particles.some((particle) => particle.attached)) {
+      const pivotY = paddle.y - paddle.height / 2 + 1;
+      const angle = engine.launchAngle ?? 0;
+      ctx.save();
+      ctx.translate(paddle.x, pivotY);
+      ctx.rotate(angle);
+      ctx.shadowColor = '#69e8ff'; ctx.shadowBlur = 10;
+      ctx.fillStyle = '#2c5978';
+      roundedRect(ctx, -6, -36, 12, 32, 5); ctx.fill();
+      ctx.fillStyle = '#a8f2ff';
+      roundedRect(ctx, -3, -41, 6, 9, 3); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(211,250,255,.95)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#53d9f5'; ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      ctx.save(); ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(190,235,255,.66)'; ctx.fillStyle = 'rgba(190,235,255,.78)';
+      const muzzleX = paddle.x + Math.sin(angle) * 36;
+      const muzzleY = pivotY - Math.cos(angle) * 36;
+      for (const offset of [-0.13, 0, 0.13]) {
+        const dx = Math.sin(angle + offset), dy = -Math.cos(angle + offset);
+        const sx = muzzleX + dx * 4, sy = muzzleY + dy * 4;
+        const ex = sx + dx * (offset === 0 ? 20 : 15), ey = sy + dy * (offset === 0 ? 20 : 15);
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - dx * 4 - dy * 3, ey - dy * 4 + dx * 3); ctx.lineTo(ex - dx * 4 + dy * 3, ey - dy * 4 - dx * 3); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+  } else if ((level?.campaignLevel ?? 0) >= 3) {
     const speed = engine.ballSpeed();
     ctx.save(); ctx.strokeStyle = 'rgba(211,222,238,.38)'; ctx.fillStyle = 'rgba(211,222,238,.52)'; ctx.lineWidth = 1.1;
     for (let index = 0; index < 11; index += 1) {
@@ -261,7 +304,8 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     ctx.font = `600 ${Math.max(12, Math.min(15, width * 0.04))}px system-ui`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('Toque ou pressione Espaço para lançar', width / 2, engine.paddle.y - 48);
+    const launcher = engine.levels[engine.levelIndex]?.campaignLevel === 7;
+    ctx.fillText(launcher ? 'Arraste para mirar o canhão · toque para planejar' : 'Toque ou pressione Espaço para lançar', width / 2, engine.paddle.y - 48);
     ctx.restore();
   }
 }
