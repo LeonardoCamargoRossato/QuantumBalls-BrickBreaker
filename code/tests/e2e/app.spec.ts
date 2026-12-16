@@ -146,7 +146,7 @@ test('Hardcore saves a local ranking entry and the final field capture', async (
   await page.getByRole('button', { name: 'Forçar derrota de teste' }).click();
   await expect(page.getByRole('heading', { name: 'Hardcore encerrado' })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Captura final do campo Hardcore' })).toBeVisible();
-  await page.getByRole('button', { name: 'Voltar ao menu' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Voltar ao menu' }).click();
   await page.getByRole('button', { name: 'Modo Hardcore' }).click();
   await expect(page.getByText(/1 ondas/)).toBeVisible();
   await expect(page.getByText(/colisões/)).toBeVisible();
