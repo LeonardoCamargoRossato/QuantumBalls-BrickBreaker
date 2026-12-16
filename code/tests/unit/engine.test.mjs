@@ -193,7 +193,7 @@ test('Hard emanglement selects same-resistance blocks, distributes damage, and c
   assert.equal(group.length, 3);
   assert.deepEqual(new Set(group.map((block) => block.entanglementSymbol)), new Set(['∞', 'Ψ', '↔']));
   const particle = engine.particles[0], target = group[0];
-  Object.assign(particle, { attached: false, x: target.x, y: target.y - target.height / 2 - particle.radius - 0.2, vx: 0, vy: engine.ballSpeed() });
+  Object.assign(particle, { attached: false, x: target.x, y: target.y - target.height / 2 + particle.radius * 0.5, vx: 0, vy: engine.ballSpeed() });
   engine.resolveNearbyBlocks(particle);
   for (const block of group) assert.ok(Math.abs(block.hp - 2 / 3) < 1e-8);
   assert.equal(engine.beginEntanglementSelection(), false);
