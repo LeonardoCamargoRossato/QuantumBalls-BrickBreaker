@@ -504,6 +504,51 @@ test('debug lottery override is range checked and resets cleanly', () => {
   assert.equal(engine.debugRoll, null);
 });
 
+test('tunnel stones force passage every tenth distinct impact in campaign and Arcade', () => {
+  const arcadeLevel = {
+    id: 'arcade-tunnel-fixture',
+    campaignLevel: 10,
+    name: 'Arcade tunnel fixture',
+    layout: ['............', '............', '...M........', '............'],
+    descendingStones: true,
+    descendingNumberedBlocks: true,
+  };
+  for (const { levelIndex, fixture } of [
+    { levelIndex: 3, fixture: null },
+    { levelIndex: 100, fixture: arcadeLevel },
+  ]) {
+    const events = [];
+    const engine = new QuantumBreakoutEngine(levels, {
+      random: () => 0.99,
+      onEvent: (event) => events.push(event),
+    });
+    engine.startLevel(levelIndex, fixture ?? undefined);
+    const barrier = engine.blocks.find((block) => block.tunnelable);
+    assert.ok(barrier, `tunnel stone exists in ${levelIndex === 100 ? 'Arcade' : 'campaign'}`);
+    const ball = { id: 900 + levelIndex, x: barrier.x, y: barrier.y - barrier.height / 2 - 3, vx: 0, vy: 120, radius: 4, attached: false };
+    engine.particles = [ball];
+
+    for (let cycle = 0; cycle < 2; cycle += 1) {
+      for (let impact = 1; impact <= 10; impact += 1) {
+        ball.barrierContacts?.clear();
+        ball.x = barrier.x;
+        ball.y = barrier.y - barrier.height / 2 - 3;
+        engine.resolveNearbyBlocks(ball);
+        if (impact < 10) {
+          assert.equal(ball.barrierContacts?.has(barrier.id), true);
+          assert.equal(barrier.tunnelHitCount, impact);
+        } else {
+          assert.equal(ball.barrierContacts?.has(barrier.id), false);
+          assert.equal(barrier.tunnelHitCount, 0);
+          assert.equal(engine.stats.tunnelSuccesses, cycle + 1);
+        }
+      }
+    }
+    assert.equal(events.filter((event) => event.type === 'quantum-tunneling').length, 2);
+    assert.equal(engine.stats.tunnelAttempts, 20);
+  }
+});
+
 test('engine emits one quantum event only after a successful collision on a marked barrier', () => {
   const events = [];
   let draws = 0;
@@ -517,7 +562,7 @@ test('engine emits one quantum event only after a successful collision on a mark
   engine.particles = [ball];
   engine.resolveNearbyBlocks(ball);
   assert.equal(engine.stats.tunnelAttempts, 1);
-  assert.equal(engine.stats.tunnelSuccesses, 1);
+  assert.equal(engine.stats.tunnelSuccesses, 1);\n  assert.equal(barrier.tunnelHitCount, 0, 'a probabilistic success resets the guaranteed counter');
   const firstContactX = ball.x, firstContactY = ball.y;
   engine.resolveNearbyBlocks(ball);
   assert.equal(engine.stats.tunnelAttempts, 1, 'remaining overlap is one physical contact, not another lottery');
