@@ -146,3 +146,5 @@ html.game-expanded, html.game-expanded body, html.game-expanded #root { width:10
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.launcher-aim-hint { position:absolute; z-index:3; top:50%; left:50%; transform:translate(-50%,-50%); max-width:min(90%,480px); padding:10px 16px; border:1px solid rgba(114,224,255,.42); border-radius:12px; color:#eaf8ff; background:rgba(8,18,38,.78); box-shadow:0 8px 32px rgba(0,0,0,.26); font:600 14px ui-monospace,monospace; text-align:center; text-shadow:0 1px 6px #050914; pointer-events:none; }

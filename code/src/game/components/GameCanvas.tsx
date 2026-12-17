@@ -64,6 +64,8 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   const settingsRef = useRef(settings);
   const callbacksRef = useRef({ onFinish, onLeave });
   const keysRef = useRef(new Set<string>());
+  const launcherPointerIdRef = useRef<number | null>(null);
+  const [launcherAiming, setLauncherAiming] = useState(false);
   const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 1, particles: 1, blocks: 0, phase: tutorial || hardcore ? 0 : phase + 1, phases: activeLevels.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0, planningRemaining: 0, planningKind: null, launchAngle: 0, entanglementPreviewResistance: null, entanglementOptions: [], hardPowerState: { entanglementUsed: false, atomicUses: 0, atomicCooldownCycles: 0, wormholeCooldownCycles: 0, wormholes: [] }, hardcore: false, hardcoreWave: 0, hardcoreElapsedSeconds: 0 });
   const [tutorialNotice, setTutorialNotice] = useState<{ label: string; text: string } | null>(() => tutorial ? { label: 'CONTROLES', text: 'Deslize para mover a plataforma.' } : null);
   const tutorialNoticeRef = useRef(tutorialNotice);
@@ -236,10 +238,10 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
     engine.resize(rect.width, rect.height);
   }, [settings.quality]);
 
+  const isLauncherPhase = (engine: QuantumBreakoutEngine) => (engine.levels[engine.levelIndex]?.campaignLevel ?? 0) >= 7;
+
   const updateLauncherAim = (engine: QuantumBreakoutEngine, x: number, y: number) => {
-    if (engine.levels[engine.levelIndex]?.campaignLevel !== 7 || !['ready', 'planning'].includes(engine.status)) return false;
-    const attached = engine.particles.some((particle) => particle.attached);
-    if (!attached && engine.planningKind !== 'launcher') return false;
+    if (!isLauncherPhase(engine) || engine.status !== 'ready' || !engine.particles.some((particle) => particle.attached)) return false;
     const pivotY = engine.paddle.y - engine.paddle.height / 2;
     engine.setLaunchAngle(Math.atan2(x - engine.paddle.x, Math.max(2, pivotY - y)));
     return true;
@@ -249,7 +251,9 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
     const rect = event.currentTarget.getBoundingClientRect();
     const engine = engineRef.current;
     const x = event.clientX - rect.left, y = event.clientY - rect.top;
-    if (!engine || !updateLauncherAim(engine, x, y)) engine?.setTarget(x);
+    if (!engine) return;
+    if (launcherPointerIdRef.current === event.pointerId) updateLauncherAim(engine, x, y);
+    else if (!isLauncherPhase(engine) || engine.status !== 'ready') engine.setTarget(x);
     setShowMoveHint(false);
   };
 
@@ -259,16 +263,38 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
     const rect = event.currentTarget.getBoundingClientRect();
     const engine = engineRef.current;
     const x = event.clientX - rect.left, y = event.clientY - rect.top;
-    if (!engine || !updateLauncherAim(engine, x, y)) engine?.setTarget(x);
+    if (engine && isLauncherPhase(engine) && engine.status === 'ready' && engine.particles.some((particle) => particle.attached) && !selectedHardPower) {
+      launcherPointerIdRef.current = event.pointerId;
+      updateLauncherAim(engine, x, y);
+      setLauncherAiming(true);
+      return;
+    }
+    engine?.setTarget(x);
     if (selectedHardPower === 'atomic-bomb') {
-      if (engineRef.current?.activateAtomicBomb(event.clientX - rect.left, event.clientY - rect.top)) setSelectedHardPower(null);
+      if (engine?.activateAtomicBomb(x, y)) setSelectedHardPower(null);
       return;
     }
     if (selectedHardPower === 'wormholes') {
-      if (engineRef.current?.placeWormhole(event.clientX - rect.left, event.clientY - rect.top)) setSelectedHardPower(null);
+      if (engine?.placeWormhole(x, y)) setSelectedHardPower(null);
       return;
     }
-    engineRef.current?.launch();
+    engine?.launch();
+  };
+
+  const onPointerUp = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (launcherPointerIdRef.current !== event.pointerId) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const engine = engineRef.current;
+    if (engine) updateLauncherAim(engine, event.clientX - rect.left, event.clientY - rect.top);
+    launcherPointerIdRef.current = null;
+    setLauncherAiming(false);
+    if (engine?.status === 'ready') engine.launch();
+  };
+
+  const onPointerCancel = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (launcherPointerIdRef.current !== event.pointerId) return;
+    launcherPointerIdRef.current = null;
+    setLauncherAiming(false);
   };
 
   const togglePause = () => {
@@ -316,20 +342,9 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       </div>}
       {tutorial && <div className="tutorial-action-bar"><button className="tutorial-skip" type="button" onClick={onTutorialSkip}>Pular tutorial</button></div>}
       <div className="canvas-wrap">
-        <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label={phase >= 70 && phase < 80 ? 'Campo do jogo com canhão lançador; arraste para mirar' : 'Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas'} data-launch-angle={phase >= 70 && phase < 80 ? snapshot.launchAngle.toFixed(2) : undefined} role="application" tabIndex={0} />
+        <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label={phase >= 70 && phase < 80 ? 'Campo do jogo com canhão lançador; segure, arraste e solte para lançar' : 'Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas'} data-launch-angle={phase >= 70 && phase < 80 ? snapshot.launchAngle.toFixed(2) : undefined} data-launch-status={phase >= 70 && phase < 80 ? snapshot.status : undefined} role="application" tabIndex={0} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} />
+        {phase >= 70 && phase < 80 && snapshot.status === 'ready' && <div className="launcher-aim-hint" role="status">{launcherAiming ? 'Mire com o canhão · solte para lançar' : 'Segure e arraste para mirar · solte para lançar'}</div>}
         {showMoveHint && <div className="game-move-hint" aria-live="polite">{tutorial && <span className="tutorial-finger" aria-hidden="true">☝</span>}{tutorial ? 'Deslize para mover · mouse ou setas no computador' : '← Deslize para mover →'}</div>}
-        {snapshot.status === 'planning' && snapshot.planningKind === 'launcher' && <div className="game-overlay planning-overlay" role="dialog" aria-modal="true" aria-labelledby="planning-title">
-          <div className="overlay-card">
-            <p className="eyebrow">LANÇADOR · PLANEJAMENTO</p><h2 id="planning-title">Mire o canhão</h2>
-            <p>O campo fica pausado durante o planejamento. O lançamento será confirmado automaticamente ao fim do tempo.</p>
-            <strong className="planning-clock" role="timer">{Math.ceil(snapshot.planningRemaining)} s</strong>
-            <div className="planning-aim-controls" aria-label="Direção de lançamento">
-              <button className="button button-secondary" type="button" aria-label="Mirar à esquerda" onClick={() => engineRef.current?.setLaunchAngle((engineRef.current?.launchAngle ?? 0) - 0.18)}>↙</button>
-              <button className="button button-secondary" type="button" aria-label="Mirar para cima" onClick={() => engineRef.current?.setLaunchAngle(0)}>↑</button>
-              <button className="button button-secondary" type="button" aria-label="Mirar à direita" onClick={() => engineRef.current?.setLaunchAngle((engineRef.current?.launchAngle ?? 0) + 0.18)}>↗</button>
-            </div>
-          </div>
-        </div>}
         {snapshot.status === 'planning' && snapshot.planningKind === 'entanglement' && <div className="game-overlay planning-overlay entanglement-overlay" role="dialog" aria-modal="true" aria-labelledby="entanglement-title">
           <div className="overlay-card">
             <p className="eyebrow">EMARANHAMENTO · 30 SEGUNDOS</p><h2 id="entanglement-title">Escolha os blocos numéricos</h2>

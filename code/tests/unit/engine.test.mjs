@@ -156,21 +156,17 @@ test('Hard numbered blocks descend on their resistance cadence', () => {
   assert.equal(numbered.row, originalRow + 1);
 });
 
-test('Hard launch planning pauses the simulation and confirms a directed launch', () => {
+test('Hard launcher fires immediately in the selected direction on release', () => {
   const engine = new QuantumBreakoutEngine([levels[70]], { random: () => 0.99 });
   engine.resize(400, 800);
   engine.startLevel(0);
   engine.setLaunchAngle(0.4);
   engine.launch();
-  assert.equal(engine.status, 'planning');
-  assert.equal(engine.launchAngle, 0.4);
-  engine.update(50);
-  assert.equal(engine.clock.cycles, 0);
-  engine.setLaunchAngle(0.4);
-  engine.confirmPlan();
   assert.equal(engine.status, 'playing');
+  assert.equal(engine.launchAngle, 0.4);
+  assert.equal(engine.particles[0].attached, false);
   assert.ok(engine.particles[0].vx > 0);
-  assert.equal(engine.clock.cycles, 0);
+  assert.ok(engine.particles[0].vy < 0);
 });
 
 test('Hard emanglement selects same-resistance blocks, distributes damage, and commits once', () => {

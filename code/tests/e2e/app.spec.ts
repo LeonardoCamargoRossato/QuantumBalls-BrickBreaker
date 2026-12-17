@@ -119,23 +119,28 @@ test('campaign exposes level 6, migrates a cleared legacy phase 60, and keeps a 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('Hard phase 71 shows an aimable cannon and lets the player preview and confirm entangled blocks', async ({ page }) => {
+test('Hard phase 71 aims by drag and launches on release without a planning dialog', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('quantum-balls-progress-v1', JSON.stringify({ unlockedPhase: 70, lastPhase: 70, tutorialSeen: true, tutorialVersion: 2 })));
   await page.goto('./');
   await page.getByRole('button', { name: 'Fases', exact: true }).click();
   for (let level = 0; level < 7; level += 1) await page.getByRole('button', { name: 'Próximo nível' }).click();
   await page.getByRole('button', { name: /Jogar fase 71/i }).click();
   const canvas = page.getByTestId('game-canvas');
-  await expect(canvas).toHaveAttribute('aria-label', /canhão lançador/i);
+  await expect(canvas).toHaveAttribute('aria-label', /segure, arraste e solte para lançar/i);
+  await expect(canvas).toHaveAttribute('data-launch-status', 'ready');
   const bounds = await canvas.boundingBox();
-  const aimPoint = { x: 0.82 * bounds!.width, y: 0.84 * bounds!.height };
-  await canvas.hover({ position: aimPoint });
+  const startPoint = { x: bounds!.x + 0.5 * bounds!.width, y: bounds!.y + 0.7 * bounds!.height };
+  const aimPoint = { x: bounds!.x + 0.82 * bounds!.width, y: bounds!.y + 0.7 * bounds!.height };
+  await page.mouse.move(startPoint.x, startPoint.y);
+  await page.mouse.down();
+  await expect(page.getByRole('status')).toContainText('solte para lançar');
+  await page.mouse.move(aimPoint.x, aimPoint.y, { steps: 5 });
   await expect(canvas).not.toHaveAttribute('data-launch-angle', '0.00');
-  await canvas.click({ position: aimPoint });
-  await expect(page.getByRole('heading', { name: 'Mire o canhão' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Confirmar lançamento' })).toBeVisible();
-  await page.getByRole('button', { name: 'Confirmar lançamento' }).click();
-  await expect(page.getByRole('heading', { name: 'Mire o canhão' })).toBeHidden();
+  await page.mouse.up();
+  await expect(canvas).toHaveAttribute('data-launch-status', 'playing');
+  await expect(page.getByRole('heading', { name: 'Mire o canhão' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Confirmar lançamento' })).toHaveCount(0);
+
   const entanglement = page.getByRole('button', { name: 'Emaranhamento · escolher número' });
   await expect(entanglement).toBeEnabled();
   await entanglement.click();
@@ -150,6 +155,27 @@ test('Hard phase 71 shows an aimable cannon and lets the player preview and conf
   await page.getByRole('button', { name: 'Confirmar emaranhamento' }).click();
   await expect(page.getByRole('heading', { name: 'Escolha os blocos numéricos' })).toBeHidden();
   await expect(page.getByRole('button', { name: 'Emaranhamento · usado' })).toBeDisabled();
+});
+
+test('Hard cannon launches on touch pointer release after updating its aim', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('quantum-balls-progress-v1', JSON.stringify({ unlockedPhase: 70, lastPhase: 70, tutorialSeen: true, tutorialVersion: 2 })));
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Fases', exact: true }).click();
+  for (let level = 0; level < 7; level += 1) await page.getByRole('button', { name: 'Próximo nível' }).click();
+  await page.getByRole('button', { name: /Jogar fase 71/i }).click();
+  const canvas = page.getByTestId('game-canvas');
+  const bounds = await canvas.boundingBox();
+  await page.evaluate(({ left, top, width, height }) => {
+    const target = document.querySelector<HTMLCanvasElement>('[data-testid="game-canvas"]')!;
+    const dispatch = (type: string, clientX: number, clientY: number, buttons: number) => target.dispatchEvent(new PointerEvent(type, {
+      bubbles: true, pointerId: 17, pointerType: 'touch', isPrimary: true, clientX, clientY, button: 0, buttons,
+    }));
+    dispatch('pointerdown', left + width * 0.5, top + height * 0.7, 1);
+    dispatch('pointermove', left + width * 0.8, top + height * 0.7, 1);
+    dispatch('pointerup', left + width * 0.8, top + height * 0.7, 0);
+  }, { left: bounds!.x, top: bounds!.y, width: bounds!.width, height: bounds!.height });
+  await expect(canvas).toHaveAttribute('data-launch-status', 'playing');
+  await expect(canvas).not.toHaveAttribute('data-launch-angle', '0.00');
 });
 
 test('entanglement help opens the Battle Strategies area', async ({ page }) => {
