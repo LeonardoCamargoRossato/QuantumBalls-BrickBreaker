@@ -10,7 +10,8 @@ import { GAME_CLOCK_INTERVAL_SECONDS, GameClock } from './GameClock.js';
 export const MAX_PARTICLES = 512;
 export const MAX_LIVES = 3;
 const FIXED_STEP = 1 / 120;
-const COLOR_ROWS = ['#55b8ff', '#43d9c5', '#a4ec71', '#ffd166', '#ff9f5a', '#c48cff'];
+export const BLOCK_COLOR_PALETTE = Object.freeze(['#55b8ff', '#43d9c5', '#a4ec71', '#ffd166', '#ff9f5a', '#c48cff']);
+const COLOR_ROWS = BLOCK_COLOR_PALETTE;
 const POWERUPS = [
   { id: 'add-three', label: '+3', color: '#37a8ff' },
   { id: 'triple', label: '×3', color: '#ff9c48' },
