@@ -29,9 +29,9 @@ Cada tentativa começa com uma vida. Recompensas por destruir 40% e 75% dos alvo
 
 Durante a cascata, elétrons, pedras e temporizadores competitivos ficam suspensos. A apresentação usa foco radial e vinheta eficiente em canvas, preservando as trajetórias; não aplica blur pesado. Depois de uma cascata inconclusiva, a partida recupera por três segundos, de 25% até a velocidade normal, enquanto pedras e cronômetro ficam pausados.
 
-## Tunelamento probabilístico
+## Tunelamento e recuperação de trajetórias
 
-Para cada colisão elegível com exatamente uma partícula ativa, uma fonte uniforme gera um inteiro de 1 a 20. `7` atravessa; os outros 19 refletem normalmente. As tentativas são independentes. Com duas ou mais partículas, a colisão é clássica e nenhum número é sorteado. Paredes externas e plataforma nunca são elegíveis.
+Cada pedra elegível mantém um contador de contatos físicos distintos. No décimo contato, a bola atravessa a pedra e o contador volta a zero; qualquer tunelamento probabilístico bem-sucedido também reinicia o contador. A chance existente de 1 em 20 permanece em cada colisão com uma única partícula ativa. A garantia de dez contatos também funciona com várias bolas, em todas as fases da campanha e no Arcade. Quando uma partícula repete um ciclo de colisões com paredes e pedras, a proteção de trajetória redireciona a bola em direção ao interior do campo com componente vertical suficiente para quebrar o corredor de ricochetes. Paredes externas e plataforma nunca são elegíveis para tunelamento.
 
 ## Controles e tempo
 

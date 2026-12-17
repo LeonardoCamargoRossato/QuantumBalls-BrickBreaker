@@ -828,9 +828,15 @@ export class QuantumBreakoutEngine {
     state.patterns.set(key, record);
     if (record.count >= 3) {
       const speed = Math.hypot(particle.vx, particle.vy) || this.ballSpeed();
-      const angle = Math.atan2(particle.vy, particle.vx) + (particle.id % 2 ? 0.045 : -0.045);
-      particle.vx = Math.cos(angle) * speed;
-      particle.vy = Math.sin(angle) * speed;
+      // Break persistent wall/barrier corridors decisively while preserving speed.
+      const horizontalSign = Math.abs(particle.x - this.width / 2) < 1
+        ? (particle.id % 2 ? 1 : -1)
+        : Math.sign(this.width / 2 - particle.x);
+      const verticalSign = particle.y < this.height * 0.3 ? 1 : -1;
+      const verticalSpeed = speed * 0.55;
+      const horizontalSpeed = Math.sqrt(Math.max(0, speed * speed - verticalSpeed * verticalSpeed));
+      particle.vx = horizontalSign * horizontalSpeed;
+      particle.vy = verticalSign * verticalSpeed;
       state.recent.length = 0;
       state.patterns.clear();
     }
