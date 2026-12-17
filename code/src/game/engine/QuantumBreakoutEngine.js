@@ -170,6 +170,7 @@ export class QuantumBreakoutEngine {
           resistanceOriginal: hp,
           indestructible: barrier || prism,
           tunnelable: symbol === 'T' || symbol === 'M',
+          tunnelHitCount: 0,
           special,
           atomLabel,
           wordLabel,
@@ -694,14 +695,24 @@ export class QuantumBreakoutEngine {
           const contacts = particle.barrierContacts ?? (particle.barrierContacts = new Set());
           const newContact = !contacts.has(block.id);
           contacts.add(block.id);
+          let forceTunnel = false;
+          if (newContact && block.tunnelable) {
+            block.tunnelHitCount = (block.tunnelHitCount ?? 0) + 1;
+            forceTunnel = block.tunnelHitCount >= 10;
+            if (forceTunnel) {
+              block.tunnelHitCount = 0;
+              this.stats.tunnelAttempts += 1;
+            }
+          }
           const activeBallCount = newContact ? this.particles.length : 2;
           const outcome = resolveBarrierImpact(particle, block, contact, activeBallCount, () => {
             this.stats.tunnelAttempts += 1;
             if (this.debugRoll !== null) return this.debugRoll;
             return Math.floor(this.random() * 20) + 1;
-          });
+          }, forceTunnel);
           if (outcome.kind === 'tunneled') {
-            // Teleportation exits the contact immediately; the next physical impact is a new trial.
+            // Any successful tunnel starts a fresh ten-impact count on this same stone.
+            block.tunnelHitCount = 0;
             contacts.delete(block.id);
             this.stats.tunnelSuccesses += 1;
             const effect = { x: block.x, y: block.y, elapsed: 0, duration: 2 };
@@ -1076,7 +1087,7 @@ export class QuantumBreakoutEngine {
             .sort((a, b) => ((a - this.spawnColumnCursor + this.cell.columns) % this.cell.columns) - ((b - this.spawnColumnCursor + this.cell.columns) % this.cell.columns));
           const column = choices[Math.floor(this.random() * choices.length)];
           this.spawnColumnCursor = (column + 1) % this.cell.columns;
-          const stone = { ...this.movingStoneTemplate, id: `falling-stone-${this.nextParticleId++}`, row: -1, column, x: this.cell.left + (column + 0.5) * this.cell.width, y: this.cell.top - this.cell.height, targetY: this.cell.top + this.cell.height / 2, animationFromY: this.cell.top - this.cell.height, animationElapsed: 0, animationDuration: 0.24, moving: true };
+          const stone = { ...this.movingStoneTemplate, tunnelHitCount: 0, id: `falling-stone-${this.nextParticleId++}`, row: -1, column, x: this.cell.left + (column + 0.5) * this.cell.width, y: this.cell.top - this.cell.height, targetY: this.cell.top + this.cell.height / 2, animationFromY: this.cell.top - this.cell.height, animationElapsed: 0, animationDuration: 0.24, moving: true };
           this.blocks.push(stone);
           activeStones.push(stone);
         }
