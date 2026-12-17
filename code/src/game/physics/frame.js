@@ -83,20 +83,27 @@ export function circleTriangleContact(x, y, radius, triangle, velocityX = 0, vel
   return { nx, ny, overlap: radius - Math.sqrt(distanceSquared) + (inside ? Math.sqrt(distanceSquared) * 2 : 0) };
 }
 
-/** Resolve a single eligible block impact using the independent 1-in-20 lottery. */
-export function resolveBarrierImpact(ball, barrier, normal, activeBallCount, randomInteger) {
-  const canTunnel = barrier.indestructible === true && barrier.tunnelable === true && activeBallCount === 1;
-  if (!canTunnel) {
+/** Resolve an eligible barrier impact with the random chance or the per-stone guarantee. */
+export function resolveBarrierImpact(ball, barrier, normal, activeBallCount, randomInteger, forceTunnel = false) {
+  const tunnelable = barrier.indestructible === true && barrier.tunnelable === true;
+  if (!tunnelable) {
     reflectAndSeparate(ball, barrier, normal);
     return { kind: 'reflected', roll: null };
   }
-
+  if (forceTunnel) return tunnelThroughBarrier(ball, barrier, normal, null);
+  if (activeBallCount !== 1) {
+    reflectAndSeparate(ball, barrier, normal);
+    return { kind: 'reflected', roll: null };
+  }
   const roll = randomInteger();
   if (roll !== 7) {
     reflectAndSeparate(ball, barrier, normal);
     return { kind: 'reflected', roll };
   }
+  return tunnelThroughBarrier(ball, barrier, normal, roll);
+}
 
+function tunnelThroughBarrier(ball, barrier, normal, roll) {
   const extent = Math.abs(normal.nx) > 0 ? barrier.width / 2 : barrier.height / 2;
   const distance = extent + ball.radius + 2;
   ball.x = barrier.x - normal.nx * distance;

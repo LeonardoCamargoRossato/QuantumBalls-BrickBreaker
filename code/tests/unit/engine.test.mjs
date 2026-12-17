@@ -364,7 +364,7 @@ test('prism splits on the three drawn tips and the trajectory guard breaks repea
     guard.noteTrajectorySurface(particle, 'prism:phase-70-r1-c1');
     guard.noteTrajectorySurface(particle, 'wall:top');
   }
-  assert.notEqual(particle.vx, 0);
+  assert.ok(Math.abs(particle.vy) >= initialSpeed * 0.54, 'loop recovery must steer decisively away from a shallow bounce corridor');
   assert.ok(Math.abs(Math.hypot(particle.vx, particle.vy) - initialSpeed) < 1e-8);
 });
 
@@ -518,6 +518,7 @@ test('engine emits one quantum event only after a successful collision on a mark
   engine.resolveNearbyBlocks(ball);
   assert.equal(engine.stats.tunnelAttempts, 1);
   assert.equal(engine.stats.tunnelSuccesses, 1);
+  assert.equal(barrier.tunnelHitCount, 0, 'a successful chance tunnel resets that stone counter');
   const firstContactX = ball.x, firstContactY = ball.y;
   engine.resolveNearbyBlocks(ball);
   assert.equal(engine.stats.tunnelAttempts, 1, 'remaining overlap is one physical contact, not another lottery');
@@ -534,7 +535,7 @@ test('engine emits one quantum event only after a successful collision on a mark
   assert.equal(barrier.hp, Infinity);
 });
 
-test('multiple balls and external walls do not roll or emit a tunnel event', () => {
+test('multiple balls skip the lottery but escape a tunnel stone on its tenth contact', () => {
   const events = [];
   let draws = 0;
   const engine = new QuantumBreakoutEngine(levels, {
@@ -549,11 +550,24 @@ test('multiple balls and external walls do not roll or emit a tunnel event', () 
   engine.resolveNearbyBlocks(first);
   assert.equal(engine.stats.tunnelAttempts, 0);
   assert.equal(draws, 0);
-  engine.resolveWalls({ x: 4, y: 100, vx: -80, vy: 0, radius: 4 });
-  assert.equal(engine.stats.tunnelAttempts, 0);
-  assert.equal(events.some((event) => event.type === 'quantum-tunneling'), false);
-});
+  assert.equal(barrier.tunnelHitCount, 1);
 
+  for (let impact = 2; impact <= 10; impact += 1) {
+    first.barrierContacts.clear();
+    first.x = barrier.x;
+    first.y = barrier.y - barrier.height / 2 - 3;
+    engine.resolveNearbyBlocks(first);
+    if (impact < 10) assert.equal(engine.stats.tunnelSuccesses, 0);
+  }
+  assert.equal(engine.stats.tunnelAttempts, 1);
+  assert.equal(engine.stats.tunnelSuccesses, 1);
+  assert.equal(barrier.tunnelHitCount, 0);
+  assert.equal(draws, 0);
+  assert.equal(events.filter((event) => event.type === 'quantum-tunneling').length, 1);
+  engine.resolveWalls({ x: 4, y: 100, vx: -80, vy: 0, radius: 4 });
+  assert.equal(engine.stats.tunnelAttempts, 1);
+  assert.equal(draws, 0);
+});
 test('wall and paddle impacts emit throttled sound events; final life emits defeat sound', () => {
   const events = [];
   const engine = new QuantumBreakoutEngine(levels, { onEvent: (event) => events.push(event) });

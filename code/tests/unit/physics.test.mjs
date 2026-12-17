@@ -94,3 +94,14 @@ test('independent consecutive barriers need independent successful rolls', () =>
   }
   assert.deepEqual(outcomes.map(({ kind, roll }) => [kind, roll]), [['tunneled', 7], ['reflected', 8]]);
 });
+
+test('a guaranteed tunnel ignores active ball count and does not consume a random draw', () => {
+  const ball = { x: 50, y: 102, vx: 0, vy: -120, radius: 4 };
+  const barrier = { id: 'barrier-forced', x: 50, y: 100, width: 60, height: 12, indestructible: true, tunnelable: true };
+  let draws = 0;
+  const result = resolveBarrierImpact(ball, barrier, { nx: 0, ny: 1 }, 3, () => { draws += 1; return 1; }, true);
+  assert.deepEqual(result, { kind: 'tunneled', roll: null });
+  assert.equal(ball.y, 88);
+  assert.deepEqual([ball.vx, ball.vy], [0, -120]);
+  assert.equal(draws, 0);
+});
