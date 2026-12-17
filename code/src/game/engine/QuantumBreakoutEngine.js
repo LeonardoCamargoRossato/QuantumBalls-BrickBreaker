@@ -1170,7 +1170,10 @@ export class QuantumBreakoutEngine {
       this.powerupCounts.multipliers += 1;
     } else if (!type) {
       const multiplierBudgetUsed = this.powerupCounts.multipliers + this.powerupCounts.reservedMultipliers;
-      let choices = multiplierBudgetUsed >= GAMEPLAY_LIMITS.multiplierDropsPerAttempt ? POWERUPS.filter((item) => !isMultiplier(item.id)) : POWERUPS;
+      const hardCampaign = (this.levels[this.levelIndex]?.campaignLevel ?? 0) >= 7;
+      let choices = multiplierBudgetUsed >= GAMEPLAY_LIMITS.multiplierDropsPerAttempt || hardCampaign
+        ? POWERUPS.filter((item) => !isMultiplier(item.id))
+        : POWERUPS;
       if (!heartAvailable) choices = choices.filter((item) => item.id !== 'extra-life');
       type = choices[Math.floor(this.random() * choices.length)].id;
       if (type === 'extra-life') this.heartDropsSpawned += 1;
@@ -1363,6 +1366,9 @@ export class QuantumBreakoutEngine {
       while (rows[row][column] !== '.' && tries < 100);
       if (rows[row][column] === '.') rows[row][column] = 'M';
     }
+    // Keep the multiplier drops at the same memorable edge cells on every Hardcore wave.
+    rows[0][0] = '1';
+    rows[0][11] = '1';
     const level = {
       id: `hardcore-wave-${this.hardcoreWave}`,
       name: `Hardcore · onda ${this.hardcoreWave}`,
@@ -1374,6 +1380,8 @@ export class QuantumBreakoutEngine {
       hardcore: true,
       descendingNumberedBlocks: true,
       movingStones: { timeToCriticalSeconds: Math.max(48, 120 - this.hardcoreWave * 2), spawnIntervalSeconds: Math.max(6, 24 - this.hardcoreWave), maxActive: 12 },
+      guaranteedPowerups: { '0,0': 'add-three', '0,11': 'triple' },
+      powerDistribution: { multiplierDrops: 2 },
     };
     this.levels.push(level);
     this.layoutLevel(this.levels.length - 1);

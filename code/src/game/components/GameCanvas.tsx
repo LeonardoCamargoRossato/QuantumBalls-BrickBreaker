@@ -53,7 +53,7 @@ type EngineLevel = {
   slitGates?: { row: number; mode: string; openings: number[]; segments?: number[][]; movesWithStones?: boolean; splitCount?: number }[];
 };
 
-const hardcoreData: EngineLevel[] = [{ id: 'hardcore-wave-1', name: 'Hardcore · onda 1', layout: ['............','............','..1.2.3.4...','..2.3.4.5...','............','...MMMM.....','............'], campaignLevel: 10, difficulty: 'Hardcore', hardcore: true, descendingNumberedBlocks: true, movingStones: { timeToCriticalSeconds: 120, spawnIntervalSeconds: 24, maxActive: 12 } }];
+const hardcoreData: EngineLevel[] = [{ id: 'hardcore-wave-1', name: 'Hardcore · onda 1', layout: ['............','............','..1.2.3.4...','..2.3.4.5...','............','...MMMM.....','............'], campaignLevel: 10, difficulty: 'Hardcore', hardcore: true, descendingNumberedBlocks: true, guaranteedPowerups: { '2,2': 'add-three', '2,8': 'triple' }, movingStones: { timeToCriticalSeconds: 120, spawnIntervalSeconds: 24, maxActive: 12 } }];
 
 export function GameCanvas({ phase, initialScore, initialLives, tutorial = false, hardcore = false, settings, onSettingsChange, onFinish, onLeave, onOpenStrategies, onTutorialSkip }: GameCanvasProps) {
   const activeLevels: EngineLevel[] = tutorial ? tutorialData as unknown as EngineLevel[] : hardcore ? hardcoreData : levelsData as unknown as EngineLevel[];

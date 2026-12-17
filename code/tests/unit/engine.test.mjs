@@ -22,6 +22,15 @@ test('one hundred declarative phases preserve identifiers, grouping and unique l
     assert.ok([...symbols].every((symbol) => /[0-9M]/.test(symbol)), `${level.id} contains a non-descending common block`);
     assert.ok((level.layout.join('').match(/[0-9]/g) ?? []).length >= 20, `${level.id} has too few numbered blocks`);
   }
+  for (const level of levels.slice(70)) {
+    const guaranteed = level.guaranteedPowerups ?? {};
+    assert.equal(level.powerDistribution.multiplierDrops, 2, `${level.id} needs two fixed multipliers`);
+    assert.deepEqual(Object.values(guaranteed).sort(), ['add-three', 'triple'], `${level.id} needs one fixed +3 and one fixed ×3`);
+    for (const [coordinate, kind] of Object.entries(guaranteed)) {
+      const [row, column] = coordinate.split(',').map(Number);
+      assert.match(level.layout[row]?.[column] ?? '.', /^[1-9]$/, `${level.id} ${kind} must be hidden in a destructible numbered block`);
+    }
+  }
   assert.ok(levels.slice(80, 90).every((level) => level.chamberFormation === 'falling-corridor'));
   assert.ok(levels.every((level) => Object.keys(level.guaranteedPowerups ?? {}).length <= 3));
 });
@@ -89,6 +98,27 @@ test('new attempt starts with one life and milestone rewards stop at three', () 
   assert.equal(engine.lives, 3);
   engine.applyPowerup({ id: 'extra-life', label: '♥' });
   assert.equal(engine.lives, 3);
+});
+
+test('Hard phases suppress random multiplier drops and keep their guaranteed types separate', () => {
+  const level = { ...levels[70], guaranteedPowerups: {}, powerDistribution: { multiplierDrops: 0 } };
+  const engine = new QuantumBreakoutEngine([level], { random: () => 0 });
+  engine.startLevel(0);
+  for (let i = 0; i < 8; i += 1) engine.spawnPowerup(50 + i, 50, null, false);
+  assert.ok(engine.powerups.every((powerup) => !['add-three', 'triple'].includes(powerup.id)));
+});
+
+test('Hardcore starts and generated waves keep +3 and ×3 at fixed numbered cells', () => {
+  const initial = { id: 'hardcore-test', layout: ['............', '............', '..1.2.3.4...', '............'], campaignLevel: 10, hardcore: true, descendingNumberedBlocks: true };
+  const engine = new QuantumBreakoutEngine([initial], { random: () => 0.37 });
+  engine.resize(400, 800);
+  engine.startLevel(0);
+  engine.generateHardcoreWave();
+  const wave = engine.levels.at(-1);
+  assert.equal(wave.layout[0][0], '1');
+  assert.equal(wave.layout[0][11], '1');
+  assert.deepEqual(wave.guaranteedPowerups, { '0,0': 'add-three', '0,11': 'triple' });
+  assert.equal(wave.powerDistribution.multiplierDrops, 2);
 });
 
 test('platform remains at eighty percent after viewport sizing and every tutorial event is one-shot per attempt', () => {
