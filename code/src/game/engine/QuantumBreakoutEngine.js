@@ -170,7 +170,6 @@ export class QuantumBreakoutEngine {
           resistanceOriginal: hp,
           indestructible: barrier || prism,
           tunnelable: symbol === 'T' || symbol === 'M',
-          tunnelHitCount: 0,
           special,
           atomLabel,
           wordLabel,
@@ -695,24 +694,14 @@ export class QuantumBreakoutEngine {
           const contacts = particle.barrierContacts ?? (particle.barrierContacts = new Set());
           const newContact = !contacts.has(block.id);
           contacts.add(block.id);
-          let forceTunnel = false;
-          if (newContact && block.tunnelable) {
-            block.tunnelHitCount = (block.tunnelHitCount ?? 0) + 1;
-            forceTunnel = block.tunnelHitCount >= 10;
-            if (forceTunnel) {
-              block.tunnelHitCount = 0;
-              this.stats.tunnelAttempts += 1;
-            }
-          }
           const activeBallCount = newContact ? this.particles.length : 2;
           const outcome = resolveBarrierImpact(particle, block, contact, activeBallCount, () => {
             this.stats.tunnelAttempts += 1;
             if (this.debugRoll !== null) return this.debugRoll;
             return Math.floor(this.random() * 20) + 1;
-          }, forceTunnel);
+          });
           if (outcome.kind === 'tunneled') {
-            // Any successful tunnel starts a fresh ten-impact count on this same stone.
-            block.tunnelHitCount = 0;
+            // Teleportation exits the contact immediately; the next physical impact is a new trial.
             contacts.delete(block.id);
             this.stats.tunnelSuccesses += 1;
             const effect = { x: block.x, y: block.y, elapsed: 0, duration: 2 };

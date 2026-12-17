@@ -562,7 +562,8 @@ test('engine emits one quantum event only after a successful collision on a mark
   engine.particles = [ball];
   engine.resolveNearbyBlocks(ball);
   assert.equal(engine.stats.tunnelAttempts, 1);
-  assert.equal(engine.stats.tunnelSuccesses, 1);\n  assert.equal(barrier.tunnelHitCount, 0, 'a probabilistic success resets the guaranteed counter');
+  assert.equal(engine.stats.tunnelSuccesses, 1);
+  assert.equal(barrier.tunnelHitCount, 0, 'a probabilistic success resets the guaranteed counter');
   const firstContactX = ball.x, firstContactY = ball.y;
   engine.resolveNearbyBlocks(ball);
   assert.equal(engine.stats.tunnelAttempts, 1, 'remaining overlap is one physical contact, not another lottery');
