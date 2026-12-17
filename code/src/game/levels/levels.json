@@ -3165,9 +3165,12 @@
       "spawnIntervalSeconds": 29,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,11": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3199,9 +3202,12 @@
       "spawnIntervalSeconds": 28,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,8": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3233,9 +3239,12 @@
       "spawnIntervalSeconds": 27,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,9": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3267,9 +3276,12 @@
       "spawnIntervalSeconds": 26,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,11": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3301,9 +3313,12 @@
       "spawnIntervalSeconds": 25,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,7": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3335,9 +3350,12 @@
       "spawnIntervalSeconds": 24,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,11": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3369,9 +3387,12 @@
       "spawnIntervalSeconds": 23,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,10": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3403,9 +3424,12 @@
       "spawnIntervalSeconds": 22,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,4": "add-three",
+      "0,10": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3437,9 +3461,12 @@
       "spawnIntervalSeconds": 21,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,11": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3471,9 +3498,12 @@
       "spawnIntervalSeconds": 20,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,11": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3505,9 +3535,12 @@
       "spawnIntervalSeconds": 19,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,8": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
@@ -3540,9 +3573,12 @@
       "spawnIntervalSeconds": 18,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,8": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
@@ -3575,9 +3611,12 @@
       "spawnIntervalSeconds": 17,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,8": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
@@ -3610,9 +3649,12 @@
       "spawnIntervalSeconds": 16,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,4": "add-three",
+      "0,8": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
@@ -3645,9 +3687,12 @@
       "spawnIntervalSeconds": 15,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,8": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
@@ -3680,9 +3725,12 @@
       "spawnIntervalSeconds": 14,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,8": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
@@ -3715,9 +3763,12 @@
       "spawnIntervalSeconds": 13,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,8": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
@@ -3750,9 +3801,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,4": "add-three",
+      "0,7": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
@@ -3785,9 +3839,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,8": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
@@ -3820,9 +3877,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,3": "add-three",
+      "0,8": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
@@ -3854,9 +3914,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "1,2": "add-three",
+      "0,11": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3887,9 +3950,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,4": "add-three",
+      "0,9": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3920,9 +3986,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,4": "add-three",
+      "0,10": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3953,9 +4022,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,9": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -3986,9 +4058,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,4": "add-three",
+      "0,7": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -4019,9 +4094,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,2": "add-three",
+      "0,9": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -4052,9 +4130,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,9": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -4085,9 +4166,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,11": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -4118,9 +4202,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,0": "add-three",
+      "0,11": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     }
@@ -4151,9 +4238,12 @@
       "spawnIntervalSeconds": 12,
       "maxActive": 18
     },
-    "guaranteedPowerups": {},
+    "guaranteedPowerups": {
+      "0,1": "add-three",
+      "0,11": "triple"
+    },
     "powerDistribution": {
-      "multiplierDrops": 1,
+      "multiplierDrops": 2,
       "radiationBlocks": 1,
       "originalNeutrinos": 1
     },
