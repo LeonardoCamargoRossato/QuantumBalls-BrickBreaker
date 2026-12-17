@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import levelsData from '../levels/levels.json';
 import tutorialData from '../levels/tutorial.json';
-import { QuantumBreakoutEngine } from '../engine/QuantumBreakoutEngine.js';
+import { BLOCK_COLOR_PALETTE, QuantumBreakoutEngine } from '../engine/QuantumBreakoutEngine.js';
 import { drawGame } from '../rendering/drawGame';
 import { SoundController } from '../audio/sound';
 import type { GameSettings } from '../../storage/progress';
@@ -352,7 +352,10 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
             <strong className="planning-clock" role="timer">{Math.ceil(snapshot.planningRemaining)} s</strong>
             <div className="entanglement-symbol-legend" aria-label="Símbolos dos blocos emaranhados">∞ <span>·</span> Ψ <span>·</span> ↔</div>
             <div className="entanglement-options" aria-label="Resistências disponíveis">
-              {snapshot.entanglementOptions.map((resistance) => <button key={resistance} className={`entanglement-option${snapshot.entanglementPreviewResistance === resistance ? ' is-selected' : ''}`} type="button" aria-pressed={snapshot.entanglementPreviewResistance === resistance} onClick={() => engineRef.current?.selectEntanglementResistance(resistance)}>Número {resistance}<small>{engineRef.current?.blocks.filter((block) => !block.indestructible && !block.special && block.blockType === 'common' && block.resistanceOriginal === resistance).length} blocos</small></button>)}
+              {snapshot.entanglementOptions.map((resistance) => {
+                const optionColor = BLOCK_COLOR_PALETTE[(resistance - 1) % BLOCK_COLOR_PALETTE.length];
+                return <button key={resistance} className={`entanglement-option${snapshot.entanglementPreviewResistance === resistance ? ' is-selected' : ''}`} style={{ '--entanglement-color': optionColor } as CSSProperties & { '--entanglement-color': string }} type="button" aria-pressed={snapshot.entanglementPreviewResistance === resistance} onClick={() => engineRef.current?.selectEntanglementResistance(resistance)}>Número {resistance}<small>{engineRef.current?.blocks.filter((block) => !block.indestructible && !block.special && block.blockType === 'common' && block.resistanceOriginal === resistance).length} blocos</small></button>;
+              })}
             </div>
             <button className="text-button" type="button" aria-expanded={showEntanglementDetails} onClick={() => setShowEntanglementDetails((shown) => !shown)}>{showEntanglementDetails ? 'Ocultar explicação' : 'Entender mais'}</button>
             {showEntanglementDetails && <p className="entanglement-explanation">Ao atingir um bloco marcado, a força do elétron é dividida pelo número de blocos do grupo e o dano é aplicado a todos eles ao mesmo tempo. Dano fracionário se acumula. Cada integrante destruído concede seus próprios pontos.</p>}

@@ -148,6 +148,10 @@ test('Hard phase 71 aims by drag and launches on release without a planning dial
   await expect(page.getByRole('timer')).toBeVisible();
   await expect(page.getByLabel('Símbolos dos blocos emaranhados')).toContainText('∞');
   const numberOne = page.getByRole('button', { name: /Número 1/ });
+  await expect(numberOne).toHaveCSS('border-top-color', 'rgb(85, 184, 255)');
+  await expect(page.getByRole('button', { name: /Número 2/ })).toHaveCSS('border-top-color', 'rgb(67, 217, 197)');
+  await expect(page.getByRole('button', { name: /Número 3/ })).toHaveCSS('border-top-color', 'rgb(164, 236, 113)');
+  await expect(page.getByRole('button', { name: /Número 5/ })).toHaveCSS('border-top-color', 'rgb(255, 159, 90)');
   await numberOne.click();
   await expect(numberOne).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Entender mais' }).click();
