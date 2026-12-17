@@ -290,10 +290,7 @@ export class QuantumBreakoutEngine {
     if (this.status !== 'ready') return;
     if (this.hardcoreWave > 0) this.hardcoreStarted = true;
     if ((this.levels[this.levelIndex]?.campaignLevel ?? 0) >= 7) {
-      this.status = 'planning';
-      this.planningKind = 'launcher';
-      this.planningRemaining = 30;
-      this.emitSnapshot();
+      this.launchWithAngle(this.launchAngle ?? 0);
       return;
     }
     this.launchWithAngle((this.random() - 0.5) * 0.72);

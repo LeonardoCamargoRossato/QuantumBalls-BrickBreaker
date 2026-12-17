@@ -305,7 +305,7 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const launcher = engine.levels[engine.levelIndex]?.campaignLevel === 7;
-    ctx.fillText(launcher ? 'Arraste para mirar o canhão · toque para planejar' : 'Toque ou pressione Espaço para lançar', width / 2, engine.paddle.y - 48);
+    ctx.fillText(launcher ? 'Segure e arraste para mirar · solte para lançar' : 'Toque ou pressione Espaço para lançar', width / 2, engine.paddle.y - 48);
     ctx.restore();
   }
 }
