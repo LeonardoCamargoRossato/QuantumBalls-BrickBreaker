@@ -354,6 +354,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   };
 
   const togglePause = () => {
+    if (wormholeTimerRef.current !== null) return;
     const engine = engineRef.current;
     if (!engine) return;
     if (engine.status === 'playing' || engine.status === 'ready') engine.pause();
