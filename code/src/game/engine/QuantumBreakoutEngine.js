@@ -304,8 +304,18 @@ export class QuantumBreakoutEngine {
     this.emitSnapshot();
   }
 
+  isHardPowerUnlocked(power) {
+    const level = this.levels[this.levelIndex];
+    if (!level) return false;
+    if (level.hardcore) return true;
+    const campaignLevel = level.campaignLevel ?? 0;
+    return power === 'entanglement' ? campaignLevel >= 7
+      : power === 'wormholes' ? campaignLevel >= 8
+        : power === 'atomic-bomb' ? campaignLevel >= 9 : false;
+  }
+
   getAvailableEntanglementResistances() {
-    if (this.levels[this.levelIndex]?.hardMechanic !== 'launcher-entanglement') return [];
+    if (!this.isHardPowerUnlocked('entanglement')) return [];
     const counts = new Map();
     for (const block of this.blocks) {
       if (block.indestructible || block.special || block.blockType !== 'common' || !/^\d+$/.test(block.symbol)) continue;
@@ -315,7 +325,7 @@ export class QuantumBreakoutEngine {
   }
 
   beginEntanglementSelection() {
-    if (this.levels[this.levelIndex]?.hardMechanic !== 'launcher-entanglement' || this.hardPowerState.entanglementUsed || !['ready', 'playing'].includes(this.status)) return false;
+    if (!this.isHardPowerUnlocked('entanglement') || this.hardPowerState.entanglementUsed || !['ready', 'playing'].includes(this.status)) return false;
     const options = this.getAvailableEntanglementResistances();
     if (!options.length) return false;
     this.pausedFromStatus = this.status;
@@ -355,7 +365,7 @@ export class QuantumBreakoutEngine {
   }
 
   activateEntanglement(resistance = this.entanglementSelectionResistance) {
-    if (this.levels[this.levelIndex]?.hardMechanic !== 'launcher-entanglement' || this.hardPowerState.entanglementUsed || !this.getAvailableEntanglementResistances().includes(resistance)) return false;
+    if (!this.isHardPowerUnlocked('entanglement') || this.hardPowerState.entanglementUsed || !this.getAvailableEntanglementResistances().includes(resistance)) return false;
     const targets = this.blocks.filter((block) => !block.indestructible && !block.special && block.blockType === 'common' && /^\d+$/.test(block.symbol) && block.resistanceOriginal === resistance);
     if (targets.length < 2) return false;
     const groupId = `${this.levels[this.levelIndex].id}-entanglement-${this.entanglementGroupCounter++}`;
@@ -373,7 +383,7 @@ export class QuantumBreakoutEngine {
   }
 
   placeWormhole(x, y) {
-    if (this.levels[this.levelIndex]?.hardMechanic !== 'wormholes-chambers' || this.hardPowerState.wormholeCooldownCycles > 0 || !this.cell) return false;
+    if (!this.isHardPowerUnlocked('wormholes') || this.hardPowerState.wormholeCooldownCycles > 0 || !this.cell) return false;
     const column = Math.max(0, Math.min(this.cell.columns - 1, Math.floor((x - this.cell.left) / this.cell.width)));
     const row = Math.max(0, Math.min(this.grid.length - 1, Math.round((y - this.cell.top) / this.cell.height - 0.5)));
     const portals = this.hardPowerState.wormholes;
@@ -386,7 +396,7 @@ export class QuantumBreakoutEngine {
   }
 
   activateAtomicBomb(x, y) {
-    if (this.levels[this.levelIndex]?.hardMechanic !== 'atomic-bomb' || this.hardPowerState.atomicUses >= 2 || this.hardPowerState.atomicCooldownCycles > 0 || !this.cell) return false;
+    if (!this.isHardPowerUnlocked('atomic-bomb') || this.hardPowerState.atomicUses >= 2 || this.hardPowerState.atomicCooldownCycles > 0 || !this.cell) return false;
     const column = Math.max(0, Math.min(this.cell.columns - 1, Math.floor((x - this.cell.left) / this.cell.width)));
     const row = Math.max(0, Math.min(this.grid.length - 1, Math.round((y - this.cell.top) / this.cell.height - 0.5)));
     const center = this.blocks.find((block) => block.row === row && block.column === column);
@@ -1138,7 +1148,7 @@ export class QuantumBreakoutEngine {
     let nextRow = stone.row + 1;
     let nextColumn = stone.column;
     const portals = this.hardPowerState.wormholes;
-    if (portals.length === 2 && this.levels[this.levelIndex]?.hardMechanic === 'wormholes-chambers') {
+    if (portals.length === 2 && this.isHardPowerUnlocked('wormholes')) {
       const portalIndex = portals.findIndex((portal) => portal.row === nextRow && portal.column === nextColumn);
       if (portalIndex >= 0) {
         nextRow = portals[1 - portalIndex].row;

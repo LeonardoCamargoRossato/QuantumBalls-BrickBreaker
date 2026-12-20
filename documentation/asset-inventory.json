@@ -115,6 +115,134 @@
         "code/index.html",
         "code/public/manifest.webmanifest"
       ]
+    },
+    {
+      "asset_id": "power-entanglement-source",
+      "description": "Arte original enviada para o ícone do poder de emaranhamento.",
+      "function": "gameplay / emaranhamento",
+      "source_file": "code/public/assets/game/powers/entanglement/originals/Original.png",
+      "path": "code/public/assets/game/powers/entanglement/originals/Original.png",
+      "format": "PNG",
+      "sha256": "3a64a23e47088b00c1e44343fa20061c8f5ed665e871a1c7433b3c9d4deced2b",
+      "origin": "Original fornecido pelo proprietário do projeto",
+      "approval": "Uso solicitado pelo proprietário do projeto",
+      "rights": "Arte fornecida pelo proprietário do projeto",
+      "used_in": [
+        "code/src/game/components/GameCanvas.tsx"
+      ],
+      "access": "Público no repositório"
+    },
+    {
+      "asset_id": "power-entanglement-icon",
+      "description": "Ícone otimizado de emaranhamento usado no HUD.",
+      "function": "gameplay / HUD de poderes",
+      "source_file": "code/public/assets/game/powers/entanglement/entanglement-icon.webp",
+      "path": "code/public/assets/game/powers/entanglement/entanglement-icon.webp",
+      "format": "WebP",
+      "sha256": "d724930a90a1e3af4a447f4c4dabefc50d0704e818e90e72a9484a02dc49b223",
+      "origin": "Derivado sem alterar a arte original",
+      "approval": "Uso solicitado pelo proprietário do projeto",
+      "rights": "Arte fornecida pelo proprietário do projeto",
+      "used_in": [
+        "code/src/game/components/GameCanvas.tsx"
+      ],
+      "access": "Público no repositório"
+    },
+    {
+      "asset_id": "power-wormhole-source",
+      "description": "Arte original enviada para o ícone do buraco de minhoca.",
+      "function": "gameplay / buraco de minhoca",
+      "source_file": "code/public/assets/game/powers/wormhole/originals/Original.png",
+      "path": "code/public/assets/game/powers/wormhole/originals/Original.png",
+      "format": "PNG",
+      "sha256": "aea73684b937ceea677f4c46cc66410cc5b545d4081ad1417205de94d0807d91",
+      "origin": "Original fornecido pelo proprietário do projeto",
+      "approval": "Uso solicitado pelo proprietário do projeto",
+      "rights": "Arte fornecida pelo proprietário do projeto",
+      "used_in": [
+        "code/src/game/components/GameCanvas.tsx"
+      ],
+      "access": "Público no repositório"
+    },
+    {
+      "asset_id": "power-wormhole-icon",
+      "description": "Ícone otimizado de buraco de minhoca usado no HUD.",
+      "function": "gameplay / HUD de poderes",
+      "source_file": "code/public/assets/game/powers/wormhole/wormhole-icon.webp",
+      "path": "code/public/assets/game/powers/wormhole/wormhole-icon.webp",
+      "format": "WebP",
+      "sha256": "7db1d6babe7cb5b9a96bad336f63b3e87ad54cb0c2f49d9689732de573d38aaa",
+      "origin": "Derivado sem alterar a arte original",
+      "approval": "Uso solicitado pelo proprietário do projeto",
+      "rights": "Arte fornecida pelo proprietário do projeto",
+      "used_in": [
+        "code/src/game/components/GameCanvas.tsx"
+      ],
+      "access": "Público no repositório"
+    },
+    {
+      "asset_id": "power-atomic-source",
+      "description": "Arte original enviada para o ícone da bomba atômica.",
+      "function": "gameplay / bomba atômica",
+      "source_file": "code/public/assets/game/powers/atomic-bomb/originals/Original.png",
+      "path": "code/public/assets/game/powers/atomic-bomb/originals/Original.png",
+      "format": "PNG",
+      "sha256": "801b884b1f7ee69482a46caa74da1ba330d42ca0579904c3b530383c684bb530",
+      "origin": "Original fornecido pelo proprietário do projeto",
+      "approval": "Uso solicitado pelo proprietário do projeto",
+      "rights": "Arte fornecida pelo proprietário do projeto",
+      "used_in": [
+        "code/src/game/components/GameCanvas.tsx"
+      ],
+      "access": "Público no repositório"
+    },
+    {
+      "asset_id": "power-atomic-icon",
+      "description": "Ícone otimizado da bomba atômica usado no HUD.",
+      "function": "gameplay / HUD de poderes",
+      "source_file": "code/public/assets/game/powers/atomic-bomb/atomic-bomb-icon.webp",
+      "path": "code/public/assets/game/powers/atomic-bomb/atomic-bomb-icon.webp",
+      "format": "WebP",
+      "sha256": "a01fa8d7aa37361bbd67cc543e762cd8c713d2ad776eeb51bef51768d54dbe70",
+      "origin": "Derivado sem alterar a arte original",
+      "approval": "Uso solicitado pelo proprietário do projeto",
+      "rights": "Arte fornecida pelo proprietário do projeto",
+      "used_in": [
+        "code/src/game/components/GameCanvas.tsx"
+      ],
+      "access": "Público no repositório"
+    },
+    {
+      "asset_id": "power-atomic-animation-source",
+      "description": "Animação GIF original da explosão da bomba atômica.",
+      "function": "gameplay / bomba atômica",
+      "source_file": "code/public/assets/game/powers/atomic-bomb/originals/NeonArcadeBombBlastAnimation.gif",
+      "path": "code/public/assets/game/powers/atomic-bomb/originals/NeonArcadeBombBlastAnimation.gif",
+      "format": "GIF",
+      "sha256": "71bb237406f6f262f46f13a80bb95cfc41c49834aacaaa9edce2d406b1b90705",
+      "origin": "Original fornecido pelo proprietário do projeto",
+      "approval": "Uso solicitado pelo proprietário do projeto",
+      "rights": "Arte fornecida pelo proprietário do projeto",
+      "used_in": [
+        "code/src/game/components/GameCanvas.tsx"
+      ],
+      "access": "Público no repositório"
+    },
+    {
+      "asset_id": "power-atomic-animation-overlay",
+      "description": "Recorte adaptado da animação original para o campo de jogo.",
+      "function": "gameplay / bomba atômica",
+      "source_file": "code/public/assets/game/powers/atomic-bomb/AtomicBombBlastOverlay.gif",
+      "path": "code/public/assets/game/powers/atomic-bomb/AtomicBombBlastOverlay.gif",
+      "format": "GIF",
+      "sha256": "58e1d1401373e020cc6eb717b2cbef6c05b6cd8074bfe72507e5623a8bbd5335",
+      "origin": "Derivado da animação original enviada pelo proprietário",
+      "approval": "Uso solicitado pelo proprietário do projeto",
+      "rights": "Arte fornecida pelo proprietário do projeto",
+      "used_in": [
+        "code/src/game/components/GameCanvas.tsx"
+      ],
+      "access": "Público no repositório"
     }
   ]
 }
