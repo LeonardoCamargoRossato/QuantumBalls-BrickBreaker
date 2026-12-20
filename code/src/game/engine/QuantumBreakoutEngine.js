@@ -411,19 +411,8 @@ export class QuantumBreakoutEngine {
     for (const block of [...this.blocks]) {
       const dx = Math.abs(block.column - column);
       const dy = Math.abs(block.row - row);
-      const distance = Math.max(dx, dy);
-      if (distance === 0) { this.destroyBlock(block, { allowBarrier: true }); continue; }
-      if (block.indestructible && (dx > 0 && dy > 0 || distance > 1)) continue;
-      const fraction = dx + dy === 1 ? 0.5 : distance === 1 ? 0.25 : 0.1;
-      if (block.indestructible) {
-        if (dx + dy === 1) {
-          block.atomicIntegrity = Math.max(0, (block.atomicIntegrity ?? 2) - 1);
-          if (block.atomicIntegrity === 0) this.destroyBlock(block, { allowBarrier: true });
-        }
-        continue;
-      }
-      block.hp = Math.max(0, block.hp - block.maxHp * fraction);
-      if (block.hp <= 0) this.destroyBlock(block);
+      if (dx + dy > 1) continue;
+      this.destroyBlock(block, { allowBarrier: true });
     }
     this.hardPowerState.atomicUses += 1;
     this.hardPowerState.atomicCooldownCycles = 10;
@@ -689,6 +678,13 @@ export class QuantumBreakoutEngine {
     if (collided) this.onEvent({ type: 'sound', tone: 'hit' });
   }
 
+  pinnedWallNormal(particle) {
+    if (particle.x - particle.radius <= 13) return { nx: 1, ny: 0 };
+    if (particle.x + particle.radius >= this.width - 13) return { nx: -1, ny: 0 };
+    if (particle.y - particle.radius <= 49) return { nx: 0, ny: 1 };
+    return null;
+  }
+
   resolvePaddle(particle) {
     if (particle.vy <= 0) return;
     const paddle = this.paddle;
@@ -751,6 +747,20 @@ export class QuantumBreakoutEngine {
             if (this.debugRoll !== null) return this.debugRoll;
             return Math.floor(this.random() * 20) + 1;
           }, forceTunnel);
+          if (outcome.kind === 'reflected' && block.tunnelable && this.isPinnedBetweenWallAndStone(particle, block)) {
+            this.stats.tunnelAttempts += 1;
+            const escape = resolveBarrierImpact(particle, block, contact, 2, () => 0, true);
+            if (escape.kind === 'tunneled') {
+              // Continue into the field instead of immediately returning to the same gap.
+              if (contact.nx) particle.vx = -contact.nx * Math.abs(particle.vx);
+              if (contact.ny) particle.vy = -contact.ny * Math.abs(particle.vy);
+              block.tunnelHitCount = 0;
+              contacts.delete(block.id);
+              this.stats.tunnelSuccesses += 1;
+              this.effects.push({ x: block.x, y: block.y, elapsed: 0, duration: 2 });
+              this.onEvent({ type: 'quantum-tunneling', x: block.x, y: block.y, barrierId: block.barrierId });
+            }
+          }
           if (outcome.kind === 'tunneled') {
             // Any successful tunnel starts a fresh ten-impact count on this same stone.
             block.tunnelHitCount = 0;
@@ -784,6 +794,16 @@ export class QuantumBreakoutEngine {
         this.normalizeParticle(particle);
         return;
     }
+  }
+
+  isPinnedBetweenWallAndStone(particle, block) {
+    const wall = this.pinnedWallNormal(particle);
+    if (!wall) return false;
+    const normalDistance = Math.abs((particle.x - block.x) * wall.nx + (particle.y - block.y) * wall.ny);
+    const tangentDistance = Math.abs((particle.x - block.x) * wall.ny - (particle.y - block.y) * wall.nx);
+    const stoneExtent = Math.abs(wall.nx) > 0 ? block.width / 2 : block.height / 2;
+    const tangentExtent = Math.abs(wall.nx) > 0 ? block.height / 2 : block.width / 2;
+    return normalDistance <= stoneExtent + particle.radius + 1 && tangentDistance <= tangentExtent + particle.radius;
   }
 
   splitAtPrism(particle, prism, contact) {

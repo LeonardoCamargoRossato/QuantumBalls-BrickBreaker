@@ -234,23 +234,37 @@ test('hard powers unlock cumulatively from their campaign milestone and all unlo
   assert.deepEqual(unlocked(3), [true, true, true]);
 });
 
-test('atomic bomb applies regional damage, limited uses and clock cooldown', () => {
-  const level = { ...levels[90], layout: ['145.......', '.4........', '..........'], movingStones: undefined };
+test('atomic bomb destroys only the target and its four orthogonal neighbors', () => {
+  const level = { ...levels[90], layout: ['111.........', '234.........', '151.........', '............'], movingStones: undefined };
   const engine = new QuantumBreakoutEngine([level], { random: () => 0.99 });
   engine.resize(400, 800);
   engine.startLevel(0);
   engine.status = 'playing';
-  const center = engine.blocks.find((block) => block.row === 0 && block.column === 0);
-  const orthogonal = engine.blocks.find((block) => block.row === 0 && block.column === 1);
-  const far = engine.blocks.find((block) => block.row === 0 && block.column === 2);
-  const diagonal = engine.blocks.find((block) => block.row === 1 && block.column === 1);
+  const center = engine.blocks.find((block) => block.row === 1 && block.column === 1);
+  const orthogonal = [[0,1],[1,0],[1,2],[2,1]].map(([row,column]) => engine.blocks.find((block) => block.row === row && block.column === column));
+  const outside = engine.blocks.find((block) => block.row === 0 && block.column === 0);
   assert.equal(engine.activateAtomicBomb(center.x, center.y), true);
   assert.ok(!engine.blocks.includes(center));
-  assert.equal(orthogonal.hp, orthogonal.maxHp * 0.5);
-  assert.equal(far.hp, far.maxHp * 0.9);
-  assert.equal(diagonal.hp, diagonal.maxHp * 0.75);
+  assert.ok(orthogonal.every((block) => block && !engine.blocks.includes(block)));
+  assert.ok(engine.blocks.includes(outside), 'diagonal and farther blocks are unaffected');
   assert.equal(engine.hardPowerState.atomicCooldownCycles, 10);
   assert.equal(engine.activateAtomicBomb(center.x, center.y), false);
+});
+
+test('a tunnelable stone against a wall forces escape when the ball is pinned', () => {
+  const level = { ...levels[90], layout: ['M...........', '............'], movingStones: undefined };
+  const events = [];
+  const engine = new QuantumBreakoutEngine([level], { random: () => 0.2, onEvent: (event) => events.push(event) });
+  engine.resize(400, 800);
+  engine.startLevel(0);
+  const stone = engine.blocks.find((block) => block.tunnelable);
+  const ball = { id: 77, x: 16, y: stone.y, vx: -100, vy: 0, radius: 4, attached: false, barrierContacts: new Set() };
+  engine.particles = [ball];
+  engine.resolveWalls(ball);
+  engine.resolveNearbyBlocks(ball);
+  assert.equal(engine.stats.tunnelSuccesses, 1);
+  assert.ok(ball.x > 12 + ball.radius + stone.width, 'ball is transported through the stone away from the wall');
+  assert.equal(events.filter((event) => event.type === 'quantum-tunneling').length, 1);
 });
 
 test('atomic blast slows balls at easy speed for two seconds then restores speed gradually', () => {
