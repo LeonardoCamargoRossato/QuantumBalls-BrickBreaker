@@ -66,8 +66,10 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   const keysRef = useRef(new Set<string>());
   const launcherPointerIdRef = useRef<number | null>(null);
   const atomicAnimationTimerRef = useRef<number | null>(null);
-  const [atomicCutscene, setAtomicCutscene] = useState<{ x: number; y: number; startedAt: number } | null>(null);
-  const atomicCutsceneRef = useRef<{ x: number; y: number; startedAt: number } | null>(null);
+  const [atomicCutscene, setAtomicCutscene] = useState<{ x: number; y: number; startedAt: number; stage: 'fall' | 'blast' } | null>(null);
+  const atomicCutsceneRef = useRef<{ x: number; y: number; startedAt: number; stage: 'fall' | 'blast' } | null>(null);
+  const wormholeTimerRef = useRef<number | null>(null);
+  const [wormholeSeconds, setWormholeSeconds] = useState<number | null>(null);
   const [launcherAiming, setLauncherAiming] = useState(false);
   const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 1, particles: 1, blocks: 0, phase: tutorial || hardcore ? 0 : phase + 1, phases: activeLevels.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0, planningRemaining: 0, planningKind: null, launchAngle: 0, entanglementPreviewResistance: null, entanglementOptions: [], hardPowerState: { entanglementUsed: false, atomicUses: 0, atomicCooldownCycles: 0, wormholeCooldownCycles: 0, wormholes: [] }, hardcore: false, hardcoreWave: 0, hardcoreElapsedSeconds: 0 });
   const [tutorialNotice, setTutorialNotice] = useState<{ label: string; text: string } | null>(() => tutorial ? { label: 'CONTROLES', text: 'Deslize para mover a plataforma.' } : null);
@@ -105,7 +107,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       onEnd: (result) => {
         if (hardcore) {
           const context = canvas.getContext('2d');
-          if (context) drawGame(context, engine, canvas.clientWidth, canvas.clientHeight, settingsRef.current.reducedMotion, atomicCutsceneRef.current ? { ...atomicCutsceneRef.current, progress: Math.min(1, (performance.now() - atomicCutsceneRef.current.startedAt) / 6400) } : undefined);
+          if (context && atomicCutsceneRef.current) drawGame(context, engine, canvas.clientWidth, canvas.clientHeight, settingsRef.current.reducedMotion, { ...atomicCutsceneRef.current, progress: Math.min(1, (performance.now() - atomicCutsceneRef.current.startedAt) / (atomicCutsceneRef.current.stage === 'fall' ? 900 : 1350)) });
         }
         let finalCapture: string | undefined;
         if (hardcore) { try { finalCapture = canvas.toDataURL('image/jpeg', 0.72); } catch { finalCapture = undefined; } }
@@ -158,7 +160,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
           - (keySet.has('ArrowLeft') || keySet.has('a') || keySet.has('A') ? 1 : 0);
         if (direction) engine.setTarget(engine.paddle.targetX + direction * engineDt * 0.76);
         engine.update(dt);
-        drawGame(context, engine, canvas.clientWidth, canvas.clientHeight, settingsRef.current.reducedMotion, atomicCutsceneRef.current ? { ...atomicCutsceneRef.current, progress: Math.min(1, (now - atomicCutsceneRef.current.startedAt) / 6400) } : undefined);
+        drawGame(context, engine, canvas.clientWidth, canvas.clientHeight, settingsRef.current.reducedMotion, atomicCutsceneRef.current ? { ...atomicCutsceneRef.current, progress: Math.min(1, (now - atomicCutsceneRef.current.startedAt) / (atomicCutsceneRef.current.stage === 'fall' ? 900 : 1350)) } : undefined);
       }
       frame = requestAnimationFrame(draw);
     };
@@ -211,6 +213,8 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       window.removeEventListener('game-expanded', onFullscreenChange);
       if (atomicAnimationTimerRef.current !== null) window.clearTimeout(atomicAnimationTimerRef.current);
       atomicAnimationTimerRef.current = null;
+      if (wormholeTimerRef.current !== null) window.clearInterval(wormholeTimerRef.current);
+      wormholeTimerRef.current = null;
       sound.dispose();
       engineRef.current = null;
       soundRef.current = null;
@@ -263,6 +267,34 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
     setShowMoveHint(false);
   };
 
+  const finishWormholePlacement = (expired = false) => {
+    const engine = engineRef.current;
+    if (wormholeTimerRef.current !== null) window.clearInterval(wormholeTimerRef.current);
+    wormholeTimerRef.current = null;
+    if (expired && engine && engine.hardPowerState.wormholes.length < 2) {
+      engine.hardPowerState.wormholes.length = 0;
+      engine.emitSnapshot();
+    }
+    setWormholeSeconds(null);
+    setSelectedHardPower(null);
+    engine?.resume();
+  };
+
+  const beginWormholePlacement = () => {
+    const engine = engineRef.current;
+    if (!engine || engine.status !== 'playing') return;
+    engine.hardPowerState.wormholes.length = 0;
+    engine.pause();
+    setSelectedHardPower('wormholes');
+    setWormholeSeconds(3);
+    const deadline = performance.now() + 3000;
+    wormholeTimerRef.current = window.setInterval(() => {
+      const remaining = Math.max(0, deadline - performance.now());
+      setWormholeSeconds(Math.ceil(remaining / 1000));
+      if (remaining <= 0) finishWormholePlacement(true);
+    }, 100);
+  };
+
   const onPointerDown = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* pointer capture is optional */ }
     soundRef.current?.unlock();
@@ -284,18 +316,22 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       const target = engine.blocks.find((block) => block.row === row && block.column === column);
       if (!target) return;
       engine.pause();
-      setAtomicCutscene({ x: target.x, y: target.y, startedAt: performance.now() });
+      setAtomicCutscene({ x: target.x, y: target.y, startedAt: performance.now(), stage: 'fall' });
       setSelectedHardPower(null);
       atomicAnimationTimerRef.current = window.setTimeout(() => {
-        atomicAnimationTimerRef.current = null;
-        setAtomicCutscene(null);
-        engine.activateAtomicBomb(x, y);
+        setAtomicCutscene({ x: target.x, y: target.y, startedAt: performance.now(), stage: 'blast' });
+        engine.activateAtomicBomb(target.x, target.y);
+        engine.beginAtomicSlowdown(2);
         engine.resume();
-      }, 6400);
+        atomicAnimationTimerRef.current = window.setTimeout(() => {
+          atomicAnimationTimerRef.current = null;
+          setAtomicCutscene(null);
+        }, 1350);
+      }, 900);
       return;
     }
     if (selectedHardPower === 'wormholes') {
-      if (engine?.placeWormhole(x, y)) setSelectedHardPower(null);
+      if (engine?.placeWormhole(x, y)) finishWormholePlacement();
       return;
     }
     engine?.launch();
@@ -318,6 +354,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   };
 
   const togglePause = () => {
+    if (wormholeTimerRef.current !== null) return;
     const engine = engineRef.current;
     if (!engine) return;
     if (engine.status === 'playing' || engine.status === 'ready') engine.pause();
@@ -352,7 +389,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
         {(hardcore || phase >= 70) && <button className={`hard-power-icon-button${snapshot.hardPowerState.entanglementUsed ? ' is-used' : ''}`} type="button" aria-label={snapshot.hardPowerState.entanglementUsed ? 'Emaranhamento · usado' : 'Emaranhamento · escolher número'} title={snapshot.hardPowerState.entanglementUsed ? 'Emaranhamento usado nesta fase' : 'Emaranhamento: escolher resistência'} disabled={snapshot.hardPowerState.entanglementUsed || !['ready', 'playing'].includes(snapshot.status) || Boolean(atomicCutscene)} onClick={() => { setShowEntanglementDetails(false); engineRef.current?.beginEntanglementSelection(); }}>
           <img src={`${import.meta.env.BASE_URL}assets/game/powers/entanglement/entanglement-icon.webp`} alt="" />
         </button>}
-        {(hardcore || phase >= 80) && <button className={`hard-power-icon-button${selectedHardPower === 'wormholes' ? ' is-selected' : ''}`} type="button" aria-label={snapshot.hardPowerState.wormholeCooldownCycles > 0 ? `Portal recarrega em ${snapshot.hardPowerState.wormholeCooldownCycles} ciclos` : 'Posicionar par de portais'} title={snapshot.hardPowerState.wormholeCooldownCycles > 0 ? `Portais · ${snapshot.hardPowerState.wormholeCooldownCycles} ciclos` : 'Posicionar portais'} disabled={snapshot.hardPowerState.wormholeCooldownCycles > 0 || snapshot.status !== 'playing' || Boolean(atomicCutscene)} onClick={() => setSelectedHardPower('wormholes')}>
+        {(hardcore || phase >= 80) && <button className={`hard-power-icon-button${selectedHardPower === 'wormholes' ? ' is-selected' : ''}`} type="button" aria-label={snapshot.hardPowerState.wormholeCooldownCycles > 0 ? `Portal recarrega em ${snapshot.hardPowerState.wormholeCooldownCycles} ciclos` : 'Posicionar par de portais'} title={snapshot.hardPowerState.wormholeCooldownCycles > 0 ? `Portais · ${snapshot.hardPowerState.wormholeCooldownCycles} ciclos` : 'Posicionar portais'} disabled={snapshot.hardPowerState.wormholeCooldownCycles > 0 || snapshot.status !== 'playing' || Boolean(atomicCutscene)} onClick={beginWormholePlacement}>
           <img src={`${import.meta.env.BASE_URL}assets/game/powers/wormhole/wormhole-icon.webp`} alt="" />
           {snapshot.hardPowerState.wormholes.length > 0 && <span className="power-count">{snapshot.hardPowerState.wormholes.length}/2</span>}
         </button>}
@@ -364,6 +401,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       </div>}
       {tutorial && <div className="tutorial-action-bar"><button className="tutorial-skip" type="button" onClick={onTutorialSkip}>Pular tutorial</button></div>}
       <div className="canvas-wrap">
+        {wormholeSeconds !== null && <div className="wormhole-placement-timer" role="timer" aria-live="assertive">PORTAIS · {wormholeSeconds} s</div>}
         <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label={phase >= 70 && phase < 80 ? 'Campo do jogo com canhão lançador; segure, arraste e solte para lançar' : 'Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas'} data-launch-angle={phase >= 70 && phase < 80 ? snapshot.launchAngle.toFixed(2) : undefined} data-launch-status={phase >= 70 && phase < 80 ? snapshot.status : undefined} role="application" tabIndex={0} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} />
         {phase >= 70 && phase < 80 && snapshot.status === 'ready' && <div className="launcher-aim-hint" role="status">{launcherAiming ? 'Mire com o canhão · solte para lançar' : 'Segure e arraste para mirar · solte para lançar'}</div>}
         {showMoveHint && <div className="game-move-hint" aria-live="polite">{tutorial && <span className="tutorial-finger" aria-hidden="true">☝</span>}{tutorial ? 'Deslize para mover · mouse ou setas no computador' : '← Deslize para mover →'}</div>}
@@ -385,7 +423,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
           </div>
         </div>}
         {snapshot.lastBlockRemaining !== null && <div className={`last-block-timer${snapshot.lastBlockRemaining <= 10 ? ' is-critical' : snapshot.lastBlockRemaining <= 20 ? ' is-warning' : ''}`} role="timer" aria-live="off">{String(Math.floor(snapshot.lastBlockRemaining / 60)).padStart(2,'0')}:{String(Math.ceil(snapshot.lastBlockRemaining % 60)).padStart(2,'0')}</div>}
-        {snapshot.status === 'paused' && !atomicCutscene && (
+        {snapshot.status === 'paused' && !atomicCutscene && wormholeSeconds === null && (
           <div className="game-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
             <div className="overlay-card">
               <p className="eyebrow">PARTIDA PAUSADA</p><h2 id="pause-title">{pauseSettingsOpen ? 'Configurações' : 'Respire e continue'}</h2>
