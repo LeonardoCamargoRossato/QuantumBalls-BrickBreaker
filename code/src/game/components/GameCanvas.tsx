@@ -65,6 +65,8 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   const callbacksRef = useRef({ onFinish, onLeave });
   const keysRef = useRef(new Set<string>());
   const launcherPointerIdRef = useRef<number | null>(null);
+  const atomicAnimationTimerRef = useRef<number | null>(null);
+  const [atomicCutscene, setAtomicCutscene] = useState<{ x: number; y: number } | null>(null);
   const [launcherAiming, setLauncherAiming] = useState(false);
   const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 1, particles: 1, blocks: 0, phase: tutorial || hardcore ? 0 : phase + 1, phases: activeLevels.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0, planningRemaining: 0, planningKind: null, launchAngle: 0, entanglementPreviewResistance: null, entanglementOptions: [], hardPowerState: { entanglementUsed: false, atomicUses: 0, atomicCooldownCycles: 0, wormholeCooldownCycles: 0, wormholes: [] }, hardcore: false, hardcoreWave: 0, hardcoreElapsedSeconds: 0 });
   const [tutorialNotice, setTutorialNotice] = useState<{ label: string; text: string } | null>(() => tutorial ? { label: 'CONTROLES', text: 'Deslize para mover a plataforma.' } : null);
@@ -205,6 +207,8 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       window.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('game-expanded', onFullscreenChange);
+      if (atomicAnimationTimerRef.current !== null) window.clearTimeout(atomicAnimationTimerRef.current);
+      atomicAnimationTimerRef.current = null;
       sound.dispose();
       engineRef.current = null;
       soundRef.current = null;
@@ -251,7 +255,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
     const rect = event.currentTarget.getBoundingClientRect();
     const engine = engineRef.current;
     const x = event.clientX - rect.left, y = event.clientY - rect.top;
-    if (!engine) return;
+    if (!engine || atomicCutscene) return;
     if (launcherPointerIdRef.current === event.pointerId) updateLauncherAim(engine, x, y);
     else if (!isLauncherPhase(engine) || engine.status !== 'ready') engine.setTarget(x);
     setShowMoveHint(false);
@@ -263,6 +267,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
     const rect = event.currentTarget.getBoundingClientRect();
     const engine = engineRef.current;
     const x = event.clientX - rect.left, y = event.clientY - rect.top;
+    if (atomicCutscene) return;
     if (engine && isLauncherPhase(engine) && engine.status === 'ready' && engine.particles.some((particle) => particle.attached) && !selectedHardPower) {
       launcherPointerIdRef.current = event.pointerId;
       updateLauncherAim(engine, x, y);
@@ -271,7 +276,20 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
     }
     engine?.setTarget(x);
     if (selectedHardPower === 'atomic-bomb') {
-      if (engine?.activateAtomicBomb(x, y)) setSelectedHardPower(null);
+      if (!engine?.cell || engine.status !== 'playing') return;
+      const column = Math.max(0, Math.min(engine.cell.columns - 1, Math.floor((x - engine.cell.left) / engine.cell.width)));
+      const row = Math.max(0, Math.min(engine.grid.length - 1, Math.round((y - engine.cell.top) / engine.cell.height - 0.5)));
+      const target = engine.blocks.find((block) => block.row === row && block.column === column);
+      if (!target) return;
+      engine.pause();
+      setAtomicCutscene({ x: target.x, y: target.y });
+      setSelectedHardPower(null);
+      atomicAnimationTimerRef.current = window.setTimeout(() => {
+        atomicAnimationTimerRef.current = null;
+        setAtomicCutscene(null);
+        engine.activateAtomicBomb(x, y);
+        engine.resume();
+      }, 6400);
       return;
     }
     if (selectedHardPower === 'wormholes') {
@@ -328,21 +346,24 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
         <button className="icon-button" type="button" onClick={toggleMasterMute} aria-label={settings.muted ? 'Ativar áudio' : 'Silenciar áudio'} title={settings.muted ? 'Ativar áudio' : 'Silenciar áudio'}>{settings.muted ? '🔇' : '🔊'}</button>
         <button className="icon-button" type="button" onClick={togglePause} aria-label={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'} title={snapshot.status === 'paused' ? 'Retomar' : 'Pausar'}>{snapshot.status === 'paused' ? '▶' : 'Ⅱ'}</button>
       </header>
-      {!tutorial && !hardcore && phase >= 70 && <div className="hard-power-toolbar" aria-label="Poderes avançados">
-        {phase < 80 && <button className="hard-power-button" type="button" disabled={snapshot.hardPowerState.entanglementUsed || !['ready', 'playing'].includes(snapshot.status)} onClick={() => { setShowEntanglementDetails(false); engineRef.current?.beginEntanglementSelection(); }}>
-          {snapshot.hardPowerState.entanglementUsed ? 'Emaranhamento · usado' : 'Emaranhamento · escolher número'}
+      {!tutorial && (hardcore || phase >= 70) && <div className="hard-power-toolbar" aria-label="Poderes avançados">
+        {(hardcore || phase >= 70) && <button className={`hard-power-icon-button${snapshot.hardPowerState.entanglementUsed ? ' is-used' : ''}`} type="button" aria-label={snapshot.hardPowerState.entanglementUsed ? 'Emaranhamento usado nesta fase' : 'Emaranhamento: escolher resistência'} title={snapshot.hardPowerState.entanglementUsed ? 'Emaranhamento usado nesta fase' : 'Emaranhamento: escolher resistência'} disabled={snapshot.hardPowerState.entanglementUsed || !['ready', 'playing'].includes(snapshot.status) || Boolean(atomicCutscene)} onClick={() => { setShowEntanglementDetails(false); engineRef.current?.beginEntanglementSelection(); }}>
+          <img src={`${import.meta.env.BASE_URL}assets/game/powers/entanglement/entanglement-icon.webp`} alt="" />
         </button>}
-        {phase >= 80 && phase < 90 && <button className={`hard-power-button${selectedHardPower === 'wormholes' ? ' is-selected' : ''}`} type="button" disabled={snapshot.hardPowerState.wormholeCooldownCycles > 0 || snapshot.status !== 'playing'} onClick={() => setSelectedHardPower('wormholes')}>
-          {snapshot.hardPowerState.wormholeCooldownCycles > 0 ? `Portais · ${snapshot.hardPowerState.wormholeCooldownCycles} ciclos` : snapshot.hardPowerState.wormholes.length < 2 ? 'Posicionar portais' : 'Reposicionar portais'}
+        {(hardcore || phase >= 80) && <button className={`hard-power-icon-button${selectedHardPower === 'wormholes' ? ' is-selected' : ''}`} type="button" aria-label={snapshot.hardPowerState.wormholeCooldownCycles > 0 ? `Portal recarrega em ${snapshot.hardPowerState.wormholeCooldownCycles} ciclos` : 'Posicionar par de portais'} title={snapshot.hardPowerState.wormholeCooldownCycles > 0 ? `Portais · ${snapshot.hardPowerState.wormholeCooldownCycles} ciclos` : 'Posicionar portais'} disabled={snapshot.hardPowerState.wormholeCooldownCycles > 0 || snapshot.status !== 'playing' || Boolean(atomicCutscene)} onClick={() => setSelectedHardPower('wormholes')}>
+          <img src={`${import.meta.env.BASE_URL}assets/game/powers/wormhole/wormhole-icon.webp`} alt="" />
+          {snapshot.hardPowerState.wormholes.length > 0 && <span className="power-count">{snapshot.hardPowerState.wormholes.length}/2</span>}
         </button>}
-        {phase >= 90 && <button className={`hard-power-button${selectedHardPower === 'atomic-bomb' ? ' is-selected' : ''}`} type="button" disabled={snapshot.hardPowerState.atomicUses >= 2 || snapshot.hardPowerState.atomicCooldownCycles > 0 || snapshot.status !== 'playing'} onClick={() => setSelectedHardPower('atomic-bomb')}>
-          {snapshot.hardPowerState.atomicUses >= 2 ? 'Bomba · sem usos' : snapshot.hardPowerState.atomicCooldownCycles > 0 ? `Bomba · ${snapshot.hardPowerState.atomicCooldownCycles} ciclos` : `Bomba atômica · ${2 - snapshot.hardPowerState.atomicUses}/2`}
+        {(hardcore || phase >= 90) && <button className={`hard-power-icon-button${selectedHardPower === 'atomic-bomb' ? ' is-selected' : ''}`} type="button" aria-label={snapshot.hardPowerState.atomicUses >= 2 ? 'Bomba atômica sem usos' : snapshot.hardPowerState.atomicCooldownCycles > 0 ? `Bomba recarrega em ${snapshot.hardPowerState.atomicCooldownCycles} ciclos` : `Bomba atômica: ${2 - snapshot.hardPowerState.atomicUses} usos`} title={snapshot.hardPowerState.atomicCooldownCycles > 0 ? `Bomba · ${snapshot.hardPowerState.atomicCooldownCycles} ciclos` : `Bomba atômica · ${2 - snapshot.hardPowerState.atomicUses}/2`} disabled={snapshot.hardPowerState.atomicUses >= 2 || snapshot.hardPowerState.atomicCooldownCycles > 0 || snapshot.status !== 'playing' || Boolean(atomicCutscene)} onClick={() => setSelectedHardPower('atomic-bomb')}>
+          <img src={`${import.meta.env.BASE_URL}assets/game/powers/atomic-bomb/atomic-bomb-icon.webp`} alt="" />
+          <span className="power-count">{2 - snapshot.hardPowerState.atomicUses}/2</span>
         </button>}
-        {selectedHardPower && <span className="hard-power-hint">{selectedHardPower === 'atomic-bomb' ? 'Toque no centro da explosão.' : `${snapshot.hardPowerState.wormholes.length === 0 ? 'Escolha o primeiro portal.' : 'Escolha o segundo portal.'}`}</span>}
+        {selectedHardPower && <span className="hard-power-hint">{selectedHardPower === 'atomic-bomb' ? 'Toque em um bloco para detonar.' : 'Toque no campo para posicionar os portais.'}</span>}
       </div>}
       {tutorial && <div className="tutorial-action-bar"><button className="tutorial-skip" type="button" onClick={onTutorialSkip}>Pular tutorial</button></div>}
       <div className="canvas-wrap">
         <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label={phase >= 70 && phase < 80 ? 'Campo do jogo com canhão lançador; segure, arraste e solte para lançar' : 'Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas'} data-launch-angle={phase >= 70 && phase < 80 ? snapshot.launchAngle.toFixed(2) : undefined} data-launch-status={phase >= 70 && phase < 80 ? snapshot.status : undefined} role="application" tabIndex={0} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} />
+        {atomicCutscene && <div className="atomic-bomb-cutscene" role="status" aria-live="assertive"><span className="atomic-bomb-cutscene__label">DETONAÇÃO ATÔMICA</span><img className="atomic-bomb-cutscene__animation" style={{ left: atomicCutscene.x + (canvasRef.current?.offsetLeft ?? 0), top: atomicCutscene.y + (canvasRef.current?.offsetTop ?? 0) }} src={`${import.meta.env.BASE_URL}assets/game/powers/atomic-bomb/AtomicBombBlastOverlay.gif`} alt="Animação da explosão atômica" /></div>}
         {phase >= 70 && phase < 80 && snapshot.status === 'ready' && <div className="launcher-aim-hint" role="status">{launcherAiming ? 'Mire com o canhão · solte para lançar' : 'Segure e arraste para mirar · solte para lançar'}</div>}
         {showMoveHint && <div className="game-move-hint" aria-live="polite">{tutorial && <span className="tutorial-finger" aria-hidden="true">☝</span>}{tutorial ? 'Deslize para mover · mouse ou setas no computador' : '← Deslize para mover →'}</div>}
         {snapshot.status === 'planning' && snapshot.planningKind === 'entanglement' && <div className="game-overlay planning-overlay entanglement-overlay" role="dialog" aria-modal="true" aria-labelledby="entanglement-title">
@@ -363,7 +384,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
           </div>
         </div>}
         {snapshot.lastBlockRemaining !== null && <div className={`last-block-timer${snapshot.lastBlockRemaining <= 10 ? ' is-critical' : snapshot.lastBlockRemaining <= 20 ? ' is-warning' : ''}`} role="timer" aria-live="off">{String(Math.floor(snapshot.lastBlockRemaining / 60)).padStart(2,'0')}:{String(Math.ceil(snapshot.lastBlockRemaining % 60)).padStart(2,'0')}</div>}
-        {snapshot.status === 'paused' && (
+        {snapshot.status === 'paused' && !atomicCutscene && (
           <div className="game-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
             <div className="overlay-card">
               <p className="eyebrow">PARTIDA PAUSADA</p><h2 id="pause-title">{pauseSettingsOpen ? 'Configurações' : 'Respire e continue'}</h2>

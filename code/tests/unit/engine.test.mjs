@@ -225,6 +225,15 @@ test('Hard emanglement selects same-resistance blocks, distributes damage, and c
   assert.equal(engine.beginEntanglementSelection(), false);
 });
 
+test('hard powers unlock cumulatively from their campaign milestone and all unlock in Hardcore', () => {
+  const engine = new QuantumBreakoutEngine([levels[70], levels[80], levels[90], { ...levels[0], campaignLevel: 1, hardcore: true }]);
+  const unlocked = (index) => { engine.levelIndex = index; return ['entanglement', 'wormholes', 'atomic-bomb'].map((power) => engine.isHardPowerUnlocked(power)); };
+  assert.deepEqual(unlocked(0), [true, false, false]);
+  assert.deepEqual(unlocked(1), [true, true, false]);
+  assert.deepEqual(unlocked(2), [true, true, true]);
+  assert.deepEqual(unlocked(3), [true, true, true]);
+});
+
 test('atomic bomb applies regional damage, limited uses and clock cooldown', () => {
   const level = { ...levels[90], layout: ['145.......', '.4........', '..........'], movingStones: undefined };
   const engine = new QuantumBreakoutEngine([level], { random: () => 0.99 });
