@@ -3,7 +3,9 @@ import { paddleBounceVelocity } from '../physics/frame.js';
 
 const BACKGROUND = '#070b19';
 
-export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutEngine, width: number, height: number, reducedMotion: boolean): void {
+type AtomicBlastFrame = { x: number; y: number; progress: number };
+
+export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutEngine, width: number, height: number, reducedMotion: boolean, atomicBlast?: AtomicBlastFrame): void {
   ctx.clearRect(0, 0, width, height);
   ctx.fillStyle = BACKGROUND;
   ctx.fillRect(0, 0, width, height);
@@ -337,6 +339,8 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   }
   ctx.restore();
 
+  if (atomicBlast) drawAtomicBlast(ctx, atomicBlast, engine.cell ? Math.min(engine.cell.width, engine.cell.height) : 40, reducedMotion);
+
   for (const effect of engine.effects) {
     const progress = Math.min(1, effect.elapsed / effect.duration);
     const alpha = 1 - progress;
@@ -367,6 +371,57 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     ctx.fillText(launcher ? 'Segure e arraste para mirar · solte para lançar' : 'Toque ou pressione Espaço para lançar', width / 2, engine.paddle.y - 48);
     ctx.restore();
   }
+}
+
+function drawAtomicBlast(ctx: CanvasRenderingContext2D, blast: AtomicBlastFrame, cellSize: number, reducedMotion: boolean): void {
+  const progress = Math.max(0, Math.min(1, blast.progress));
+  const easeOut = 1 - (1 - progress) ** 3;
+  const radius = cellSize * (0.25 + easeOut * 2.25);
+  const fade = (1 - progress) ** 0.72;
+  const rotation = reducedMotion ? 0 : progress * Math.PI * 5;
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.globalAlpha = fade;
+
+  const flash = ctx.createRadialGradient(blast.x, blast.y, Math.max(1, radius * 0.06), blast.x, blast.y, radius);
+  flash.addColorStop(0, 'rgba(255,255,225,.9)');
+  flash.addColorStop(.12, 'rgba(255,232,130,.66)');
+  flash.addColorStop(.42, 'rgba(255,128,43,.26)');
+  flash.addColorStop(1, 'rgba(255,74,27,0)');
+  ctx.fillStyle = flash;
+  ctx.beginPath(); ctx.arc(blast.x, blast.y, radius, 0, Math.PI * 2); ctx.fill();
+
+  for (let wave = 0; wave < 3; wave += 1) {
+    const waveProgress = (progress * 1.8 + wave / 3) % 1;
+    const waveRadius = cellSize * (.18 + waveProgress * 2.5);
+    ctx.globalAlpha = fade * (1 - waveProgress) * .8;
+    ctx.strokeStyle = wave === 1 ? '#fff0a1' : '#ff8f39';
+    ctx.lineWidth = Math.max(1.5, cellSize * (.075 - waveProgress * .018));
+    ctx.shadowColor = wave === 1 ? '#fff2a5' : '#ff7a31';
+    ctx.shadowBlur = cellSize * .32;
+    ctx.beginPath(); ctx.arc(blast.x, blast.y, waveRadius, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  ctx.globalAlpha = fade * .82;
+  ctx.translate(blast.x, blast.y);
+  ctx.rotate(rotation);
+  for (let ray = 0; ray < 12; ray += 1) {
+    ctx.save();
+    ctx.rotate(ray * Math.PI / 6);
+    const inner = cellSize * (.28 + easeOut * .16);
+    const outer = radius * (.72 + (ray % 3) * .1);
+    const rayGlow = ctx.createLinearGradient(inner, 0, outer, 0);
+    rayGlow.addColorStop(0, 'rgba(255,255,205,.9)');
+    rayGlow.addColorStop(.32, 'rgba(255,178,62,.72)');
+    rayGlow.addColorStop(1, 'rgba(255,95,35,0)');
+    ctx.strokeStyle = rayGlow;
+    ctx.lineWidth = ray % 3 === 0 ? 2.5 : 1.2;
+    ctx.shadowColor = '#ffb34b';
+    ctx.shadowBlur = cellSize * .2;
+    ctx.beginPath(); ctx.moveTo(inner, 0); ctx.lineTo(outer, 0); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
 }
 
 function drawSpecialParticle(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string): void {
