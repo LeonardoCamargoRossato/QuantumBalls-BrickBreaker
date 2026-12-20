@@ -227,6 +227,49 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     ctx.restore();
   }
 
+  const wormholes = engine.hardPowerState?.wormholes ?? [];
+  if (engine.cell && wormholes.length) {
+    ctx.save();
+    for (let index = 0; index < wormholes.length; index += 1) {
+      const portal = wormholes[index];
+      const x = engine.cell.left + (portal.column + 0.5) * engine.cell.width;
+      const y = engine.cell.top + (portal.row + 0.5) * engine.cell.height;
+      const radius = Math.min(engine.cell.width, engine.cell.height) * 0.36;
+      const outer = index === 0 ? '#c55cff' : '#63ffd0';
+      const inner = index === 0 ? '#63ffd0' : '#c55cff';
+      const vortex = ctx.createRadialGradient(x, y, 1, x, y, radius * 0.75);
+      vortex.addColorStop(0, 'rgba(8, 12, 28, .96)');
+      vortex.addColorStop(0.58, 'rgba(29, 10, 51, .88)');
+      vortex.addColorStop(1, index === 0 ? 'rgba(158, 58, 255, .32)' : 'rgba(65, 255, 190, .28)');
+      ctx.fillStyle = vortex;
+      ctx.beginPath();
+      ctx.arc(x, y, radius * 0.76, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.shadowColor = outer;
+      ctx.shadowBlur = 16;
+      ctx.strokeStyle = outer;
+      ctx.lineWidth = Math.max(2.6, radius * 0.19);
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      ctx.strokeStyle = inner;
+      ctx.lineWidth = Math.max(1.8, radius * 0.11);
+      ctx.beginPath();
+      ctx.arc(x, y, radius * 0.67, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#f7f5ff';
+      ctx.font = `800 ${Math.max(8, Math.min(11, radius * 0.58))}px system-ui`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(index === 0 ? 'A' : 'B', x, y);
+    }
+    ctx.restore();
+  }
+
   ctx.save();
   const linkedPairs = new Map<number, { x: number; y: number }>();
   ctx.setLineDash([4, 5]);
