@@ -227,7 +227,7 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     ctx.restore();
   }
 
-  const wormholes = engine.hardPowerState?.wormholes ?? [];
+  const wormholes: Array<{ row: number; column: number }> = engine.hardPowerState?.wormholes ?? [];
   if (engine.cell && wormholes.length) {
     ctx.save();
     for (let index = 0; index < wormholes.length; index += 1) {
