@@ -66,7 +66,8 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   const keysRef = useRef(new Set<string>());
   const launcherPointerIdRef = useRef<number | null>(null);
   const atomicAnimationTimerRef = useRef<number | null>(null);
-  const [atomicCutscene, setAtomicCutscene] = useState<{ x: number; y: number } | null>(null);
+  const [atomicCutscene, setAtomicCutscene] = useState<{ x: number; y: number; startedAt: number } | null>(null);
+  const atomicCutsceneRef = useRef<{ x: number; y: number; startedAt: number } | null>(null);
   const [launcherAiming, setLauncherAiming] = useState(false);
   const [snapshot, setSnapshot] = useState<Snapshot>({ status: 'ready', score: 0, lives: 1, particles: 1, blocks: 0, phase: tutorial || hardcore ? 0 : phase + 1, phases: activeLevels.length, stats: { collisions: 0, tunnelAttempts: 0, tunnelSuccesses: 0 }, lastBlockRemaining: null, cascade: { active: false, generation: 0, activeNeutrinos: 0 }, recoveryRemaining: 0, planningRemaining: 0, planningKind: null, launchAngle: 0, entanglementPreviewResistance: null, entanglementOptions: [], hardPowerState: { entanglementUsed: false, atomicUses: 0, atomicCooldownCycles: 0, wormholeCooldownCycles: 0, wormholes: [] }, hardcore: false, hardcoreWave: 0, hardcoreElapsedSeconds: 0 });
   const [tutorialNotice, setTutorialNotice] = useState<{ label: string; text: string } | null>(() => tutorial ? { label: 'CONTROLES', text: 'Deslize para mover a plataforma.' } : null);
@@ -81,6 +82,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
   const [showMoveHint, setShowMoveHint] = useState(tutorial || phase < 10);
 
   settingsRef.current = settings;
+  atomicCutsceneRef.current = atomicCutscene;
   callbacksRef.current = { onFinish, onLeave };
   showTutorialNoticeRef.current = (notice) => {
     if (tutorialNoticeRef.current) tutorialNoticeQueue.current.push(notice);
@@ -103,7 +105,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       onEnd: (result) => {
         if (hardcore) {
           const context = canvas.getContext('2d');
-          if (context) drawGame(context, engine, canvas.clientWidth, canvas.clientHeight, settingsRef.current.reducedMotion);
+          if (context) drawGame(context, engine, canvas.clientWidth, canvas.clientHeight, settingsRef.current.reducedMotion, atomicCutsceneRef.current ? { ...atomicCutsceneRef.current, progress: Math.min(1, (performance.now() - atomicCutsceneRef.current.startedAt) / 6400) } : undefined);
         }
         let finalCapture: string | undefined;
         if (hardcore) { try { finalCapture = canvas.toDataURL('image/jpeg', 0.72); } catch { finalCapture = undefined; } }
@@ -156,7 +158,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
           - (keySet.has('ArrowLeft') || keySet.has('a') || keySet.has('A') ? 1 : 0);
         if (direction) engine.setTarget(engine.paddle.targetX + direction * engineDt * 0.76);
         engine.update(dt);
-        drawGame(context, engine, canvas.clientWidth, canvas.clientHeight, settingsRef.current.reducedMotion);
+        drawGame(context, engine, canvas.clientWidth, canvas.clientHeight, settingsRef.current.reducedMotion, atomicCutsceneRef.current ? { ...atomicCutsceneRef.current, progress: Math.min(1, (now - atomicCutsceneRef.current.startedAt) / 6400) } : undefined);
       }
       frame = requestAnimationFrame(draw);
     };
@@ -282,7 +284,7 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       const target = engine.blocks.find((block) => block.row === row && block.column === column);
       if (!target) return;
       engine.pause();
-      setAtomicCutscene({ x: target.x, y: target.y });
+      setAtomicCutscene({ x: target.x, y: target.y, startedAt: performance.now() });
       setSelectedHardPower(null);
       atomicAnimationTimerRef.current = window.setTimeout(() => {
         atomicAnimationTimerRef.current = null;
@@ -363,7 +365,6 @@ export function GameCanvas({ phase, initialScore, initialLives, tutorial = false
       {tutorial && <div className="tutorial-action-bar"><button className="tutorial-skip" type="button" onClick={onTutorialSkip}>Pular tutorial</button></div>}
       <div className="canvas-wrap">
         <canvas ref={canvasRef} className="game-canvas" data-testid="game-canvas" onPointerMove={onPointerMove} onPointerDown={onPointerDown} aria-label={phase >= 70 && phase < 80 ? 'Campo do jogo com canhão lançador; segure, arraste e solte para lançar' : 'Jogo de quebrar blocos; mova a plataforma com o mouse, toque ou setas'} data-launch-angle={phase >= 70 && phase < 80 ? snapshot.launchAngle.toFixed(2) : undefined} data-launch-status={phase >= 70 && phase < 80 ? snapshot.status : undefined} role="application" tabIndex={0} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} />
-        {atomicCutscene && <div className="atomic-bomb-cutscene" role="status" aria-live="assertive"><span className="atomic-bomb-cutscene__label">DETONAÇÃO ATÔMICA</span><img className="atomic-bomb-cutscene__animation" style={{ left: atomicCutscene.x + (canvasRef.current?.offsetLeft ?? 0), top: atomicCutscene.y + (canvasRef.current?.offsetTop ?? 0) }} src={`${import.meta.env.BASE_URL}assets/game/powers/atomic-bomb/AtomicBombBlastOverlay.gif`} alt="Animação da explosão atômica" /></div>}
         {phase >= 70 && phase < 80 && snapshot.status === 'ready' && <div className="launcher-aim-hint" role="status">{launcherAiming ? 'Mire com o canhão · solte para lançar' : 'Segure e arraste para mirar · solte para lançar'}</div>}
         {showMoveHint && <div className="game-move-hint" aria-live="polite">{tutorial && <span className="tutorial-finger" aria-hidden="true">☝</span>}{tutorial ? 'Deslize para mover · mouse ou setas no computador' : '← Deslize para mover →'}</div>}
         {snapshot.status === 'planning' && snapshot.planningKind === 'entanglement' && <div className="game-overlay planning-overlay entanglement-overlay" role="dialog" aria-modal="true" aria-labelledby="entanglement-title">
