@@ -231,7 +231,7 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   if (engine.cell && wormholes.length) {
     ctx.save();
     const cellSize = Math.min(engine.cell.width, engine.cell.height);
-    const rotation = reducedMotion ? 0 : engine.simulationTime * 1.8;
+    const rotation = reducedMotion ? 0 : (engine.simulationTime ?? 0) * 1.8;
     for (const portal of wormholes) {
       const x = engine.cell.left + (portal.column + 0.5) * engine.cell.width;
       const y = engine.cell.top + (portal.row + 0.5) * engine.cell.height;
