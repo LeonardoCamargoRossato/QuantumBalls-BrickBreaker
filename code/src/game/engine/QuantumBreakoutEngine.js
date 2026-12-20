@@ -58,6 +58,9 @@ export class QuantumBreakoutEngine {
     this.metricsTimer = 0;
     this.speedFactor = 1;
     this.recoveryRemaining = 0;
+    this.atomicSlowdownRemaining = 0;
+    this.atomicSlowdownElapsed = 0;
+    this.atomicSlowdownDuration = 2;
     this.cascade = null;
     this.lastBlockRemaining = null;
     this.endReason = null;
@@ -236,6 +239,10 @@ export class QuantumBreakoutEngine {
     this.cinematic = null;
     this.cascade = null;
     this.recoveryRemaining = 0;
+    this.atomicSlowdownRemaining = 0;
+    this.atomicSlowdownElapsed = 0;
+    this.atomicSlowdownDuration = 2;
+    this.speedFactor = 1;
     this.lastBlockRemaining = null;
     this.destroyedTargets = 0;
     this.lifeMilestones = new Set();
@@ -426,6 +433,18 @@ export class QuantumBreakoutEngine {
     return true;
   }
 
+  beginAtomicSlowdown(duration = 2) {
+    this.atomicSlowdownDuration = Math.max(0.001, duration);
+    this.atomicSlowdownElapsed = 0;
+    this.atomicSlowdownRemaining = this.atomicSlowdownDuration;
+    const previousFactor = this.speedFactor;
+    this.speedFactor = this.atomicSlowdownRemaining > 0 ? 0.48 : 1;
+    const scale = this.speedFactor / Math.max(0.01, previousFactor);
+    for (const particle of this.particles) {
+      if (!particle.attached) { particle.vx *= scale; particle.vy *= scale; }
+    }
+  }
+
   resolveWormhole(particle) {
     const portals = this.hardPowerState.wormholes;
     if (portals.length !== 2 || this.hardPowerState.wormholeCooldownCycles > 0 || !this.cell) return;
@@ -523,6 +542,18 @@ export class QuantumBreakoutEngine {
 
   step(dt) {
     this.simulationTime += dt;
+    if (this.atomicSlowdownRemaining > 0) {
+      this.atomicSlowdownElapsed = Math.min(this.atomicSlowdownDuration, this.atomicSlowdownElapsed + dt);
+      this.atomicSlowdownRemaining = Math.max(0, this.atomicSlowdownDuration - this.atomicSlowdownElapsed);
+      const previousFactor = this.speedFactor;
+      const progress = this.atomicSlowdownElapsed / this.atomicSlowdownDuration;
+      this.speedFactor = 0.48 + 0.52 * progress;
+      const scale = this.speedFactor / Math.max(0.01, previousFactor);
+      for (const particle of this.particles) {
+        if (!particle.attached) { particle.vx *= scale; particle.vy *= scale; }
+      }
+      if (this.atomicSlowdownRemaining === 0) this.speedFactor = 1;
+    }
     if (this.wideRemaining > 0) {
       this.wideRemaining = Math.max(0, this.wideRemaining - dt);
       if (this.wideRemaining < 1e-9) this.wideRemaining = 0;

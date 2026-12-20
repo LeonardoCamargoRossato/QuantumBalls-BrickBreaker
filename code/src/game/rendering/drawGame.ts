@@ -3,7 +3,7 @@ import { paddleBounceVelocity } from '../physics/frame.js';
 
 const BACKGROUND = '#070b19';
 
-type AtomicBlastFrame = { x: number; y: number; progress: number };
+type AtomicBlastFrame = { x: number; y: number; stage: 'fall' | 'blast'; progress: number };
 
 export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutEngine, width: number, height: number, reducedMotion: boolean, atomicBlast?: AtomicBlastFrame): void {
   ctx.clearRect(0, 0, width, height);
@@ -339,7 +339,11 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   }
   ctx.restore();
 
-  if (atomicBlast) drawAtomicBlast(ctx, atomicBlast, engine.cell ? Math.min(engine.cell.width, engine.cell.height) : 40, reducedMotion);
+  if (atomicBlast) {
+    const cellSize = engine.cell ? Math.min(engine.cell.width, engine.cell.height) : 40;
+    if (atomicBlast.stage === 'fall') drawFallingAtomicBomb(ctx, atomicBlast, cellSize);
+    else drawAtomicBlast(ctx, atomicBlast, cellSize, reducedMotion);
+  }
 
   for (const effect of engine.effects) {
     const progress = Math.min(1, effect.elapsed / effect.duration);
@@ -421,6 +425,26 @@ function drawAtomicBlast(ctx: CanvasRenderingContext2D, blast: AtomicBlastFrame,
     ctx.beginPath(); ctx.moveTo(inner, 0); ctx.lineTo(outer, 0); ctx.stroke();
     ctx.restore();
   }
+  ctx.restore();
+}
+
+function drawFallingAtomicBomb(ctx: CanvasRenderingContext2D, bomb: AtomicBlastFrame, cellSize: number): void {
+  const progress = Math.max(0, Math.min(1, bomb.progress));
+  const startY = Math.max(28, cellSize * 0.6);
+  const y = startY + (bomb.y - startY) * progress;
+  const radius = Math.max(8, cellSize * 0.2);
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  const trail = ctx.createLinearGradient(bomb.x, y - radius * 5, bomb.x, y - radius);
+  trail.addColorStop(0, 'rgba(255,120,35,0)');
+  trail.addColorStop(1, 'rgba(255,185,71,.68)');
+  ctx.strokeStyle = trail; ctx.lineWidth = radius * 0.8; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(bomb.x, y - radius * 5); ctx.lineTo(bomb.x, y - radius); ctx.stroke();
+  ctx.shadowColor = '#ff9a36'; ctx.shadowBlur = radius * 1.5;
+  ctx.fillStyle = '#20283a'; ctx.strokeStyle = '#ffe4a0'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.ellipse(bomb.x, y, radius * 0.72, radius, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffb746';
+  ctx.beginPath(); ctx.moveTo(bomb.x - radius * 0.52, y + radius * 0.62); ctx.lineTo(bomb.x, y + radius * 1.6); ctx.lineTo(bomb.x + radius * 0.52, y + radius * 0.62); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
 

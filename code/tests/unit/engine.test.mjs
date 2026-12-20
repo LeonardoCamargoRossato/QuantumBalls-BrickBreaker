@@ -253,6 +253,20 @@ test('atomic bomb applies regional damage, limited uses and clock cooldown', () 
   assert.equal(engine.activateAtomicBomb(center.x, center.y), false);
 });
 
+test('atomic blast slows balls at easy speed for two seconds then restores speed gradually', () => {
+  const engine = new QuantumBreakoutEngine([levels[90]], { random: () => 0.99 });
+  engine.resize(400, 800);
+  engine.startLevel(0);
+  engine.status = 'playing';
+  engine.beginAtomicSlowdown(2);
+  assert.equal(engine.speedFactor, 0.48);
+  engine.step(1);
+  assert.equal(engine.speedFactor, 0.74);
+  engine.step(1);
+  assert.equal(engine.speedFactor, 1);
+  assert.equal(engine.atomicSlowdownRemaining, 0);
+});
+
 test('wormholes transport particles and recharge after thirty gameplay cycles', () => {
   const engine = new QuantumBreakoutEngine([levels[80]], { random: () => 0.99 });
   engine.resize(400, 800);
