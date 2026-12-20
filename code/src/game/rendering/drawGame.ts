@@ -230,42 +230,58 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   const wormholes: Array<{ row: number; column: number }> = engine.hardPowerState?.wormholes ?? [];
   if (engine.cell && wormholes.length) {
     ctx.save();
-    for (let index = 0; index < wormholes.length; index += 1) {
-      const portal = wormholes[index];
+    const cellSize = Math.min(engine.cell.width, engine.cell.height);
+    const rotation = reducedMotion ? 0 : (engine.simulationTime ?? 0) * 1.8;
+    for (const portal of wormholes) {
       const x = engine.cell.left + (portal.column + 0.5) * engine.cell.width;
       const y = engine.cell.top + (portal.row + 0.5) * engine.cell.height;
-      const radius = Math.min(engine.cell.width, engine.cell.height) * 0.36;
-      const outer = index === 0 ? '#c55cff' : '#63ffd0';
-      const inner = index === 0 ? '#63ffd0' : '#c55cff';
-      const vortex = ctx.createRadialGradient(x, y, 1, x, y, radius * 0.75);
-      vortex.addColorStop(0, 'rgba(8, 12, 28, .96)');
-      vortex.addColorStop(0.58, 'rgba(29, 10, 51, .88)');
-      vortex.addColorStop(1, index === 0 ? 'rgba(158, 58, 255, .32)' : 'rgba(65, 255, 190, .28)');
-      ctx.fillStyle = vortex;
+      const holeRadius = cellSize * 0.37;
+      const spiralRadius = cellSize * 0.72;
+
+      // The dark event horizon stays compact; the rotating arms spread beyond one block.
+      const shadow = ctx.createRadialGradient(x, y, 1, x, y, spiralRadius);
+      shadow.addColorStop(0, 'rgba(0, 0, 0, .98)');
+      shadow.addColorStop(0.42, 'rgba(5, 2, 14, .88)');
+      shadow.addColorStop(1, 'rgba(56, 18, 91, 0)');
+      ctx.fillStyle = shadow;
       ctx.beginPath();
-      ctx.arc(x, y, radius * 0.76, 0, Math.PI * 2);
+      ctx.arc(x, y, spiralRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.shadowColor = outer;
-      ctx.shadowBlur = 16;
-      ctx.strokeStyle = outer;
-      ctx.lineWidth = Math.max(2.6, radius * 0.19);
+      for (let arm = 0; arm < 5; arm += 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation + arm * (Math.PI * 2 / 5));
+        const armGradient = ctx.createLinearGradient(holeRadius * 0.45, 0, spiralRadius, 0);
+        armGradient.addColorStop(0, '#a846ff');
+        armGradient.addColorStop(0.55, '#da64ff');
+        armGradient.addColorStop(1, '#6dffcf');
+        ctx.fillStyle = armGradient;
+        ctx.shadowColor = '#ae4cff';
+        ctx.shadowBlur = 9;
+        ctx.beginPath();
+        ctx.moveTo(holeRadius * 0.72, -holeRadius * 0.52);
+        ctx.bezierCurveTo(spiralRadius * 0.52, -spiralRadius * 0.84, spiralRadius * 0.88, -spiralRadius * 0.55, spiralRadius, spiralRadius * 0.04);
+        ctx.bezierCurveTo(spiralRadius * 0.73, spiralRadius * 0.18, holeRadius * 1.02, holeRadius * 0.56, holeRadius * 0.58, holeRadius * 0.9);
+        ctx.bezierCurveTo(holeRadius * 0.83, holeRadius * 0.34, holeRadius * 0.57, -holeRadius * 0.16, holeRadius * 0.72, -holeRadius * 0.52);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = '#000000';
       ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.arc(x, y, holeRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#d17aff';
+      ctx.lineWidth = Math.max(1.6, cellSize * 0.045);
+      ctx.shadowColor = '#b84cff';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(x, y, holeRadius, 0, Math.PI * 2);
       ctx.stroke();
       ctx.shadowBlur = 0;
-
-      ctx.strokeStyle = inner;
-      ctx.lineWidth = Math.max(1.8, radius * 0.11);
-      ctx.beginPath();
-      ctx.arc(x, y, radius * 0.67, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#f7f5ff';
-      ctx.font = `800 ${Math.max(8, Math.min(11, radius * 0.58))}px system-ui`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(index === 0 ? 'A' : 'B', x, y);
+      ctx.restore();
     }
     ctx.restore();
   }
