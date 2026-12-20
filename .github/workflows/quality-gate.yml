@@ -95,14 +95,14 @@ jobs:
           retention-days: 7
 
       - name: Upload the already validated Pages build
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.detect.outputs.has_app == 'true'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.profile == 'critical') && steps.detect.outputs.has_app == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     name: Publish validated build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.quality.outputs.has_app == 'true'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.profile == 'critical') && needs.quality.outputs.has_app == 'true'
     needs: quality
     runs-on: ubuntu-latest
     environment:
