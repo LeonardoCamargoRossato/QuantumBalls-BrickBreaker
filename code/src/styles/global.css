@@ -149,3 +149,11 @@ html.game-expanded, html.game-expanded body, html.game-expanded #root { width:10
 }
 
 .launcher-aim-hint { position:absolute; z-index:3; top:50%; left:50%; transform:translate(-50%,-50%); max-width:min(90%,480px); padding:10px 16px; border:1px solid rgba(114,224,255,.42); border-radius:12px; color:#eaf8ff; background:rgba(8,18,38,.78); box-shadow:0 8px 32px rgba(0,0,0,.26); font:600 14px ui-monospace,monospace; text-align:center; text-shadow:0 1px 6px #050914; pointer-events:none; }
+
+.entanglement-members { display:flex; flex-wrap:wrap; gap:6px; max-height:140px; overflow:auto; justify-content:center; }
+.entanglement-members button { min-width:44px; min-height:44px; display:grid; padding:5px; border:1px solid #67758a; border-radius:7px; background:#10192c; color:#e7eaf4; }
+.entanglement-members button[aria-pressed="true"] { border-color:#c48cff; background:#49286a; }
+.entanglement-members small { font-size:9px; }
+.atomic-target-panel { position:absolute; bottom:12%; left:4%; right:4%; z-index:8; padding:12px; text-align:center; border:1px solid #c48cff; border-radius:12px; background:rgba(12,16,35,.95); }
+.atomic-target-panel p { color:#e7c8ff; font-size:13px; margin:0 0 8px; }
+.atomic-target-panel .button { min-height:44px; }

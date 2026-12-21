@@ -1,10 +1,10 @@
-/** @typedef {{ status: string, score: number, lives: number, particles: number, blocks: number, phase: number, phases: number, lastBlockRemaining: number|null, cascade: {active: boolean, generation: number, activeNeutrinos: number}, recoveryRemaining: number, clockCycles: number, planningRemaining: number, planningKind:string|null, launchAngle: number, entanglementPreviewResistance:number|null, entanglementOptions:number[], hardPowerState: {entanglementUsed:boolean, atomicUses:number, atomicCooldownCycles:number, wormholeCooldownCycles:number, wormholes:Array<{row:number,column:number}>}, hardcore:boolean, hardcoreWave:number, hardcoreElapsedSeconds:number, stats: { collisions: number, tunnelAttempts: number, tunnelSuccesses: number } }} EngineSnapshot */
+/** @typedef {{ status: string, score: number, lives: number, particles: number, blocks: number, phase: number, phases: number, lastBlockRemaining: number|null, cascade: {active: boolean, generation: number, activeNeutrinos: number}, recoveryRemaining: number, clockCycles: number, planningRemaining: number, planningKind:string|null, launchAngle: number, entanglementPreviewResistance:number|null, entanglementOptions:number[], entanglementSelectedCount:number, hardPowerState: {entanglementUsed:boolean, atomicUses:number, atomicCooldownCycles:number, wormholeCooldownCycles:number, wormholes:Array<{row:number,column:number}>}, hardcore:boolean, hardcoreWave:number, hardcoreElapsedSeconds:number, stats: { collisions: number, tunnelAttempts: number, tunnelSuccesses: number } }} EngineSnapshot */
 /** @typedef {{ outcome: 'cleared'|'lost', levelIndex: number, score: number, lives: number, levelScore?: number, stars?: number, reason?: string, hardcoreWave?: number, hardcoreElapsedSeconds?: number, hardcoreStats?: {collisions:number,tunnelAttempts:number,tunnelSuccesses:number} }} EngineResult */
 /** @typedef {{ type: 'sound', tone: string } | { type: 'quantum-tunneling', x: number, y: number, barrierId: string } | { type: 'powerup', powerupId: string, label: string, x: number, y: number } | { type: 'quantum-power', power: string, x: number, y: number, label: string } | { type: 'quantum-result', result: 'success'|'failure', x: number, y: number, label: string } | { type: 'tutorial-event', key: string, label: string, text: string } | { type: 'tutorial-letter', letter: string, x: number, y: number } | { type: 'cinematic', active: boolean } | { type: 'challenge', label: string}} EngineEvent */
 /** @typedef {{ random?: () => number, onEvent?: (event: EngineEvent) => void, onSnapshot?: (snapshot: EngineSnapshot) => void, onEnd?: (result: EngineResult) => void, maxParticles?: number, reducedMotion?: boolean }} EngineOptions */
 
 import { circleRectContact, circleTriangleContact, frameSeconds, paddleBounceVelocity, resolveBarrierImpact } from '../physics/frame.js';
-import { GAMEPLAY_LIMITS, resistanceForSymbol } from '../levels/balance.js';
+import { GAMEPLAY_LIMITS, ENTANGLEMENT_BALANCE, resistanceForSymbol } from '../levels/balance.js';
 import { GAME_CLOCK_INTERVAL_SECONDS, GameClock } from './GameClock.js';
 
 export const MAX_PARTICLES = 512;
@@ -82,6 +82,8 @@ export class QuantumBreakoutEngine {
     this.pausedFromStatus = null;
     this.entanglementPreviewResistance = null;
     this.entanglementSelectionResistance = null;
+    this.entanglementSelectedIds = new Set();
+    this.atomicPreviewBlockId = null;
     this.entanglementGroupCounter = 1;
     this.hardcoreWave = 0;
     this.hardcoreStarted = false;
@@ -266,6 +268,8 @@ export class QuantumBreakoutEngine {
     this.pausedFromStatus = null;
     this.entanglementPreviewResistance = null;
     this.entanglementSelectionResistance = null;
+    this.entanglementSelectedIds = new Set();
+    this.atomicPreviewBlockId = null;
     this.entanglementGroupCounter = 1;
     this.hardcoreWave = selectedLevel?.hardcore ? 1 : 0;
     this.hardcoreStarted = false;
@@ -325,7 +329,7 @@ export class QuantumBreakoutEngine {
     if (!this.isHardPowerUnlocked('entanglement')) return [];
     const counts = new Map();
     for (const block of this.blocks) {
-      if (block.indestructible || block.special || block.blockType !== 'common' || !/^\d+$/.test(block.symbol)) continue;
+      if (block.indestructible || block.special || block.blockType !== 'common') continue;
       counts.set(block.resistanceOriginal, (counts.get(block.resistanceOriginal) ?? 0) + 1);
     }
     return [...counts].filter(([, count]) => count >= 2).map(([resistance]) => resistance).sort((a, b) => a - b);
@@ -341,6 +345,7 @@ export class QuantumBreakoutEngine {
     this.planningRemaining = 30;
     this.entanglementSelectionResistance = options[0];
     this.entanglementPreviewResistance = options[0];
+    this.entanglementSelectedIds = new Set(this.entanglementCandidates(options[0]).map((block) => block.id));
     this.emitSnapshot();
     return true;
   }
@@ -349,8 +354,62 @@ export class QuantumBreakoutEngine {
     if (this.status !== 'planning' || this.planningKind !== 'entanglement' || !this.getAvailableEntanglementResistances().includes(resistance)) return false;
     this.entanglementSelectionResistance = resistance;
     this.entanglementPreviewResistance = resistance;
+    this.entanglementSelectedIds = new Set(this.entanglementCandidates(resistance).map((block) => block.id));
     this.emitSnapshot();
     return true;
+  }
+
+  entanglementCandidates(resistance = this.entanglementSelectionResistance) {
+    return this.blocks.filter((block) => !block.indestructible && !block.special && block.blockType === 'common' && block.resistanceOriginal === resistance);
+  }
+
+  toggleEntanglementBlock(id) {
+    if (this.status !== 'planning' || this.planningKind !== 'entanglement' || !this.entanglementCandidates().some((block) => block.id === id)) return false;
+    if (this.entanglementSelectedIds.has(id)) this.entanglementSelectedIds.delete(id);
+    else this.entanglementSelectedIds.add(id);
+    this.emitSnapshot();
+    return true;
+  }
+
+  entanglementMembers(block) {
+    return block?.entanglementGroupId ? this.blocks.filter((candidate) => candidate.entanglementGroupId === block.entanglementGroupId) : [];
+  }
+
+  pulseEntanglement(members) {
+    // One timestamped effect per event: every member uses exactly the same phase.
+    const groupId = members[0]?.entanglementGroupId;
+    const pulse = { kind: 'entanglement', groupId, elapsed: 0, duration: 0.55, x: 0, y: 0,
+      members: members.map((block) => ({ id: block.id, x: block.x, y: block.y, width: block.width, height: block.height })) };
+    const active = this.effects.find((effect) => effect.kind === 'entanglement' && effect.groupId === groupId);
+    if (active) Object.assign(active, pulse);
+    else this.effects.push(pulse);
+  }
+
+  applyImpactDamage(block, strength) {
+    if (!this.blocks.includes(block) || block.indestructible) return;
+    const members = this.entanglementMembers(block);
+    const targets = members.length >= 2 ? members : [block];
+    const damage = strength * (members.length >= 2 ? ENTANGLEMENT_BALANCE.damageAmplification : 1) / targets.length;
+    if (members.length >= 2) this.pulseEntanglement(targets);
+    // Snapshot count and damage before removing any target, independent of iteration order.
+    for (const target of targets) {
+      target.hp = Math.max(0, target.hp - damage);
+      if (target.hp < 1e-9) this.destroyBlock(target);
+    }
+    if (targets.some((target) => this.blocks.includes(target))) this.onEvent({ type: 'sound', tone: 'hit' });
+  }
+
+  blockAtPoint(x, y) {
+    if (!this.cell) return null;
+    const column = Math.floor((x - this.cell.left) / this.cell.width);
+    const row = Math.round((y - this.cell.top) / this.cell.height - 0.5);
+    return this.blocks.find((block) => block.row === row && block.column === column) ?? null;
+  }
+
+  previewAtomicBomb(x, y) {
+    const target = this.blockAtPoint(x, y);
+    this.atomicPreviewBlockId = target?.id ?? null;
+    return this.entanglementMembers(target).length;
   }
 
   confirmPlan() {
@@ -358,6 +417,7 @@ export class QuantumBreakoutEngine {
     if (this.planningKind === 'entanglement') {
       const resumeStatus = this.pausedFromStatus ?? 'playing';
       const committed = this.activateEntanglement(this.entanglementSelectionResistance);
+      if (!committed && this.planningRemaining > 0) return;
       this.entanglementPreviewResistance = null;
       this.planningKind = null;
       this.planningRemaining = 0;
@@ -373,15 +433,15 @@ export class QuantumBreakoutEngine {
 
   activateEntanglement(resistance = this.entanglementSelectionResistance) {
     if (!this.isHardPowerUnlocked('entanglement') || this.hardPowerState.entanglementUsed || !this.getAvailableEntanglementResistances().includes(resistance)) return false;
-    const targets = this.blocks.filter((block) => !block.indestructible && !block.special && block.blockType === 'common' && /^\d+$/.test(block.symbol) && block.resistanceOriginal === resistance);
+    const targets = this.entanglementCandidates(resistance).filter((block) => this.planningKind !== 'entanglement' || this.entanglementSelectedIds.has(block.id));
     if (targets.length < 2) return false;
     const groupId = `${this.levels[this.levelIndex].id}-entanglement-${this.entanglementGroupCounter++}`;
     const symbols = ['∞', 'Ψ', '↔'];
     targets.forEach((block, index) => {
       block.entanglementGroupId = groupId;
-      block.entanglementGroupSize = targets.length;
       block.entanglementSymbol = symbols[index % symbols.length];
     });
+    this.pulseEntanglement(targets);
     this.hardPowerState.entanglementUsed = true;
     this.effects.push({ x: targets[0].x, y: targets[0].y, elapsed: 0, duration: 1, kind: 'interference', label: 'Blocos emaranhados' });
     this.onEvent({ type: 'quantum-power', power: 'entanglement', x: targets[0].x, y: targets[0].y, label: 'Blocos emaranhados' });
@@ -404,16 +464,29 @@ export class QuantumBreakoutEngine {
 
   activateAtomicBomb(x, y) {
     if (!this.isHardPowerUnlocked('atomic-bomb') || this.hardPowerState.atomicUses >= 2 || this.hardPowerState.atomicCooldownCycles > 0 || !this.cell) return false;
-    const column = Math.max(0, Math.min(this.cell.columns - 1, Math.floor((x - this.cell.left) / this.cell.width)));
-    const row = Math.max(0, Math.min(this.grid.length - 1, Math.round((y - this.cell.top) / this.cell.height - 0.5)));
-    const center = this.blocks.find((block) => block.row === row && block.column === column);
+    const center = this.blockAtPoint(x, y);
     if (!center) return false;
-    for (const block of [...this.blocks]) {
-      const dx = Math.abs(block.column - column);
-      const dy = Math.abs(block.row - row);
-      if (dx + dy > 1) continue;
-      this.destroyBlock(block, { allowBarrier: true });
+    const { row, column } = center;
+    const field = [...this.blocks];
+    const members = this.entanglementMembers(center);
+    const comboIds = new Set(members.length >= 2 ? members.map((block) => block.id) : []);
+    if (comboIds.size) {
+      this.pulseEntanglement(members);
+      for (const block of members) this.destroyBlock(block);
     }
+    for (const block of field) {
+      if (comboIds.has(block.id) || !this.blocks.includes(block)) continue;
+      const dx = Math.abs(block.column - column), dy = Math.abs(block.row - row);
+      if (dx + dy === 0 || (block.indestructible && dx + dy === 1)) {
+        this.destroyBlock(block, { allowBarrier: true });
+      } else if (!block.indestructible) {
+        const fraction = dx + dy === 1 ? 0.5 : dx === 1 && dy === 1 ? 0.25 : 0.1;
+        // Area damage never shares or triggers the central entanglement combo.
+        block.hp = Math.max(0, block.hp - block.hp * fraction);
+        if (block.hp < 1e-9) this.destroyBlock(block);
+      }
+    }
+    this.atomicPreviewBlockId = null;
     this.hardPowerState.atomicUses += 1;
     this.hardPowerState.atomicCooldownCycles = 10;
     this.effects.push({ x: center.x, y: center.y, elapsed: 0, duration: 1.1, kind: 'radiation', label: 'BOMBA ATÔMICA' });
@@ -780,15 +853,7 @@ export class QuantumBreakoutEngine {
           const distance = (Math.abs(contact.nx) ? block.width / 2 : block.height / 2) + particle.radius + 1;
           particle.x = block.x + contact.nx * distance;
           particle.y = block.y + contact.ny * distance;
-          const groupId = block.entanglementGroupId;
-          const affectedBlocks = groupId ? this.blocks.filter((candidate) => candidate.entanglementGroupId === groupId) : [block];
-          const groupSize = groupId ? Math.max(2, block.entanglementGroupSize ?? affectedBlocks.length) : 1;
-          const sharedDamage = (particle.damage ?? 1) / groupSize;
-          for (const target of affectedBlocks) {
-            target.hp = Math.max(0, target.hp - sharedDamage);
-            if (target.hp <= 0) this.destroyBlock(target);
-          }
-          if (affectedBlocks.some((target) => this.blocks.includes(target))) this.onEvent({ type: 'sound', tone: 'hit' });
+          this.applyImpactDamage(block, particle.damage ?? 1);
         }
         this.noteCollision();
         this.normalizeParticle(particle);
@@ -950,6 +1015,12 @@ export class QuantumBreakoutEngine {
     block.destroyed = true;
     const index = this.blocks.indexOf(block);
     if (index >= 0) this.blocks.splice(index, 1);
+    const survivors = this.entanglementMembers(block);
+    if (survivors.length === 1) {
+      delete survivors[0].entanglementGroupId;
+      delete survivors[0].entanglementGroupSize;
+      delete survivors[0].entanglementSymbol;
+    }
     const points = block.scoreValue ?? (block.indestructible ? 0 : 10 * block.maxHp);
     this.score += points;
     this.levelScore += points;
@@ -1005,7 +1076,7 @@ export class QuantumBreakoutEngine {
       photon.x += photon.vx * dt; photon.y += photon.vy * dt; photon.life -= dt;
       const hit = this.blocks.find((block) => circleRectContact(photon.x, photon.y, photon.radius, block, photon.vx, photon.vy));
       if (hit) {
-        if (!hit.indestructible && !hit.special) this.destroyBlock(hit);
+        if (!hit.indestructible && !hit.special) this.applyImpactDamage(hit, hit.hp);
         this.photons.splice(i, 1);
       } else if (photon.life <= 0 || photon.x < 12 || photon.x > this.width - 12 || photon.y < 48 || photon.y > this.height - 20) {
         this.photons.splice(i, 1);
@@ -1199,11 +1270,22 @@ export class QuantumBreakoutEngine {
     let nextRow = stone.row + 1;
     let nextColumn = stone.column;
     const portals = this.hardPowerState.wormholes;
-    if (portals.length === 2 && this.isHardPowerUnlocked('wormholes')) {
+    let transported = false;
+    if (portals.length === 2 && this.hardPowerState.wormholeCooldownCycles === 0 && this.isHardPowerUnlocked('wormholes')) {
       const portalIndex = portals.findIndex((portal) => portal.row === nextRow && portal.column === nextColumn);
       if (portalIndex >= 0) {
-        nextRow = portals[1 - portalIndex].row;
-        nextColumn = portals[1 - portalIndex].column;
+        const exit = portals[1 - portalIndex];
+        const free = [];
+        for (let row = 0; row < this.grid.length; row += 1) {
+          for (let column = 0; column < this.cell.columns; column += 1) {
+            if (!this.grid[row][column] && this.cell.top + (row + 0.5) * this.cell.height < criticalY) free.push({ row, column });
+          }
+        }
+        free.sort((a, b) => (Math.abs(a.row - exit.row) + Math.abs(a.column - exit.column)) - (Math.abs(b.row - exit.row) + Math.abs(b.column - exit.column)));
+        if (!free.length) return false;
+        nextRow = free[0].row;
+        nextColumn = free[0].column;
+        transported = true;
       }
     }
     if (nextRow >= this.grid.length) { this.loseToMovingStone(); return false; }
@@ -1218,6 +1300,11 @@ export class QuantumBreakoutEngine {
     stone.animationFromY = fromY;
     stone.animationElapsed = 0;
     stone.targetY = this.cell.top + (nextRow + 0.5) * this.cell.height;
+    if (transported) {
+      stone.y = stone.targetY;
+      stone.animationFromY = stone.targetY;
+      this.hardPowerState.wormholeCooldownCycles = 30;
+    }
     if (stone.targetY >= criticalY) { this.loseToMovingStone(); return false; }
     this.effects.push({ x: stone.x, y: stone.targetY, elapsed: 0, duration: 0.35, kind: 'stone-warning', label: '↓' });
     return true;
@@ -1509,6 +1596,7 @@ export class QuantumBreakoutEngine {
       launchAngle: this.launchAngle ?? 0,
       entanglementPreviewResistance: this.entanglementPreviewResistance ?? null,
       entanglementOptions: this.getAvailableEntanglementResistances(),
+      entanglementSelectedCount: this.entanglementSelectedIds.size,
       hardPowerState: { ...this.hardPowerState, wormholes: this.hardPowerState.wormholes.map((portal) => ({ ...portal })) },
       hardcore: this.hardcoreWave > 0,
       hardcoreWave: this.hardcoreWave,

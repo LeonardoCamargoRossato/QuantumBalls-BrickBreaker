@@ -86,6 +86,7 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
     ctx.restore();
   }
 
+  const atomicTarget = engine.blocks.find((candidate) => candidate.id === engine.atomicPreviewBlockId);
   for (const block of engine.blocks) {
     ctx.save();
     const x = block.x - block.width / 2;
@@ -139,11 +140,12 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
       }
     }
     const previewResistance = engine.entanglementPreviewResistance;
-    const preview = previewResistance != null && !block.indestructible && !block.special && block.blockType === 'common' && /^\d+$/.test(block.symbol) && block.resistanceOriginal === previewResistance;
-    if (preview || block.entanglementGroupId) {
+    const preview = previewResistance != null && engine.entanglementSelectedIds.has(block.id);
+    const combo = atomicTarget?.entanglementGroupId && atomicTarget.entanglementGroupId === block.entanglementGroupId;
+    if (preview || block.entanglementGroupId || block.id === engine.atomicPreviewBlockId) {
       ctx.globalAlpha = 1;
-      ctx.shadowColor = '#65f3ff'; ctx.shadowBlur = 9;
-      ctx.strokeStyle = 'rgba(108, 240, 255, .98)'; ctx.lineWidth = 2;
+      ctx.shadowColor = '#c48cff'; ctx.shadowBlur = reducedMotion ? 0 : combo ? 9 + Math.sin(performance.now() / 160) * 5 : 7;
+      ctx.strokeStyle = '#c48cff'; ctx.lineWidth = combo ? 3 : 2;
       roundedRect(ctx, x - 1, y - 1, block.width + 2, block.height + 2, 6); ctx.stroke();
       ctx.shadowBlur = 0;
       ctx.fillStyle = '#e7fdff'; ctx.font = `900 ${Math.max(7, Math.min(9, block.height * 0.3))}px system-ui`;
@@ -346,6 +348,21 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   }
 
   for (const effect of engine.effects) {
+    if (effect.kind === 'entanglement') {
+      ctx.save();
+      const progress = effect.elapsed / effect.duration;
+      ctx.strokeStyle = '#d5a0ff'; ctx.lineWidth = 2;
+      ctx.globalAlpha = 1 - progress;
+      for (const member of effect.members ?? []) {
+        const live = engine.blocks.find((block) => block.id === member.id) ?? member;
+        const spread = reducedMotion ? 2 : 2 + progress * 12;
+        roundedRect(ctx, live.x - member.width / 2 - spread, live.y - member.height / 2 - spread, member.width + 2 * spread, member.height + 2 * spread, 6);
+        ctx.stroke();
+      }
+      ctx.restore();
+      continue;
+    }
+
     const progress = Math.min(1, effect.elapsed / effect.duration);
     const alpha = 1 - progress;
     const rise = reducedMotion ? 0 : progress * 36;
