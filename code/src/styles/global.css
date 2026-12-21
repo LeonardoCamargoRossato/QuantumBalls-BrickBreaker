@@ -157,3 +157,6 @@ html.game-expanded, html.game-expanded body, html.game-expanded #root { width:10
 .atomic-target-panel { position:absolute; bottom:12%; left:4%; right:4%; z-index:8; padding:12px; text-align:center; border:1px solid #c48cff; border-radius:12px; background:rgba(12,16,35,.95); }
 .atomic-target-panel p { color:#e7c8ff; font-size:13px; margin:0 0 8px; }
 .atomic-target-panel .button { min-height:44px; }
+/* Keep the scrollable dialog from shrinking member controls underneath siblings. */
+.entanglement-overlay .overlay-card > * { flex-shrink:0; }
+.entanglement-members { min-height:44px; flex:0 0 auto; }
