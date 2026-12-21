@@ -221,7 +221,7 @@ test('Hard emanglement selects same-resistance blocks, distributes damage, and c
   const particle = engine.particles[0], target = group[0];
   Object.assign(particle, { attached: false, x: target.x, y: target.y - target.height / 2 + particle.radius * 0.5, vx: 0, vy: engine.ballSpeed() });
   engine.resolveNearbyBlocks(particle);
-  for (const block of group) assert.ok(Math.abs(block.hp - 2 / 3) < 1e-8);
+  for (const block of group) assert.ok(Math.abs(block.hp - 1 / 3) < 1e-8);
   assert.equal(engine.beginEntanglementSelection(), false);
 });
 
@@ -234,7 +234,7 @@ test('hard powers unlock cumulatively from their campaign milestone and all unlo
   assert.deepEqual(unlocked(3), [true, true, true]);
 });
 
-test('atomic bomb destroys only the target and its four orthogonal neighbors', () => {
+test('atomic bomb destroys the center and applies regional percentages to numbered blocks', () => {
   const level = { ...levels[90], layout: ['111.........', '234.........', '151.........', '............'], movingStones: undefined };
   const engine = new QuantumBreakoutEngine([level], { random: () => 0.99 });
   engine.resize(400, 800);
@@ -245,8 +245,8 @@ test('atomic bomb destroys only the target and its four orthogonal neighbors', (
   const outside = engine.blocks.find((block) => block.row === 0 && block.column === 0);
   assert.equal(engine.activateAtomicBomb(center.x, center.y), true);
   assert.ok(!engine.blocks.includes(center));
-  assert.ok(orthogonal.every((block) => block && !engine.blocks.includes(block)));
-  assert.ok(engine.blocks.includes(outside), 'diagonal and farther blocks are unaffected');
+  assert.ok(orthogonal.every((block) => block && engine.blocks.includes(block) && block.hp === block.maxHp * 0.5));
+  assert.equal(outside.hp, outside.maxHp * 0.75);
   assert.equal(engine.hardPowerState.atomicCooldownCycles, 10);
   assert.equal(engine.activateAtomicBomb(center.x, center.y), false);
 });

@@ -28,3 +28,5 @@ export function resistanceForSymbol(symbol) {
 export function isDestructibleSymbol(symbol) {
   return !['.', ' ', 'T', '#', 'M', 'P'].includes(symbol);
 }
+
+export const ENTANGLEMENT_BALANCE = Object.freeze({ damageAmplification: 2 });

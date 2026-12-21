@@ -155,7 +155,7 @@ test('Hard phase 71 aims by drag and launches on release without a planning dial
   await numberOne.click();
   await expect(numberOne).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Entender mais' }).click();
-  await expect(page.getByText(/força do elétron é dividida/i)).toBeVisible();
+  await expect(page.getByText(/dobro da força do elétron é dividido/i)).toBeVisible();
   await page.getByRole('button', { name: 'Confirmar emaranhamento' }).click();
   await expect(page.getByRole('heading', { name: 'Escolha os blocos numéricos' })).toBeHidden();
   await expect(page.getByRole('button', { name: 'Emaranhamento · usado' })).toBeDisabled();
