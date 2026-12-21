@@ -344,7 +344,7 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   if (atomicBlast) {
     const cellSize = engine.cell ? Math.min(engine.cell.width, engine.cell.height) : 40;
     if (atomicBlast.stage === 'fall') drawFallingAtomicBomb(ctx, atomicBlast, cellSize);
-    else drawAtomicBlast(ctx, atomicBlast, cellSize, reducedMotion);
+    else drawAtomicBlast(ctx, atomicBlast, cellSize, reducedMotion, width, height);
   }
 
   for (const effect of engine.effects) {
@@ -394,7 +394,7 @@ export function drawGame(ctx: CanvasRenderingContext2D, engine: QuantumBreakoutE
   }
 }
 
-function drawAtomicBlast(ctx: CanvasRenderingContext2D, blast: AtomicBlastFrame, cellSize: number, reducedMotion: boolean): void {
+function drawAtomicBlast(ctx: CanvasRenderingContext2D, blast: AtomicBlastFrame, cellSize: number, reducedMotion: boolean, width: number, height: number): void {
   const progress = Math.max(0, Math.min(1, blast.progress));
   const easeOut = 1 - (1 - progress) ** 3;
   const radius = cellSize * (0.25 + easeOut * 2.25);
@@ -412,9 +412,10 @@ function drawAtomicBlast(ctx: CanvasRenderingContext2D, blast: AtomicBlastFrame,
   ctx.fillStyle = flash;
   ctx.beginPath(); ctx.arc(blast.x, blast.y, radius, 0, Math.PI * 2); ctx.fill();
 
+  const reach = Math.hypot(Math.max(blast.x, width - blast.x), Math.max(blast.y, height - blast.y));
   for (let wave = 0; wave < 3; wave += 1) {
-    const waveProgress = (progress * 1.8 + wave / 3) % 1;
-    const waveRadius = cellSize * (.18 + waveProgress * 2.5);
+    const waveProgress = Math.max(0, Math.min(1, (progress - wave * .12) / .7));
+    const waveRadius = reducedMotion ? cellSize * (1 + wave * .4) : cellSize * .18 + waveProgress * reach;
     ctx.globalAlpha = fade * (1 - waveProgress) * .8;
     ctx.strokeStyle = wave === 1 ? '#fff0a1' : '#ff8f39';
     ctx.lineWidth = Math.max(1.5, cellSize * (.075 - waveProgress * .018));
@@ -423,6 +424,14 @@ function drawAtomicBlast(ctx: CanvasRenderingContext2D, blast: AtomicBlastFrame,
     ctx.beginPath(); ctx.arc(blast.x, blast.y, waveRadius, 0, Math.PI * 2); ctx.stroke();
   }
 
+  // Small deterministic dust particles share the real impact origin.
+  for (let mote = 0; mote < 16; mote += 1) {
+    const angle = mote * Math.PI * 2 / 16;
+    const drift = cellSize * (0.3 + (reducedMotion ? 0.5 : progress * (1.8 + mote % 3)));
+    ctx.globalAlpha = fade * .4;
+    ctx.shadowBlur = 0; ctx.fillStyle = mote % 2 ? '#c4b5a3' : '#ffd599';
+    ctx.beginPath(); ctx.arc(blast.x + Math.cos(angle) * drift, blast.y + Math.sin(angle) * drift + progress * cellSize, 1.5 + mote % 3, 0, Math.PI * 2); ctx.fill();
+  }
   ctx.globalAlpha = fade * .82;
   ctx.translate(blast.x, blast.y);
   ctx.rotate(rotation);
